@@ -1,0 +1,1869 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KILN &amp; CANE — Architectural Timber &amp; Woven Cane Atelier</title>
+
+  <!-- Google Fonts: Cormorant Garamond, Plus Jakarta Sans & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Three.js r128 CDN -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            linen: '#F4F0EA',
+            limestone: '#EAE3D6',
+            espresso: '#231B15',
+            umber: '#635549',
+            terracotta: '#B65436',
+            brass: '#B8893E',
+            moss: '#384D3E',
+          },
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          },
+          letterSpacing: {
+            editorial: '-0.03em',
+            monowide: '0.22em',
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    :root {
+      --linen: #F4F0EA;
+      --limestone: #EAE3D6;
+      --espresso: #231B15;
+      --umber: #635549;
+      --terracotta: #B65436;
+      --brass: #B8893E;
+      --moss: #384D3E;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      background-color: var(--linen);
+      color: var(--espresso);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* Subtle Tactile Paper / Linen Grain Overlay */
+    .tactile-grain {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 9998;
+      opacity: 0.032;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #EAE3D6;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #8C7B6B;
+      border-radius: 999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #B65436;
+    }
+
+    /* Architectural Curtain Preloader */
+    #preloader {
+      position: fixed;
+      inset: 0;
+      z-index: 10000;
+      background-color: #231B15;
+      color: #F4F0EA;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 2.5rem;
+      transition: transform 1.05s cubic-bezier(0.77, 0, 0.175, 1);
+    }
+    #preloader.curtain-up {
+      transform: translateY(-100%);
+      pointer-events: none;
+    }
+
+    /* Custom Magnetic Follower Cursor (Desktop Pointer Devices) */
+    @media (hover: hover) and (pointer: fine) {
+      #magnetic-cursor {
+        position: fixed;
+        top: 0;
+        left: 0;
+        z-index: 9999;
+        pointer-events: none;
+        transform: translate3d(-50%, -50%, 0);
+        transition: width 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+                    height 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+                    background-color 0.25s ease,
+                    border-color 0.25s ease;
+        width: 14px;
+        height: 14px;
+        border-radius: 9999px;
+        background-color: rgba(182, 84, 54, 0.85);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #F4F0EA;
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 10px;
+        letter-spacing: 0.12em;
+        white-space: nowrap;
+        overflow: hidden;
+      }
+      #magnetic-cursor.is-pill {
+        width: 104px;
+        height: 36px;
+        background-color: #231B15;
+        border: 1px solid rgba(184, 137, 62, 0.55);
+        box-shadow: 0 12px 30px rgba(35, 27, 21, 0.25);
+      }
+      #magnetic-cursor.is-whatsapp {
+        width: 118px;
+        height: 36px;
+        background-color: #384D3E;
+        border: 1px solid rgba(244, 240, 234, 0.35);
+      }
+    }
+    @media (hover: none), (pointer: coarse) {
+      #magnetic-cursor {
+        display: none !important;
+      }
+    }
+
+    /* Editorial Line-Mask & Scroll Reveal */
+    .reveal-up {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal-up.in-view {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Pulsing Spatial Hotspot Pin */
+    @keyframes pulseRing {
+      0% {
+        transform: scale(0.9);
+        opacity: 0.85;
+      }
+      70% {
+        transform: scale(2.1);
+        opacity: 0;
+      }
+      100% {
+        transform: scale(2.1);
+        opacity: 0;
+      }
+    }
+    .hotspot-pulse::before {
+      content: '';
+      position: absolute;
+      inset: -4px;
+      border-radius: 9999px;
+      border: 1.5px solid #B8893E;
+      animation: pulseRing 2.2s infinite cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* WebGL Canvas Interaction Cursor */
+    .webgl-stage {
+      cursor: grab;
+      touch-action: pan-y;
+    }
+    .webgl-stage:active {
+      cursor: grabbing;
+    }
+
+    /* Thin Architectural Rule */
+    .hairline-b {
+      border-bottom: 1px solid rgba(35, 27, 21, 0.12);
+    }
+    .hairline-t {
+      border-top: 1px solid rgba(35, 27, 21, 0.12);
+    }
+    .hairline-all {
+      border: 1px solid rgba(35, 27, 21, 0.12);
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-terracotta selection:text-linen">
+  <!-- Tactile Grain Layer -->
+  <div class="tactile-grain" aria-hidden="true"></div>
+
+  <!-- Custom Magnetic Follower Cursor -->
+  <div id="magnetic-cursor" aria-hidden="true">
+    <span id="cursor-label" class="opacity-0 transition-opacity duration-200"></span>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- 1. ARCHITECTURAL CURTAIN PRELOADER                                    -->
+  <!-- ===================================================================== -->
+  <div id="preloader" role="status" aria-label="Calibrating Kiln & Cane Atelier">
+    <div class="flex items-center justify-between font-mono text-xs tracking-monowide text-linen/60 uppercase">
+      <span>KILN &amp; CANE ATELIER</span>
+      <span>8.2% EQUILIBRIUM MC</span>
+    </div>
+
+    <div class="my-auto flex flex-col items-center text-center space-y-6">
+      <!-- Bespoke Architectural Monogram Mark -->
+      <svg width="64" height="64" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" class="text-brass">
+        <rect x="6" y="6" width="52" height="52" rx="10" stroke="currentColor" stroke-width="1.4"/>
+        <!-- Mortise & Tenon K + Woven Cane Grid -->
+        <path d="M21 17V47M21 32L37 17M27 26.5L39 47" stroke="#F4F0EA" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="44" cy="22" r="2.2" fill="#B65436"/>
+        <path d="M40 33H48M44 29V37" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+      </svg>
+
+      <div>
+        <p class="font-serif text-3xl sm:text-5xl font-light tracking-editorial text-linen">
+          KILN <span class="italic text-brass">&amp;</span> CANE
+        </p>
+        <p class="font-mono text-[11px] tracking-monowide text-linen/60 uppercase mt-2">
+          Seasoned Tropical Hardwood &bull; Octagonal Rattan Webbing
+        </p>
+      </div>
+    </div>
+
+    <div class="space-y-2.5">
+      <div class="flex items-center justify-between font-mono text-xs text-linen/75">
+        <span>CALIBRATING TIMBER MOISTURE &amp; WEBGL ATELIER</span>
+        <span id="preloader-counter">00%</span>
+      </div>
+      <div class="w-full h-[1px] bg-linen/15 overflow-hidden">
+        <div id="preloader-bar" class="h-full bg-brass w-0 transition-all duration-150"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- 2. STICKY MINIMALIST EDITORIAL HEADER                                 -->
+  <!-- ===================================================================== -->
+  <header class="sticky top-0 z-40 bg-linen/85 backdrop-blur-md hairline-b">
+    <div class="max-w-[1380px] mx-auto px-5 sm:px-8 lg:px-12 h-20 flex items-center justify-between">
+      <!-- Architectural Monogram + Wordmark -->
+      <a href="#top" class="flex items-center gap-3.5 group" data-cursor="ATELIER">
+        <div class="w-10 h-10 rounded-xl bg-espresso flex items-center justify-center transition-transform duration-300 group-hover:scale-105">
+          <svg width="24" height="24" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <rect x="3" y="3" width="30" height="30" rx="6" stroke="#B8893E" stroke-width="1.4"/>
+            <path d="M12 9V27M12 18L22 9M15.5 15L23 27" stroke="#F4F0EA" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="25.5" cy="18" r="1.8" fill="#B65436"/>
+          </svg>
+        </div>
+        <div>
+          <span class="block font-serif text-2xl font-medium tracking-[0.12em] text-espresso leading-none">KILN &amp; CANE</span>
+          <span class="block font-mono text-[9px] tracking-[0.24em] text-umber uppercase mt-1">Fort Kochi &bull; Calicut</span>
+        </div>
+      </a>
+
+      <!-- Minimalist Editorial Section Links -->
+      <nav class="hidden lg:flex items-center gap-9 text-xs font-mono uppercase tracking-[0.16em] text-espresso/80" aria-label="Primary Navigation">
+        <a href="#atelier-3d" class="hover:text-terracotta transition-colors">01. 3D Atelier</a>
+        <a href="#spatial-lookbook" class="hover:text-terracotta transition-colors">02. Spatial Lookbook</a>
+        <a href="#archive-catalog" class="hover:text-terracotta transition-colors">03. Archive</a>
+        <a href="#kiln-chronicle" class="hover:text-terracotta transition-colors">04. Kiln Process</a>
+        <a href="#trade-concierge" class="hover:text-terracotta transition-colors">05. Trade &amp; Studio</a>
+      </nav>
+
+      <!-- Direct Private Enquiry & WhatsApp Concierge Triggers (NO Cart) -->
+      <div class="flex items-center gap-2.5 sm:gap-3">
+        <button onclick="openEnquiryModal('General Studio Commission')" data-cursor="ENQUIRE" class="hidden sm:inline-flex items-center gap-2 px-4 py-2.5 rounded-full hairline-all bg-limestone/70 hover:bg-espresso hover:text-linen text-espresso text-xs font-mono uppercase tracking-wider transition-all duration-300">
+          <span>Private Enquiry</span>
+        </button>
+
+        <a id="header-whatsapp-btn" href="https://wa.me/919847012345?text=Hello%20KILN%20%26%20CANE%20Atelier%2C%20I%20would%20like%20to%20enquire%20about%20a%20bespoke%20furniture%20commission." target="_blank" rel="noopener noreferrer" data-cursor="WHATSAPP" data-cursor-type="whatsapp" class="inline-flex items-center gap-2 px-4 sm:px-5 py-2.5 rounded-full bg-moss hover:bg-[#2C3E31] text-linen text-xs font-mono uppercase tracking-wider transition-all duration-300 shadow-sm">
+          <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/>
+          </svg>
+          <span>WhatsApp</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===================================================================== -->
+  <!-- 3. EDITORIAL HERO & INTERACTIVE 3D FURNITURE ATELIER STAGE            -->
+  <!-- ===================================================================== -->
+  <section id="top" class="relative pt-10 pb-20 lg:pt-14 lg:pb-28">
+    <div class="max-w-[1380px] mx-auto px-5 sm:px-8 lg:px-12">
+      <!-- Top Architectural Metadata Strip -->
+      <div class="flex flex-wrap items-center justify-between gap-4 pb-6 mb-8 hairline-b font-mono text-[11px] uppercase tracking-[0.18em] text-umber">
+        <div class="flex items-center gap-3">
+          <span class="w-2 h-2 rounded-full bg-terracotta"></span>
+          <span>EDITION 04 / TROPICAL MODERNISM ARCHIVE</span>
+        </div>
+        <div class="flex items-center gap-6">
+          <span>KILN-DRIED 8.2% MC</span>
+          <span class="hidden sm:inline">MADE TO COMMISSION IN KERALA, INDIA</span>
+        </div>
+      </div>
+
+      <!-- Asymmetric Editorial Headline + Narrative -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-end mb-12">
+        <div class="lg:col-span-8 reveal-up">
+          <h1 class="font-serif text-5xl sm:text-6xl lg:text-[5.25rem] font-light tracking-editorial text-espresso leading-[0.98]">
+            Sculptural Timber, <br class="hidden sm:block" />
+            <span class="italic font-normal text-terracotta">Breathable Cane.</span>
+          </h1>
+        </div>
+        <div class="lg:col-span-4 space-y-5 reveal-up">
+          <p class="text-sm sm:text-base text-umber leading-relaxed font-light">
+            We craft quiet, architectural furniture from 45-day kiln-seasoned tropical hardwoods and hand-loomed octagonal rattan webbing. Every piece is built to private commission—never mass-warehoused.
+          </p>
+          <div class="flex flex-wrap items-center gap-4 pt-1">
+            <a href="#atelier-3d" class="inline-flex items-center gap-2.5 text-xs font-mono uppercase tracking-[0.16em] text-espresso border-b border-espresso pb-1 hover:text-terracotta hover:border-terracotta transition-colors">
+              <span>Inspect 3D Atelier</span>
+              <span>&darr;</span>
+            </a>
+            <span class="text-umber/40">/</span>
+            <a href="#archive-catalog" class="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-[0.16em] text-umber hover:text-espresso transition-colors">
+              <span>Browse Archive (06)</span>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- INTERACTIVE THREE.JS WEBGL 3D FURNITURE STAGE -->
+      <div id="atelier-3d" class="scroll-mt-24 rounded-[2rem] bg-limestone/85 hairline-all overflow-hidden shadow-[0_30px_80px_-20px_rgba(35,27,21,0.14)] reveal-up">
+        <!-- Stage Top Architectural HUD -->
+        <div class="px-5 sm:px-8 py-4 bg-linen/80 backdrop-blur-md hairline-b flex flex-wrap items-center justify-between gap-3">
+          <div class="flex items-center gap-3">
+            <span id="stage-code-badge" class="px-2.5 py-1 rounded-md bg-espresso text-linen font-mono text-[11px] tracking-wider">KC—01</span>
+            <div>
+              <h2 id="stage-piece-title" class="font-serif text-xl sm:text-2xl font-medium text-espresso leading-none">Vembanad Cantilever Lounge Chair</h2>
+              <p id="stage-piece-sub" class="font-mono text-[10px] uppercase tracking-wider text-umber mt-1">Kiln-Smoked Teak &bull; Natural Octagonal Cane &bull; 740 × 860 × 890 mm</p>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-2 sm:gap-3">
+            <button onclick="toggleBlueprintOverlay()" id="blueprint-toggle-btn" data-cursor="BLUEPRINT" class="px-3.5 py-2 rounded-full hairline-all bg-linen hover:bg-espresso hover:text-linen text-espresso font-mono text-[11px] uppercase tracking-wider transition">
+              + Dimension Blueprint
+            </button>
+            <button onclick="resetStageCamera()" data-cursor="RESET" class="px-3.5 py-2 rounded-full hairline-all bg-linen hover:bg-brass/20 text-espresso font-mono text-[11px] uppercase tracking-wider transition">
+              Reset View
+            </button>
+          </div>
+        </div>
+
+        <!-- Main WebGL Viewport + Floating Controls Grid -->
+        <div class="grid grid-cols-1 lg:grid-cols-12">
+          <!-- 3D Canvas Area (8 Cols) -->
+          <div class="lg:col-span-8 relative h-[410px] sm:h-[520px] lg:h-[580px] webgl-stage bg-gradient-to-b from-[#EFEAE0] to-[#E2D9C8]" id="three-stage-wrapper" data-cursor="DRAG 360°">
+            <canvas id="three-atelier-canvas" class="w-full h-full block"></canvas>
+
+            <!-- Subtle Bottom Left Drag Hint -->
+            <div class="pointer-events-none absolute bottom-4 left-5 flex items-center gap-2 px-3 py-1.5 rounded-full bg-linen/80 backdrop-blur-sm hairline-all font-mono text-[10px] uppercase tracking-wider text-umber">
+              <span class="w-1.5 h-1.5 rounded-full bg-terracotta animate-ping"></span>
+              <span>Drag 360° to Orbit &amp; Inspect Joinery</span>
+            </div>
+
+            <!-- Architectural Dimension Blueprint Overlay (Toggled) -->
+            <div id="blueprint-overlay" class="hidden pointer-events-none absolute inset-0 p-5 sm:p-7 flex flex-col justify-between">
+              <div class="flex flex-wrap justify-between gap-3">
+                <div class="bg-espresso/92 text-linen backdrop-blur-md px-4 py-3 rounded-2xl border border-brass/40 max-w-[240px]">
+                  <span class="font-mono text-[9px] uppercase tracking-widest text-brass block">STRUCTURAL DIMENSIONS</span>
+                  <span id="bp-dimensions" class="font-mono text-xs font-medium mt-1 block">W 740 × D 860 × H 890 mm</span>
+                  <span id="bp-seat-height" class="font-mono text-[10px] text-linen/70 mt-0.5 block">Seat Pitch: 108° Ergonomic Cantilever</span>
+                </div>
+                <div class="bg-espresso/92 text-linen backdrop-blur-md px-4 py-3 rounded-2xl border border-brass/40 max-w-[230px] text-right">
+                  <span class="font-mono text-[9px] uppercase tracking-widest text-brass block">TIMBER CALIBRATION</span>
+                  <span class="font-mono text-xs font-medium mt-1 block">45-Day Solar + Kiln Cured</span>
+                  <span class="font-mono text-[10px] text-linen/70 mt-0.5 block">Equilibrium: 8.2% Moisture Content</span>
+                </div>
+              </div>
+
+              <div class="flex flex-wrap justify-between items-end gap-3">
+                <div class="bg-espresso/92 text-linen backdrop-blur-md px-4 py-3 rounded-2xl border border-brass/40 max-w-[250px]">
+                  <span class="font-mono text-[9px] uppercase tracking-widest text-brass block">JOINERY &amp; HARDWARE</span>
+                  <span id="bp-joinery" class="font-mono text-[11px] text-linen/90 mt-1 block">Wedged Mortise-Tenon + Unlacquered Brass Pins</span>
+                </div>
+                <div class="bg-espresso/92 text-linen backdrop-blur-md px-3.5 py-2 rounded-xl border border-brass/40 font-mono text-[10px] text-brass">
+                  LEAD TIME: 6–8 WEEKS COMMISSION
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Bespoke Material & Direct WhatsApp Enquiry Panel (4 Cols) -->
+          <div class="lg:col-span-4 p-6 sm:p-8 bg-linen/95 lg:border-l border-espresso/10 flex flex-col justify-between space-y-6">
+            <div class="space-y-6">
+              <!-- 1. Select Archive Silhouette -->
+              <div>
+                <div class="flex items-center justify-between mb-2.5">
+                  <span class="font-mono text-[10px] uppercase tracking-[0.18em] text-umber">01 / Select Silhouette</span>
+                  <span class="font-mono text-[10px] text-terracotta">4 Models</span>
+                </div>
+                <div class="grid grid-cols-2 gap-2">
+                  <button onclick="select3DPiece('KC-01')" data-piece-btn="KC-01" class="p-3 rounded-xl text-left transition bg-espresso text-linen">
+                    <span class="font-mono text-[10px] text-brass block">KC—01</span>
+                    <span class="font-serif text-base font-medium leading-tight block mt-0.5">Vembanad Chair</span>
+                  </button>
+                  <button onclick="select3DPiece('KC-02')" data-piece-btn="KC-02" class="p-3 rounded-xl text-left transition bg-limestone/80 hover:bg-limestone text-espresso hairline-all">
+                    <span class="font-mono text-[10px] text-umber block">KC—02</span>
+                    <span class="font-serif text-base font-medium leading-tight block mt-0.5">Solis Daybed</span>
+                  </button>
+                  <button onclick="select3DPiece('KC-03')" data-piece-btn="KC-03" class="p-3 rounded-xl text-left transition bg-limestone/80 hover:bg-limestone text-espresso hairline-all">
+                    <span class="font-mono text-[10px] text-umber block">KC—03</span>
+                    <span class="font-serif text-base font-medium leading-tight block mt-0.5">Monolith Table</span>
+                  </button>
+                  <button onclick="select3DPiece('KC-04')" data-piece-btn="KC-04" class="p-3 rounded-xl text-left transition bg-limestone/80 hover:bg-limestone text-espresso hairline-all">
+                    <span class="font-mono text-[10px] text-umber block">KC—04</span>
+                    <span class="font-serif text-base font-medium leading-tight block mt-0.5">Atelier Credenza</span>
+                  </button>
+                </div>
+              </div>
+
+              <!-- 2. Select Timber Finish -->
+              <div>
+                <span class="font-mono text-[10px] uppercase tracking-[0.18em] text-umber block mb-2.5">02 / Seasoned Timber Finish</span>
+                <div class="space-y-2">
+                  <button onclick="set3DTimber('Kiln-Smoked Teak')" data-timber-btn="Kiln-Smoked Teak" class="w-full px-3.5 py-2.5 rounded-xl bg-limestone border border-terracotta flex items-center justify-between text-left transition">
+                    <span class="flex items-center gap-3">
+                      <span class="w-4 h-4 rounded-full bg-[#7A4B26] border border-espresso/25"></span>
+                      <span class="text-xs font-medium text-espresso">Kiln-Smoked Teak</span>
+                    </span>
+                    <span class="font-mono text-[10px] text-umber">8.2% MC</span>
+                  </button>
+                  <button onclick="set3DTimber('Malabar Rosewood')" data-timber-btn="Malabar Rosewood" class="w-full px-3.5 py-2.5 rounded-xl bg-limestone/50 hover:bg-limestone hairline-all flex items-center justify-between text-left transition">
+                    <span class="flex items-center gap-3">
+                      <span class="w-4 h-4 rounded-full bg-[#361B14] border border-espresso/25"></span>
+                      <span class="text-xs font-medium text-espresso">Malabar Rosewood</span>
+                    </span>
+                    <span class="font-mono text-[10px] text-umber">7.9% MC</span>
+                  </button>
+                  <button onclick="set3DTimber('Sun-Bleached Jackwood')" data-timber-btn="Sun-Bleached Jackwood" class="w-full px-3.5 py-2.5 rounded-xl bg-limestone/50 hover:bg-limestone hairline-all flex items-center justify-between text-left transition">
+                    <span class="flex items-center gap-3">
+                      <span class="w-4 h-4 rounded-full bg-[#B9873E] border border-espresso/25"></span>
+                      <span class="text-xs font-medium text-espresso">Sun-Bleached Jackwood</span>
+                    </span>
+                    <span class="font-mono text-[10px] text-umber">8.4% MC</span>
+                  </button>
+                </div>
+              </div>
+
+              <!-- 3. Select Cane Weave & Studio Lighting -->
+              <div class="grid grid-cols-2 gap-3">
+                <div>
+                  <span class="font-mono text-[10px] uppercase tracking-[0.14em] text-umber block mb-2">03 / Cane Weave</span>
+                  <div class="space-y-1.5">
+                    <button onclick="set3DCane('Natural Octagonal Rattan')" data-cane-btn="Natural Octagonal Rattan" class="w-full px-2.5 py-2 rounded-lg bg-limestone border border-terracotta text-[11px] font-medium text-left flex items-center gap-2">
+                      <span class="w-2.5 h-2.5 rounded-full bg-[#CFA96E]"></span>
+                      <span>Natural Cane</span>
+                    </button>
+                    <button onclick="set3DCane('Smoked Carbon Cane')" data-cane-btn="Smoked Carbon Cane" class="w-full px-2.5 py-2 rounded-lg bg-limestone/50 hairline-all text-[11px] font-medium text-left flex items-center gap-2">
+                      <span class="w-2.5 h-2.5 rounded-full bg-[#433931]"></span>
+                      <span>Carbon Cane</span>
+                    </button>
+                  </div>
+                </div>
+
+                <div>
+                  <span class="font-mono text-[10px] uppercase tracking-[0.14em] text-umber block mb-2">04 / Atelier Light</span>
+                  <div class="space-y-1.5">
+                    <button onclick="set3DLighting('morning')" data-light-btn="morning" class="w-full px-2.5 py-2 rounded-lg bg-limestone border border-terracotta text-[11px] font-medium text-left">
+                      Morning Daylight
+                    </button>
+                    <button onclick="set3DLighting('dusk')" data-light-btn="dusk" class="w-full px-2.5 py-2 rounded-lg bg-limestone/50 hairline-all text-[11px] font-medium text-left">
+                      Warm Dusk Lamp
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Direct Commission & WhatsApp Action Block (Zero Cart) -->
+            <div class="pt-5 hairline-t space-y-2.5">
+              <p class="font-mono text-[10px] uppercase tracking-wider text-umber">
+                Commissioned to Order &bull; Direct Studio Concierge
+              </p>
+              <a id="stage-whatsapp-cta" href="#" target="_blank" rel="noopener noreferrer" data-cursor="WHATSAPP" data-cursor-type="whatsapp" class="w-full py-3.5 px-5 rounded-full bg-moss hover:bg-[#2C3E31] text-linen text-xs font-mono uppercase tracking-[0.14em] flex items-center justify-center gap-2.5 transition shadow-md">
+                <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24">
+                  <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/>
+                </svg>
+                <span>Enquire This Spec on WhatsApp</span>
+              </a>
+              <button onclick="openEnquiryModalFromStage()" data-cursor="DOSSIER" class="w-full py-3 px-5 rounded-full hairline-all bg-limestone/60 hover:bg-espresso hover:text-linen text-espresso text-xs font-mono uppercase tracking-[0.14em] transition">
+                Request Private Spec Sheet
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- 4. INTERACTIVE SPATIAL LOOKBOOK (PROPS FURNITURE INSPIRED HOTSPOTS)   -->
+  <!-- ===================================================================== -->
+  <section id="spatial-lookbook" class="scroll-mt-20 py-20 lg:py-28 bg-limestone/70 hairline-t hairline-b">
+    <div class="max-w-[1380px] mx-auto px-5 sm:px-8 lg:px-12">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12 reveal-up">
+        <div>
+          <span class="font-mono text-xs uppercase tracking-monowide text-terracotta">02 / IN SITU SPATIAL LOOKBOOK</span>
+          <h2 class="font-serif text-4xl sm:text-5xl font-light tracking-editorial text-espresso mt-2">
+            The Courtyard Pavilion, <span class="italic font-normal">Fort Kochi</span>
+          </h2>
+        </div>
+        <p class="text-sm text-umber max-w-md font-light leading-relaxed">
+          Select any pulsing brass hotspot pin inside the architectural elevation below to inspect dimensions, joinery notes, and initiate a direct WhatsApp enquiry.
+        </p>
+      </div>
+
+      <!-- Full-Width Architectural Scene with Interactive Pulsing Hotspot Pins -->
+      <div class="relative rounded-[2rem] overflow-hidden hairline-all bg-[#E5DDD0] shadow-xl reveal-up">
+        <!-- Custom Architectural Interior Elevation SVG Artwork (Zero broken external image risk) -->
+        <div class="relative w-full h-[460px] sm:h-[560px] lg:h-[620px] select-none overflow-hidden">
+          <svg class="w-full h-full object-cover" viewBox="0 0 1440 700" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="sunWall" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#EFE9DE"/>
+                <stop offset="55%" stop-color="#E2D8C8"/>
+                <stop offset="100%" stop-color="#D3C6B2"/>
+              </linearGradient>
+              <linearGradient id="sunBeam" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#FFFDF8" stop-opacity="0.55"/>
+                <stop offset="100%" stop-color="#FFFDF8" stop-opacity="0"/>
+              </linearGradient>
+              <linearGradient id="terracottaFloor" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#C9BEB0"/>
+                <stop offset="100%" stop-color="#B3A594"/>
+              </linearGradient>
+            </defs>
+
+            <!-- Lime-Plaster Wall & Courtyard Opening -->
+            <rect width="1440" height="510" fill="url(#sunWall)"/>
+            <!-- Architectural Timber Louvered Window Opening -->
+            <rect x="90" y="70" width="320" height="360" rx="4" fill="#DCE4DC" stroke="#231B15" stroke-width="3"/>
+            <!-- Tropical Foliage Silhouettes outside Window -->
+            <path d="M130 430C150 310 210 220 290 160M210 430C220 330 270 260 350 220" stroke="#384D3E" stroke-width="5" stroke-linecap="round" opacity="0.65"/>
+            <ellipse cx="260" cy="190" rx="55" ry="22" transform="rotate(-28 260 190)" fill="#384D3E" opacity="0.55"/>
+            <ellipse cx="320" cy="240" rx="48" ry="18" transform="rotate(-18 320 240)" fill="#384D3E" opacity="0.45"/>
+            <!-- Diagonal Morning Sunbeam across Room -->
+            <polygon points="90,70 410,70 980,700 220,700" fill="url(#sunBeam)"/>
+
+            <!-- Oxide / Stone Courtyard Floor -->
+            <rect y="510" width="1440" height="190" fill="url(#terracottaFloor)"/>
+            <line x1="0" y1="510" x2="1440" y2="510" stroke="#231B15" stroke-opacity="0.2" stroke-width="1.5"/>
+
+            <!-- Handwoven Jute Rug -->
+            <polygon points="240,545 1220,545 1310,665 150,665" fill="#E6DEC8" stroke="#635549" stroke-opacity="0.35" stroke-width="1.5"/>
+
+            <!-- PIECE 1 (Left): KC-01 Vembanad Cantilever Lounge Chair -->
+            <g transform="translate(270, 355)">
+              <!-- Angled Backrest with Cane Panel -->
+              <polygon points="20,10 115,0 135,115 35,125" fill="#7A4B26" stroke="#231B15" stroke-width="2"/>
+              <polygon points="32,20 105,12 120,102 45,110" fill="#CFA96E"/>
+              <!-- Seat & Cushion -->
+              <rect x="30" y="112" width="130" height="24" rx="8" fill="#F4F0EA" stroke="#231B15" stroke-width="1.5"/>
+              <!-- Cantilever Sled Legs -->
+              <path d="M42,136 L25,215 M145,136 L162,215 M30,192 L156,192" stroke="#231B15" stroke-width="6" stroke-linecap="round"/>
+              <circle cx="152" cy="110" r="4" fill="#B8893E"/>
+            </g>
+
+            <!-- PIECE 2 (Center): KC-03 Monolith Kiln Low Table & Vessel -->
+            <g transform="translate(565, 445)">
+              <rect x="0" y="25" width="270" height="18" rx="4" fill="#6D401E" stroke="#231B15" stroke-width="2"/>
+              <rect x="36" y="43" width="22" height="92" fill="#543015" stroke="#231B15" stroke-width="2"/>
+              <rect x="212" y="43" width="22" height="92" fill="#543015" stroke="#231B15" stroke-width="2"/>
+              <!-- Terracotta Ceramic Vessel on Table -->
+              <path d="M115,25 C108,8 122,-8 135,-8 C148,-8 162,8 155,25 Z" fill="#B65436"/>
+            </g>
+
+            <!-- PIECE 3 (Right): KC-04 Atelier Cane & Brass Credenza -->
+            <g transform="translate(930, 330)">
+              <!-- Main Timber Cabinet -->
+              <rect x="0" y="20" width="380" height="135" rx="6" fill="#5E371B" stroke="#231B15" stroke-width="2.5"/>
+              <!-- Brass Inlay Top Trim -->
+              <rect x="4" y="28" width="372" height="4" fill="#B8893E"/>
+              <!-- 3 Woven Cane Doors -->
+              <rect x="18" y="42" width="106" height="98" rx="3" fill="#CFA96E" stroke="#231B15" stroke-width="1.5"/>
+              <rect x="137" y="42" width="106" height="98" rx="3" fill="#CFA96E" stroke="#231B15" stroke-width="1.5"/>
+              <rect x="256" y="42" width="106" height="98" rx="3" fill="#CFA96E" stroke="#231B15" stroke-width="1.5"/>
+              <!-- Brass Vertical Pulls -->
+              <rect x="112" y="75" width="4" height="32" rx="2" fill="#B8893E"/>
+              <rect x="145" y="75" width="4" height="32" rx="2" fill="#B8893E"/>
+              <rect x="264" y="75" width="4" height="32" rx="2" fill="#B8893E"/>
+              <!-- Tapered Legs + Brass Ferrules -->
+              <line x1="34" y1="155" x2="24" y2="225" stroke="#231B15" stroke-width="7" stroke-linecap="round"/>
+              <line x1="346" y1="155" x2="356" y2="225" stroke="#231B15" stroke-width="7" stroke-linecap="round"/>
+              <circle cx="24" cy="222" r="4" fill="#B8893E"/>
+              <circle cx="356" cy="222" r="4" fill="#B8893E"/>
+            </g>
+          </svg>
+
+          <!-- Interactive Hotspot Pin 1: KC-01 Lounge Chair -->
+          <button onclick="selectLookbookHotspot('KC-01')" data-hotspot="KC-01" data-cursor="HOTSPOT" style="top: 56%; left: 24%;" class="hotspot-pulse absolute -translate-x-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-espresso text-linen border-2 border-brass flex items-center justify-center font-mono text-sm shadow-lg hover:scale-110 transition-transform z-20" aria-label="Inspect Vembanad Cantilever Lounge Chair">
+            +
+          </button>
+
+          <!-- Interactive Hotspot Pin 2: KC-03 Monolith Table -->
+          <button onclick="selectLookbookHotspot('KC-03')" data-hotspot="KC-03" data-cursor="HOTSPOT" style="top: 66%; left: 49%;" class="hotspot-pulse absolute -translate-x-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-espresso text-linen border-2 border-brass flex items-center justify-center font-mono text-sm shadow-lg hover:scale-110 transition-transform z-20" aria-label="Inspect Monolith Kiln Table">
+            +
+          </button>
+
+          <!-- Interactive Hotspot Pin 3: KC-04 Atelier Credenza -->
+          <button onclick="selectLookbookHotspot('KC-04')" data-hotspot="KC-04" data-cursor="HOTSPOT" style="top: 53%; left: 77%;" class="hotspot-pulse absolute -translate-x-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-espresso text-linen border-2 border-brass flex items-center justify-center font-mono text-sm shadow-lg hover:scale-110 transition-transform z-20" aria-label="Inspect Atelier Cane & Brass Credenza">
+            +
+          </button>
+
+          <!-- Floating Glassmorphic Spatial Spec Card -->
+          <div id="lookbook-card" class="absolute bottom-5 right-5 left-5 sm:left-auto sm:w-[400px] bg-linen/92 backdrop-blur-xl rounded-2xl p-5 sm:p-6 hairline-all shadow-2xl z-30 transition-all duration-300">
+            <div class="flex items-center justify-between gap-2">
+              <span id="lb-code" class="px-2.5 py-0.5 rounded bg-espresso text-linen font-mono text-[10px] tracking-wider">KC—01 &bull; IN SITU</span>
+              <span id="lb-mc" class="font-mono text-[10px] text-moss font-medium">8.2% KILN MOISTURE</span>
+            </div>
+
+            <h3 id="lb-title" class="font-serif text-2xl font-medium text-espresso mt-2.5">Vembanad Cantilever Lounge Chair</h3>
+            <p id="lb-desc" class="text-xs text-umber mt-1.5 leading-relaxed">
+              Cantilevered solid teak frame paired with hand-tensioned octagonal rattan cane and raw unbleached linen seat pad.
+            </p>
+
+            <div class="mt-4 pt-3.5 hairline-t flex items-center justify-between text-[11px] font-mono text-espresso">
+              <span id="lb-dim">740 × 860 × 890 mm</span>
+              <span class="text-terracotta">Made to Commission</span>
+            </div>
+
+            <div class="mt-4 grid grid-cols-2 gap-2.5">
+              <button onclick="jumpFromLookbookTo3D()" class="py-2.5 px-3 rounded-full hairline-all bg-limestone hover:bg-espresso hover:text-linen text-espresso font-mono text-[10px] uppercase tracking-wider transition">
+                Inspect in 3D
+              </button>
+              <a id="lb-whatsapp-link" href="#" target="_blank" rel="noopener noreferrer" data-cursor="WHATSAPP" data-cursor-type="whatsapp" class="py-2.5 px-3 rounded-full bg-moss hover:bg-[#2C3E31] text-linen font-mono text-[10px] uppercase tracking-wider text-center transition">
+                WhatsApp Spec
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- 5. CURATED COLLECTION ARCHIVE (NO CART — DOSSIER & WHATSAPP ONLY)     -->
+  <!-- ===================================================================== -->
+  <section id="archive-catalog" class="scroll-mt-20 py-20 lg:py-28">
+    <div class="max-w-[1380px] mx-auto px-5 sm:px-8 lg:px-12">
+      <!-- Section Header & Filter Tabs -->
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-8 hairline-b">
+        <div>
+          <span class="font-mono text-xs uppercase tracking-monowide text-terracotta">03 / PERMANENT COLLECTION ARCHIVE</span>
+          <h2 class="font-serif text-4xl sm:text-5xl font-light tracking-editorial text-espresso mt-2">
+            Commissioned Silhouettes
+          </h2>
+        </div>
+
+        <!-- Category Filters -->
+        <div class="flex flex-wrap gap-2" id="archive-filter-bar">
+          <button onclick="filterArchive('All')" data-arch-filter="All" class="px-4 py-2 rounded-full bg-espresso text-linen font-mono text-[11px] uppercase tracking-wider transition">
+            All Archive (06)
+          </button>
+          <button onclick="filterArchive('Seating')" data-arch-filter="Seating" class="px-4 py-2 rounded-full bg-limestone text-espresso hover:bg-espresso/10 font-mono text-[11px] uppercase tracking-wider transition">
+            Seating
+          </button>
+          <button onclick="filterArchive('Tables')" data-arch-filter="Tables" class="px-4 py-2 rounded-full bg-limestone text-espresso hover:bg-espresso/10 font-mono text-[11px] uppercase tracking-wider transition">
+            Tables
+          </button>
+          <button onclick="filterArchive('Daybeds')" data-arch-filter="Daybeds" class="px-4 py-2 rounded-full bg-limestone text-espresso hover:bg-espresso/10 font-mono text-[11px] uppercase tracking-wider transition">
+            Daybeds
+          </button>
+          <button onclick="filterArchive('Storage')" data-arch-filter="Storage" class="px-4 py-2 rounded-full bg-limestone text-espresso hover:bg-espresso/10 font-mono text-[11px] uppercase tracking-wider transition">
+            Storage
+          </button>
+        </div>
+      </div>
+
+      <!-- Archive Grid -->
+      <div id="archive-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mt-10">
+        <!-- Populated dynamically via JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- 6. CRAFT & KILN SEASONING CHRONICLE (4-STEP INTERACTIVE PROCESS)      -->
+  <!-- ===================================================================== -->
+  <section id="kiln-chronicle" class="scroll-mt-20 py-20 lg:py-28 bg-espresso text-linen">
+    <div class="max-w-[1380px] mx-auto px-5 sm:px-8 lg:px-12">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end pb-12 border-b border-linen/15">
+        <div class="lg:col-span-7">
+          <span class="font-mono text-xs uppercase tracking-monowide text-brass">04 / MATERIAL SCIENCE &amp; CRAFT CHRONICLE</span>
+          <h2 class="font-serif text-4xl sm:text-5xl font-light tracking-editorial text-linen mt-2">
+            Forty-Five Days in the <span class="italic text-brass">Solar Kiln</span> Before a Single Chisel Cut.
+          </h2>
+        </div>
+        <div class="lg:col-span-5">
+          <p class="text-sm text-linen/75 font-light leading-relaxed">
+            Tropical hardwoods move when exposed to coastal humidity or air-conditioned interiors. Our four-stage seasoning and joinery protocol stabilizes every plank to 8.2% equilibrium moisture content.
+          </p>
+        </div>
+      </div>
+
+      <!-- 4-Step Interactive Process Cards -->
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mt-12">
+        <div class="p-7 rounded-3xl bg-linen/[0.04] border border-linen/12 hover:border-brass/50 transition-colors flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between font-mono text-xs text-brass">
+              <span>STEP 01</span>
+              <span>DAYS 01—45</span>
+            </div>
+            <h3 class="font-serif text-2xl font-normal text-linen mt-4">Solar &amp; Kiln Seasoning</h3>
+            <p class="text-xs text-linen/70 mt-3 leading-relaxed font-light">
+              Quarter-sawn Nilambur teak and jackwood slabs are stacked with air-stickers in solar-assisted chambers, gradually reducing internal moisture to 8.2% MC without cellular stress.
+            </p>
+          </div>
+          <div class="pt-6 mt-6 border-t border-linen/10 font-mono text-[10px] text-brass uppercase">
+            Zero-Warp Guarantee
+          </div>
+        </div>
+
+        <div class="p-7 rounded-3xl bg-linen/[0.04] border border-linen/12 hover:border-brass/50 transition-colors flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between font-mono text-xs text-brass">
+              <span>STEP 02</span>
+              <span>DAYS 46—54</span>
+            </div>
+            <h3 class="font-serif text-2xl font-normal text-linen mt-4">Precision Mortise &amp; Tenon</h3>
+            <p class="text-xs text-linen/70 mt-3 leading-relaxed font-light">
+              We eliminate ferrous screws and nails that corrode in coastal air. Structural intersections are locked with wedged mortise-and-tenon joints and hand-turned unlacquered brass pins.
+            </p>
+          </div>
+          <div class="pt-6 mt-6 border-t border-linen/10 font-mono text-[10px] text-brass uppercase">
+            Mechanical Interlock
+          </div>
+        </div>
+
+        <div class="p-7 rounded-3xl bg-linen/[0.04] border border-linen/12 hover:border-brass/50 transition-colors flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between font-mono text-xs text-brass">
+              <span>STEP 03</span>
+              <span>DAYS 55—60</span>
+            </div>
+            <h3 class="font-serif text-2xl font-normal text-linen mt-4">Hand-Loomed Rattan Webbing</h3>
+            <p class="text-xs text-linen/70 mt-3 leading-relaxed font-light">
+              Master weavers tension steamed Western Ghats rattan strands in classical octagonal meshes directly into perimeter spline grooves—creating a taut, cooling surface that breathes.
+            </p>
+          </div>
+          <div class="pt-6 mt-6 border-t border-linen/10 font-mono text-[10px] text-brass uppercase">
+            High-Tensile Natural Cane
+          </div>
+        </div>
+
+        <div class="p-7 rounded-3xl bg-linen/[0.04] border border-linen/12 hover:border-brass/50 transition-colors flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between font-mono text-xs text-brass">
+              <span>STEP 04</span>
+              <span>DAYS 61—65</span>
+            </div>
+            <h3 class="font-serif text-2xl font-normal text-linen mt-4">Beeswax &amp; Tung Oil Rub</h3>
+            <p class="text-xs text-linen/70 mt-3 leading-relaxed font-light">
+              Rather than sealing wood beneath synthetic plastic lacquers, we hand-burnish pure tung oil and raw beeswax into the open grain so the timber develops a living patina over decades.
+            </p>
+          </div>
+          <div class="pt-6 mt-6 border-t border-linen/10 font-mono text-[10px] text-brass uppercase">
+            VOC-Free Tactile Finish
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- 7. ARCHITECTS TRADE PROGRAM & PRIVATE STUDIO CONCIERGE FOOTER         -->
+  <!-- ===================================================================== -->
+  <footer id="trade-concierge" class="scroll-mt-20 pt-20 pb-12 bg-linen hairline-t">
+    <div class="max-w-[1380px] mx-auto px-5 sm:px-8 lg:px-12">
+      <!-- Architectural Trade & Private Commission Callout Banner -->
+      <div class="rounded-[2rem] bg-limestone p-8 sm:p-12 lg:p-14 hairline-all grid grid-cols-1 lg:grid-cols-12 gap-8 items-center mb-16">
+        <div class="lg:col-span-7 space-y-4">
+          <span class="font-mono text-xs uppercase tracking-monowide text-terracotta">05 / ARCHITECTS, INTERIOR DESIGNERS &amp; PRIVATE COLLECTORS</span>
+          <h2 class="font-serif text-3xl sm:text-5xl font-light tracking-editorial text-espresso leading-tight">
+            Request Timber Swatches, CAD/BIM Blocks, or a <span class="italic font-normal">Bespoke Commission.</span>
+          </h2>
+          <p class="text-sm text-umber max-w-xl font-light leading-relaxed">
+            We collaborate closely with residential architects and hospitality studios across India and abroad. Connect directly with our Fort Kochi principal desk via WhatsApp or open a private specification dossier.
+          </p>
+        </div>
+
+        <div class="lg:col-span-5 flex flex-col sm:flex-row lg:flex-col gap-3.5">
+          <a href="https://wa.me/919847012345?text=Hello%20KILN%20%26%20CANE%20Studio%2C%20I%20would%20like%20to%20request%20timber%20swatches%20%2F%20CAD%20blocks%20for%20an%20upcoming%20project." target="_blank" rel="noopener noreferrer" data-cursor="WHATSAPP" data-cursor-type="whatsapp" class="w-full py-4 px-6 rounded-full bg-moss hover:bg-[#2C3E31] text-linen font-mono text-xs uppercase tracking-[0.16em] flex items-center justify-center gap-3 transition shadow-lg">
+            <span>Connect Directly on WhatsApp</span>
+            <span>&rarr;</span>
+          </a>
+          <button onclick="openEnquiryModal('Architect Trade & Swatch Box Request')" data-cursor="ENQUIRE" class="w-full py-4 px-6 rounded-full bg-espresso hover:bg-terracotta text-linen font-mono text-xs uppercase tracking-[0.16em] transition">
+            Open Private Enquiry Form
+          </button>
+        </div>
+      </div>
+
+      <!-- Studio Locations & Colophon -->
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 pb-12 hairline-b">
+        <div class="lg:col-span-5 space-y-3">
+          <p class="font-serif text-3xl font-medium tracking-[0.1em] text-espresso">KILN &amp; CANE</p>
+          <p class="text-xs text-umber max-w-sm leading-relaxed">
+            Architectural furniture atelier dedicated to kiln-seasoned tropical hardwoods, hand-loomed rattan cane, and unlacquered brass joinery.
+          </p>
+          <p class="font-mono text-[11px] text-terracotta pt-1">kilnandcane.in &bull; Direct WhatsApp: +91 98470 12345</p>
+        </div>
+
+        <div class="lg:col-span-4 space-y-2 text-xs text-umber">
+          <p class="font-mono text-[10px] uppercase tracking-widest text-espresso mb-2">Showroom &amp; Kiln Yard</p>
+          <p><strong class="text-espresso font-medium">Fort Kochi Gallery:</strong> 1/412 Princess Street, Fort Kochi, Kerala 682001</p>
+          <p><strong class="text-espresso font-medium">Calicut Kiln Atelier:</strong> Beypore Timber Wharf Road, Kozhikode, Kerala 673015</p>
+        </div>
+
+        <div class="lg:col-span-3 space-y-2 text-xs text-umber font-mono">
+          <p class="text-[10px] uppercase tracking-widest text-espresso mb-2">Studio Hours</p>
+          <p>Tue – Sun: 10:30 – 19:30 IST</p>
+          <p>Private Architect Walkthroughs by Appointment</p>
+          <p class="text-moss pt-1">concierge@kilnandcane.in</p>
+        </div>
+      </div>
+
+      <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 font-mono text-[11px] text-umber">
+        <p>&copy; 2026 KILN &amp; CANE Architectural Furniture Atelier. All Rights Reserved.</p>
+        <p>Handcrafted to Commission &bull; Zero Mass Production</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===================================================================== -->
+  <!-- 8. SLIDE-OVER ARCHITECTURAL DOSSIER DRAWER (NOT A SHOPPING CART)      -->
+  <!-- ===================================================================== -->
+  <div id="dossier-backdrop" onclick="closeDossierDrawer()" class="hidden fixed inset-0 z-50 bg-espresso/60 backdrop-blur-xs transition-opacity"></div>
+  <aside id="dossier-drawer" class="fixed top-0 right-0 z-50 h-full w-full max-w-lg bg-linen border-l border-espresso/15 shadow-2xl transform translate-x-full transition-transform duration-350 flex flex-col" aria-label="Architectural Specification Dossier">
+    <div class="px-6 py-5 bg-limestone hairline-b flex items-center justify-between">
+      <div>
+        <span id="dossier-code" class="font-mono text-[10px] uppercase tracking-widest text-terracotta">SPECIFICATION DOSSIER &bull; KC—01</span>
+        <h2 id="dossier-title" class="font-serif text-2xl sm:text-3xl font-medium text-espresso mt-0.5">Vembanad Cantilever Lounge Chair</h2>
+      </div>
+      <button onclick="closeDossierDrawer()" class="w-10 h-10 rounded-full hairline-all bg-linen hover:bg-espresso hover:text-linen flex items-center justify-center text-lg transition" aria-label="Close Dossier">&times;</button>
+    </div>
+
+    <div class="flex-1 overflow-y-auto p-6 sm:p-8 space-y-6">
+      <!-- Architectural Line Elevation Preview -->
+      <div id="dossier-svg-box" class="h-44 rounded-2xl bg-limestone/75 hairline-all flex items-center justify-center p-4">
+        <!-- Populated dynamically -->
+      </div>
+
+      <p id="dossier-desc" class="text-sm text-umber leading-relaxed font-light">
+        <!-- Populated dynamically -->
+      </p>
+
+      <!-- Technical Specification Table -->
+      <div class="rounded-2xl bg-limestone/60 hairline-all divide-y divide-espresso/10 font-mono text-xs">
+        <div class="px-4 py-3 flex justify-between">
+          <span class="text-umber">Dimensions (W×D×H)</span>
+          <span id="dossier-dim" class="text-espresso font-medium">740 × 860 × 890 mm</span>
+        </div>
+        <div class="px-4 py-3 flex justify-between">
+          <span class="text-umber">Seasoning Standard</span>
+          <span class="text-moss font-medium">45-Day Kiln (8.2% MC)</span>
+        </div>
+        <div class="px-4 py-3 flex justify-between">
+          <span class="text-umber">Joinery &amp; Hardware</span>
+          <span id="dossier-joinery" class="text-espresso">Wedged Mortise &amp; Brass</span>
+        </div>
+        <div class="px-4 py-3 flex justify-between">
+          <span class="text-umber">Commission Lead Time</span>
+          <span class="text-terracotta">6 – 8 Weeks</span>
+        </div>
+      </div>
+
+      <!-- Select Preferred Finishes for WhatsApp / Enquiry Pre-Fill -->
+      <div class="space-y-4 pt-2">
+        <div>
+          <label class="block font-mono text-[10px] uppercase tracking-widest text-umber mb-2">Preferred Timber Species</label>
+          <select id="dossier-timber-select" onchange="syncDossierWhatsAppLink()" class="w-full px-4 py-3 rounded-xl bg-limestone hairline-all text-xs font-medium text-espresso focus:outline-none focus:border-terracotta">
+            <option value="Kiln-Smoked Teak">Kiln-Smoked Teak (8.2% MC)</option>
+            <option value="Malabar Rosewood">Malabar Rosewood (7.9% MC)</option>
+            <option value="Sun-Bleached Jackwood">Sun-Bleached Jackwood (8.4% MC)</option>
+          </select>
+        </div>
+
+        <div>
+          <label class="block font-mono text-[10px] uppercase tracking-widest text-umber mb-2">Preferred Cane Weave</label>
+          <select id="dossier-cane-select" onchange="syncDossierWhatsAppLink()" class="w-full px-4 py-3 rounded-xl bg-limestone hairline-all text-xs font-medium text-espresso focus:outline-none focus:border-terracotta">
+            <option value="Natural Octagonal Rattan">Natural Octagonal Rattan</option>
+            <option value="Smoked Carbon Cane">Smoked Carbon Cane</option>
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <!-- Dossier Action Footer: Direct WhatsApp & Private Enquiry Only -->
+    <div class="p-6 bg-limestone hairline-t space-y-2.5">
+      <a id="dossier-whatsapp-btn" href="#" target="_blank" rel="noopener noreferrer" class="w-full py-3.5 px-5 rounded-full bg-moss hover:bg-[#2C3E31] text-linen font-mono text-xs uppercase tracking-[0.14em] flex items-center justify-center gap-2.5 transition shadow-md">
+        <span>Enquire via WhatsApp with Spec</span>
+        <span>&rarr;</span>
+      </a>
+      <div class="grid grid-cols-2 gap-2.5">
+        <button onclick="openEnquiryFromDossier()" class="py-3 px-4 rounded-full bg-espresso hover:bg-terracotta text-linen font-mono text-[10px] uppercase tracking-wider transition">
+          Private Enquiry Form
+        </button>
+        <button onclick="copyDossierSummary()" class="py-3 px-4 rounded-full hairline-all bg-linen hover:bg-espresso hover:text-linen text-espresso font-mono text-[10px] uppercase tracking-wider transition">
+          Copy Spec Text
+        </button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ===================================================================== -->
+  <!-- 9. PRIVATE COMMISSION ENQUIRY MODAL (ZERO E-COMMERCE CHECKOUT)        -->
+  <!-- ===================================================================== -->
+  <div id="enquiry-modal" class="hidden fixed inset-0 z-50 bg-espresso/70 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-linen hairline-all rounded-[2rem] max-w-lg w-full p-6 sm:p-9 shadow-2xl relative">
+      <button onclick="closeEnquiryModal()" class="absolute top-5 right-5 w-9 h-9 rounded-full bg-limestone hover:bg-espresso hover:text-linen flex items-center justify-center text-lg transition" aria-label="Close Modal">&times;</button>
+
+      <div id="enquiry-form-wrapper">
+        <span class="font-mono text-[10px] uppercase tracking-monowide text-terracotta">DIRECT ATELIER DESK</span>
+        <h3 class="font-serif text-3xl font-normal text-espresso mt-1">Private Commission Enquiry</h3>
+        <p class="text-xs text-umber mt-1.5 leading-relaxed">
+          Share your project details below or connect instantly on WhatsApp. Our Fort Kochi studio responds within 24 hours with bespoke finish options and lead times.
+        </p>
+
+        <form onsubmit="submitPrivateEnquiry(event)" class="mt-5 space-y-3.5">
+          <div>
+            <label class="block font-mono text-[10px] uppercase text-umber mb-1">Piece / Subject of Interest</label>
+            <input id="enquiry-subject-input" type="text" required class="w-full px-4 py-2.5 rounded-xl bg-limestone hairline-all text-xs font-medium text-espresso focus:outline-none focus:border-terracotta" />
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block font-mono text-[10px] uppercase text-umber mb-1">Your Name *</label>
+              <input id="enquiry-name-input" type="text" required placeholder="Ar. Devika Nair" class="w-full px-4 py-2.5 rounded-xl bg-limestone hairline-all text-xs text-espresso focus:outline-none focus:border-terracotta" />
+            </div>
+            <div>
+              <label class="block font-mono text-[10px] uppercase text-umber mb-1">WhatsApp / Phone *</label>
+              <input id="enquiry-phone-input" type="tel" required placeholder="+91 98470 XXXXX" class="w-full px-4 py-2.5 rounded-xl bg-limestone hairline-all text-xs text-espresso focus:outline-none focus:border-terracotta" />
+            </div>
+          </div>
+
+          <div>
+            <label class="block font-mono text-[10px] uppercase text-umber mb-1">City &amp; Custom Notes</label>
+            <textarea id="enquiry-notes-input" rows="3" placeholder="e.g., Kochi / Bengaluru — Custom length 2400mm in Kiln-Smoked Teak..." class="w-full px-4 py-2.5 rounded-xl bg-limestone hairline-all text-xs text-espresso focus:outline-none focus:border-terracotta"></textarea>
+          </div>
+
+          <div class="pt-2 flex flex-col sm:flex-row gap-2.5">
+            <button type="submit" class="flex-1 py-3.5 px-5 rounded-full bg-espresso hover:bg-terracotta text-linen font-mono text-xs uppercase tracking-wider transition">
+              Send Enquiry to Studio
+            </button>
+            <a id="modal-direct-whatsapp" href="https://wa.me/919847012345" target="_blank" rel="noopener noreferrer" class="py-3.5 px-5 rounded-full bg-moss hover:bg-[#2C3E31] text-linen font-mono text-xs uppercase tracking-wider text-center transition">
+              WhatsApp Instead
+            </a>
+          </div>
+        </form>
+      </div>
+
+      <!-- Confirmation View -->
+      <div id="enquiry-success-wrapper" class="hidden py-6 text-center space-y-4">
+        <div class="w-12 h-12 rounded-full bg-moss/15 text-moss mx-auto flex items-center justify-center font-mono font-bold">
+          ✓
+        </div>
+        <span class="font-mono text-[10px] uppercase tracking-widest text-terracotta block">COMMISSION LOGGED</span>
+        <h3 class="font-serif text-3xl text-espresso">Thank You. Your Dossier is with Our Studio.</h3>
+        <p class="text-xs text-umber max-w-sm mx-auto leading-relaxed">
+          Reference <span id="enquiry-ref-id" class="font-mono text-espresso font-semibold">KC-2026-419</span> has been assigned to our Fort Kochi concierge desk.
+        </p>
+        <div class="pt-2">
+          <button onclick="closeEnquiryModal()" class="px-6 py-2.5 rounded-full bg-espresso text-linen font-mono text-xs uppercase tracking-wider">
+            Return to Atelier
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Subtle Notification Banner -->
+  <div id="studio-toast" class="fixed bottom-6 left-6 z-50 transform translate-y-24 opacity-0 pointer-events-none transition-all duration-300">
+    <div class="bg-espresso text-linen px-5 py-3.5 rounded-full border border-brass/40 shadow-xl flex items-center gap-3 font-mono text-xs">
+      <span class="w-2 h-2 rounded-full bg-brass"></span>
+      <span id="studio-toast-text">Specification copied to clipboard</span>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- JAVASCRIPT: ARCHIVE DATA, WHATSAPP BUILDER, MAGNETIC CURSOR & 3JS     -->
+  <!-- ===================================================================== -->
+  <script>
+    const STUDIO_WHATSAPP_NUMBER = '919847012345';
+
+    // -----------------------------------------------------------------------
+    // 1. ARCHITECTURAL FURNITURE ARCHIVE DATA (NO PRICES / NO CART)
+    // -----------------------------------------------------------------------
+    const ARCHIVE_PIECES = [
+      {
+        code: 'KC-01',
+        name: 'Vembanad Cantilever Lounge Chair',
+        category: 'Seating',
+        dimensions: '740 × 860 × 890 mm',
+        seatSpec: 'Seat Pitch: 108° Ergonomic Cantilever',
+        joinery: 'Wedged Mortise-Tenon + Brass Pins',
+        defaultTimber: 'Kiln-Smoked Teak',
+        defaultCane: 'Natural Octagonal Rattan',
+        description: 'Cantilevered solid teak sled frame paired with hand-tensioned octagonal rattan cane backrest and a raw unbleached linen seat cushion.'
+      },
+      {
+        code: 'KC-02',
+        name: 'Solis Woven Cane Daybed',
+        category: 'Daybeds',
+        dimensions: '2040 × 920 × 620 mm',
+        seatSpec: 'Deck Height: 380 mm Low Architectural Profile',
+        joinery: 'Through-Tenon Frame + Turned Brass Feet',
+        defaultTimber: 'Sun-Bleached Jackwood',
+        defaultCane: 'Natural Octagonal Rattan',
+        description: 'Low-slung courtyard daybed featuring a breathable double-woven rattan deck, sloped cane bolster rail, and hand-turned brass ferrules.'
+      },
+      {
+        code: 'KC-03',
+        name: 'Monolith Kiln Dining Table',
+        category: 'Tables',
+        dimensions: '2400 × 1050 × 755 mm',
+        seatSpec: 'Slab Thickness: 46 mm Chamfered Edge',
+        joinery: 'Twin-Slab Brass Butterfly Bowties',
+        defaultTimber: 'Kiln-Smoked Teak',
+        defaultCane: 'Natural Octagonal Rattan',
+        description: 'Architectural dining centerpiece crafted from book-matched 46mm kiln-seasoned teak planks stabilized with flush unlacquered brass butterfly keys.'
+      },
+      {
+        code: 'KC-04',
+        name: 'Atelier Cane & Brass Credenza',
+        category: 'Storage',
+        dimensions: '1850 × 460 × 810 mm',
+        seatSpec: 'Ventilated Interior Timber Shelving',
+        joinery: 'Mitered Carcass + Solid Brass Pulls',
+        defaultTimber: 'Malabar Rosewood',
+        defaultCane: 'Smoked Carbon Cane',
+        description: 'Minimalist sideboard uniting dark Malabar rosewood cabinetry with acoustic-friendly woven rattan shutters and hand-milled brass pulls.'
+      },
+      {
+        code: 'KC-05',
+        name: 'Kochi Veranda Planter Chair',
+        category: 'Seating',
+        dimensions: '790 × 880 × 860 mm',
+        seatSpec: 'Armrest Width: 165 mm Sweeping Plank',
+        joinery: 'Exposed Brass Dowels + Cane Back',
+        defaultTimber: 'Kiln-Smoked Teak',
+        defaultCane: 'Natural Octagonal Rattan',
+        description: 'Contemporary evolution of the coastal planter armchair with wide sculptural armrests and deep handloom linen cushions.'
+      },
+      {
+        code: 'KC-06',
+        name: 'Plinth Low Courtyard Table',
+        category: 'Tables',
+        dimensions: '1350 × 780 × 340 mm',
+        seatSpec: 'Recessed Shadow-Gap Plinth Base',
+        joinery: 'Hidden Dovetail Apron + Cane Shelf',
+        defaultTimber: 'Malabar Rosewood',
+        defaultCane: 'Natural Octagonal Rattan',
+        description: 'Grounded architectural coffee table featuring a monolithic chamfered top above a suspended woven rattan magazine shelf.'
+      }
+    ];
+
+    // Current Interactive 3D & Dossier State
+    let current3DCode = 'KC-01';
+    let current3DTimber = 'Kiln-Smoked Teak';
+    let current3DCane = 'Natural Octagonal Rattan';
+    let currentLookbookCode = 'KC-01';
+    let activeDossierPiece = ARCHIVE_PIECES[0];
+
+    // Helper: Build Dynamic WhatsApp Enquiry URL
+    function buildWhatsAppUrl(pieceCode, pieceName, timber, cane, dimensions) {
+      const text = `Hello KILN & CANE Atelier, I would like to enquire about commissioning:\n• Piece: ${pieceName} (${pieceCode})\n• Timber Finish: ${timber}\n• Cane Weave: ${cane}\n• Dimensions: ${dimensions}\nPlease share availability, finish swatches, and bespoke lead time.`;
+      return `https://wa.me/${STUDIO_WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`;
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('studio-toast');
+      document.getElementById('studio-toast-text').textContent = msg;
+      toast.classList.remove('translate-y-24', 'opacity-0');
+      clearTimeout(window._toastTimeout);
+      window._toastTimeout = setTimeout(() => {
+        toast.classList.add('translate-y-24', 'opacity-0');
+      }, 3200);
+    }
+
+    // -----------------------------------------------------------------------
+    // 2. PRELOADER & MAGNETIC FOLLOWER CURSOR
+    // -----------------------------------------------------------------------
+    function runPreloader() {
+      const counterEl = document.getElementById('preloader-counter');
+      const barEl = document.getElementById('preloader-bar');
+      const preloader = document.getElementById('preloader');
+      let progress = 0;
+
+      const interval = setInterval(() => {
+        progress += Math.floor(Math.random() * 14) + 8;
+        if (progress >= 100) {
+          progress = 100;
+          clearInterval(interval);
+          counterEl.textContent = '100%';
+          barEl.style.width = '100%';
+          setTimeout(() => {
+            preloader.classList.add('curtain-up');
+            triggerScrollReveals();
+          }, 320);
+        } else {
+          counterEl.textContent = String(progress).padStart(2, '0') + '%';
+          barEl.style.width = progress + '%';
+        }
+      }, 55);
+    }
+
+    function initMagneticCursor() {
+      const cursor = document.getElementById('magnetic-cursor');
+      const label = document.getElementById('cursor-label');
+      if (!cursor || window.matchMedia('(pointer: coarse)').matches) return;
+
+      let mouseX = -100, mouseY = -100;
+      let curX = -100, curY = -100;
+
+      window.addEventListener('mousemove', e => {
+        mouseX = e.clientX;
+        mouseY = e.clientY;
+      });
+
+      function animateCursor() {
+        curX += (mouseX - curX) * 0.18;
+        curY += (mouseY - curY) * 0.18;
+        cursor.style.transform = `translate3d(${curX}px, ${curY}px, 0) translate(-50%, -50%)`;
+        requestAnimationFrame(animateCursor);
+      }
+      animateCursor();
+
+      document.addEventListener('mouseover', e => {
+        const target = e.target.closest('[data-cursor]');
+        if (target) {
+          const text = target.getAttribute('data-cursor');
+          const type = target.getAttribute('data-cursor-type');
+          label.textContent = text;
+          label.classList.remove('opacity-0');
+          cursor.classList.add('is-pill');
+          cursor.classList.toggle('is-whatsapp', type === 'whatsapp');
+        } else {
+          label.classList.add('opacity-0');
+          cursor.classList.remove('is-pill', 'is-whatsapp');
+        }
+      });
+    }
+
+    function triggerScrollReveals() {
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('in-view');
+          }
+        });
+      }, { threshold: 0.12 });
+
+      document.querySelectorAll('.reveal-up').forEach(el => observer.observe(el));
+    }
+
+    // -----------------------------------------------------------------------
+    // 3. ARCHIVE GALLERY RENDERING & SLIDE-OVER DOSSIER DRAWER
+    // -----------------------------------------------------------------------
+    function getArchitecturalSVG(code) {
+      if (code === 'KC-01' || code === 'KC-05') {
+        return `<svg class="w-44 h-28 text-espresso" viewBox="0 0 220 120" fill="none">
+          <path d="M55 96L72 64H142L166 24" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+          <path d="M72 64L62 102M142 64L152 102M65 88H149" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+          <path d="M148 54L174 18" stroke="#B65436" stroke-width="2" stroke-linecap="round"/>
+          <circle cx="150" cy="54" r="3" fill="#B8893E"/>
+        </svg>`;
+      }
+      if (code === 'KC-02') {
+        return `<svg class="w-48 h-28 text-espresso" viewBox="0 0 240 120" fill="none">
+          <rect x="24" y="64" width="192" height="12" rx="3" stroke="currentColor" stroke-width="2.2"/>
+          <path d="M180 64L204 34" stroke="#B65436" stroke-width="2.2" stroke-linecap="round"/>
+          <path d="M40 76V98M200 76V98" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+          <line x1="32" y1="58" x2="176" y2="58" stroke="#B8893E" stroke-width="2" stroke-dasharray="4 4"/>
+        </svg>`;
+      }
+      if (code === 'KC-03' || code === 'KC-06') {
+        return `<svg class="w-48 h-28 text-espresso" viewBox="0 0 240 120" fill="none">
+          <rect x="24" y="38" width="192" height="10" rx="2" stroke="currentColor" stroke-width="2.2"/>
+          <path d="M56 48L46 98M184 48L194 98M52 78H188" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          <polygon points="113,43 120,39 120,47" fill="#B8893E"/>
+          <polygon points="127,43 120,39 120,47" fill="#B8893E"/>
+        </svg>`;
+      }
+      return `<svg class="w-48 h-28 text-espresso" viewBox="0 0 240 120" fill="none">
+        <rect x="30" y="30" width="180" height="50" rx="4" stroke="currentColor" stroke-width="2.2"/>
+        <line x1="90" y1="30" x2="90" y2="80" stroke="currentColor" stroke-width="1.4"/>
+        <line x1="150" y1="30" x2="150" y2="80" stroke="currentColor" stroke-width="1.4"/>
+        <line x1="34" y1="38" x2="206" y2="38" stroke="#B8893E" stroke-width="1.6"/>
+        <path d="M48 80L42 102M192 80L198 102" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+      </svg>`;
+    }
+
+    function renderArchiveGrid(category = 'All') {
+      const grid = document.getElementById('archive-grid');
+      const items = category === 'All'
+        ? ARCHIVE_PIECES
+        : ARCHIVE_PIECES.filter(p => p.category === category);
+
+      grid.innerHTML = items.map(piece => {
+        const waUrl = buildWhatsAppUrl(piece.code, piece.name, piece.defaultTimber, piece.defaultCane, piece.dimensions);
+        return `
+          <article class="group rounded-[1.75rem] bg-limestone/65 hover:bg-limestone hairline-all p-6 sm:p-7 flex flex-col justify-between transition-all duration-300">
+            <div>
+              <div class="flex items-center justify-between font-mono text-[11px]">
+                <span class="px-2.5 py-0.5 rounded bg-espresso text-linen">${piece.code}</span>
+                <span class="uppercase tracking-wider text-umber">${piece.category}</span>
+              </div>
+
+              <!-- Elevation Schematic Box -->
+              <div onclick="openDossierDrawer('${piece.code}')" data-cursor="INSPECT" class="my-5 h-44 rounded-2xl bg-linen hairline-all flex flex-col items-center justify-center relative cursor-pointer overflow-hidden group-hover:border-terracotta/40 transition-colors">
+                <div class="group-hover:scale-105 transition-transform duration-500">
+                  ${getArchitecturalSVG(piece.code)}
+                </div>
+                <span class="font-mono text-[10px] uppercase tracking-widest text-umber mt-1">${piece.dimensions}</span>
+              </div>
+
+              <h3 onclick="openDossierDrawer('${piece.code}')" class="font-serif text-2xl font-medium text-espresso group-hover:text-terracotta transition-colors cursor-pointer">
+                ${piece.name}
+              </h3>
+              <p class="text-xs text-umber mt-2 leading-relaxed font-light">${piece.description}</p>
+            </div>
+
+            <div class="mt-6 pt-4 hairline-t space-y-3">
+              <div class="flex items-center justify-between font-mono text-[10px] text-umber">
+                <span>${piece.defaultTimber}</span>
+                <span class="text-moss">8.2% MC</span>
+              </div>
+
+              <div class="grid grid-cols-2 gap-2.5">
+                <button onclick="openDossierDrawer('${piece.code}')" data-cursor="DOSSIER" class="py-2.5 px-3.5 rounded-full hairline-all bg-linen hover:bg-espresso hover:text-linen text-espresso font-mono text-[10px] uppercase tracking-wider transition">
+                  Spec Dossier
+                </button>
+                <a href="${waUrl}" target="_blank" rel="noopener noreferrer" data-cursor="WHATSAPP" data-cursor-type="whatsapp" class="py-2.5 px-3.5 rounded-full bg-moss hover:bg-[#2C3E31] text-linen font-mono text-[10px] uppercase tracking-wider text-center transition">
+                  WhatsApp
+                </a>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function filterArchive(category) {
+      document.querySelectorAll('[data-arch-filter]').forEach(btn => {
+        const active = btn.dataset.archFilter === category;
+        btn.classList.toggle('bg-espresso', active);
+        btn.classList.toggle('text-linen', active);
+        btn.classList.toggle('bg-limestone', !active);
+        btn.classList.toggle('text-espresso', !active);
+      });
+      renderArchiveGrid(category);
+    }
+
+    function openDossierDrawer(code) {
+      const piece = ARCHIVE_PIECES.find(p => p.code === code) || ARCHIVE_PIECES[0];
+      activeDossierPiece = piece;
+
+      document.getElementById('dossier-code').textContent = `SPECIFICATION DOSSIER • ${piece.code}`;
+      document.getElementById('dossier-title').textContent = piece.name;
+      document.getElementById('dossier-svg-box').innerHTML = getArchitecturalSVG(piece.code);
+      document.getElementById('dossier-desc').textContent = piece.description;
+      document.getElementById('dossier-dim').textContent = piece.dimensions;
+      document.getElementById('dossier-joinery').textContent = piece.joinery;
+
+      document.getElementById('dossier-timber-select').value = piece.defaultTimber;
+      document.getElementById('dossier-cane-select').value = piece.defaultCane;
+      syncDossierWhatsAppLink();
+
+      document.getElementById('dossier-backdrop').classList.remove('hidden');
+      document.getElementById('dossier-drawer').classList.remove('translate-x-full');
+    }
+
+    function closeDossierDrawer() {
+      document.getElementById('dossier-backdrop').classList.add('hidden');
+      document.getElementById('dossier-drawer').classList.add('translate-x-full');
+    }
+
+    function syncDossierWhatsAppLink() {
+      const timber = document.getElementById('dossier-timber-select').value;
+      const cane = document.getElementById('dossier-cane-select').value;
+      const url = buildWhatsAppUrl(activeDossierPiece.code, activeDossierPiece.name, timber, cane, activeDossierPiece.dimensions);
+      document.getElementById('dossier-whatsapp-btn').href = url;
+    }
+
+    function copyDossierSummary() {
+      const timber = document.getElementById('dossier-timber-select').value;
+      const cane = document.getElementById('dossier-cane-select').value;
+      const text = `KILN & CANE SPECIFICATION DOSSIER\nPiece: ${activeDossierPiece.name} (${activeDossierPiece.code})\nTimber: ${timber} (8.2% MC)\nCane Weave: ${cane}\nDimensions: ${activeDossierPiece.dimensions}\nJoinery: ${activeDossierPiece.joinery}\nAtelier: Fort Kochi & Calicut, Kerala`;
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      document.body.removeChild(ta);
+      showToast('Specification Dossier copied to clipboard');
+    }
+
+    // -----------------------------------------------------------------------
+    // 4. INTERACTIVE SPATIAL LOOKBOOK HOTSPOTS
+    // -----------------------------------------------------------------------
+    function selectLookbookHotspot(code) {
+      currentLookbookCode = code;
+      const piece = ARCHIVE_PIECES.find(p => p.code === code) || ARCHIVE_PIECES[0];
+
+      document.querySelectorAll('[data-hotspot]').forEach(pin => {
+        const active = pin.dataset.hotspot === code;
+        pin.classList.toggle('bg-terracotta', active);
+        pin.classList.toggle('bg-espresso', !active);
+      });
+
+      document.getElementById('lb-code').textContent = `${piece.code} • IN SITU`;
+      document.getElementById('lb-title').textContent = piece.name;
+      document.getElementById('lb-desc').textContent = piece.description;
+      document.getElementById('lb-dim').textContent = piece.dimensions;
+      document.getElementById('lb-whatsapp-link').href = buildWhatsAppUrl(
+        piece.code, piece.name, piece.defaultTimber, piece.defaultCane, piece.dimensions
+      );
+    }
+
+    function jumpFromLookbookTo3D() {
+      const supported3D = ['KC-01', 'KC-02', 'KC-03', 'KC-04'];
+      const targetCode = supported3D.includes(currentLookbookCode) ? currentLookbookCode : 'KC-01';
+      select3DPiece(targetCode);
+      document.getElementById('atelier-3d').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    // -----------------------------------------------------------------------
+    // 5. PRIVATE ENQUIRY MODAL (DIRECT STUDIO COMMISSION)
+    // -----------------------------------------------------------------------
+    function openEnquiryModal(subjectText) {
+      document.getElementById('enquiry-form-wrapper').classList.remove('hidden');
+      document.getElementById('enquiry-success-wrapper').classList.add('hidden');
+      document.getElementById('enquiry-subject-input').value = subjectText;
+      document.getElementById('modal-direct-whatsapp').href = `https://wa.me/${STUDIO_WHATSAPP_NUMBER}?text=${encodeURIComponent('Hello KILN & CANE Atelier, I would like to enquire regarding: ' + subjectText)}`;
+      document.getElementById('enquiry-modal').classList.remove('hidden');
+    }
+
+    function openEnquiryModalFromStage() {
+      const piece = ARCHIVE_PIECES.find(p => p.code === current3DCode) || ARCHIVE_PIECES[0];
+      openEnquiryModal(`${piece.code}: ${piece.name} (${current3DTimber} / ${current3DCane})`);
+    }
+
+    function openEnquiryFromDossier() {
+      const timber = document.getElementById('dossier-timber-select').value;
+      const cane = document.getElementById('dossier-cane-select').value;
+      closeDossierDrawer();
+      openEnquiryModal(`${activeDossierPiece.code}: ${activeDossierPiece.name} (${timber} / ${cane})`);
+    }
+
+    function closeEnquiryModal() {
+      document.getElementById('enquiry-modal').classList.add('hidden');
+    }
+
+    function submitPrivateEnquiry(e) {
+      e.preventDefault();
+      const ref = 'KC-2026-' + Math.floor(100 + Math.random() * 900);
+      document.getElementById('enquiry-ref-id').textContent = ref;
+      document.getElementById('enquiry-form-wrapper').classList.add('hidden');
+      document.getElementById('enquiry-success-wrapper').classList.remove('hidden');
+    }
+
+    // -----------------------------------------------------------------------
+    // 6. PROCEDURAL THREE.JS (WEBGL) 3D FURNITURE ATELIER ENGINE
+    // -----------------------------------------------------------------------
+    let scene, camera, renderer, hemiLight, dirLight, rimLight, activeMeshGroup;
+    let timberMat, caneMat, brassMat, linenMat;
+    let targetRotY = 0.52, currentRotY = 0.52;
+    let targetRotX = 0.06, currentRotX = 0.06;
+    let isDragging = false, prevPointerX = 0, prevPointerY = 0;
+
+    function createProceduralWoodTexture(baseHex, grainHex) {
+      const canvas = document.createElement('canvas');
+      canvas.width = 512;
+      canvas.height = 512;
+      const ctx = canvas.getContext('2d');
+      ctx.fillStyle = baseHex;
+      ctx.fillRect(0, 0, 512, 512);
+
+      for (let i = 0; i < 150; i++) {
+        const y = (i / 150) * 512;
+        ctx.beginPath();
+        ctx.strokeStyle = grainHex;
+        ctx.globalAlpha = 0.09 + Math.random() * 0.14;
+        ctx.lineWidth = 1 + Math.random() * 2.2;
+        ctx.moveTo(0, y);
+        for (let x = 0; x <= 512; x += 32) {
+          const wave = Math.sin(x * 0.015 + i * 0.3) * 3.5 + (Math.random() - 0.5) * 1.8;
+          ctx.lineTo(x, y + wave);
+        }
+        ctx.stroke();
+      }
+      const tex = new THREE.CanvasTexture(canvas);
+      tex.wrapS = THREE.RepeatWrapping;
+      tex.wrapT = THREE.RepeatWrapping;
+      return tex;
+    }
+
+    function createOctagonalCaneTexture(isCarbon = false) {
+      const canvas = document.createElement('canvas');
+      canvas.width = 256;
+      canvas.height = 256;
+      const ctx = canvas.getContext('2d');
+
+      ctx.fillStyle = isCarbon ? '#362F29' : '#CFA96E';
+      ctx.fillRect(0, 0, 256, 256);
+
+      ctx.strokeStyle = isCarbon ? '#1D1814' : '#7E5B2B';
+      ctx.lineWidth = 3;
+      for (let i = 0; i < 256; i += 16) {
+        ctx.beginPath();
+        ctx.moveTo(i, 0);
+        ctx.lineTo(i, 256);
+        ctx.stroke();
+        ctx.beginPath();
+        ctx.moveTo(0, i);
+        ctx.lineTo(256, i);
+        ctx.stroke();
+      }
+
+      ctx.strokeStyle = isCarbon ? '#574C42' : '#E7CA99';
+      ctx.lineWidth = 1.4;
+      for (let i = -256; i < 512; i += 16) {
+        ctx.beginPath();
+        ctx.moveTo(i, 0);
+        ctx.lineTo(i + 256, 256);
+        ctx.stroke();
+        ctx.beginPath();
+        ctx.moveTo(i + 256, 0);
+        ctx.lineTo(i, 256);
+        ctx.stroke();
+      }
+
+      const tex = new THREE.CanvasTexture(canvas);
+      tex.wrapS = THREE.RepeatWrapping;
+      tex.wrapT = THREE.RepeatWrapping;
+      tex.repeat.set(3.5, 3.5);
+      return tex;
+    }
+
+    function createLinenTexture() {
+      const canvas = document.createElement('canvas');
+      canvas.width = 256;
+      canvas.height = 256;
+      const ctx = canvas.getContext('2d');
+      ctx.fillStyle = '#EFE9DD';
+      ctx.fillRect(0, 0, 256, 256);
+      ctx.fillStyle = 'rgba(35, 27, 21, 0.05)';
+      for (let i = 0; i < 256; i += 4) {
+        ctx.fillRect(i, 0, 1, 256);
+        ctx.fillRect(0, i, 256, 1);
+      }
+      const tex = new THREE.CanvasTexture(canvas);
+      tex.wrapS = THREE.RepeatWrapping;
+      tex.wrapT = THREE.RepeatWrapping;
+      tex.repeat.set(3, 3);
+      return tex;
+    }
+
+    function buildArchitecturalMesh(code) {
+      const group = new THREE.Group();
+      const addPart = (geo, mat, pos, rot) => {
+        const m = new THREE.Mesh(geo, mat);
+        if (pos) m.position.set(pos[0], pos[1], pos[2]);
+        if (rot) m.rotation.set(rot[0], rot[1], rot[2]);
+        m.castShadow = true;
+        m.receiveShadow = true;
+        group.add(m);
+        return m;
+      };
+
+      if (code === 'KC-01') {
+        // KC-01: Vembanad Cantilever Lounge Chair
+        // Angled Sled Side Frames
+        [-0.66, 0.66].forEach(x => {
+          // Front vertical angled leg
+          addPart(new THREE.BoxGeometry(0.085, 0.78, 0.09), timberMat, [x, 0.39, 0.54], [0.14, 0, 0]);
+          // Rear angled leg
+          addPart(new THREE.BoxGeometry(0.085, 0.74, 0.09), timberMat, [x, 0.37, -0.52], [-0.18, 0, 0]);
+          // Floor sled runner
+          addPart(new THREE.BoxGeometry(0.085, 0.06, 1.24), timberMat, [x, 0.03, 0.01]);
+          // Sculpted cantilever armrest
+          addPart(new THREE.BoxGeometry(0.11, 0.05, 1.18), timberMat, [x, 1.02, 0.02], [-0.08, 0, 0]);
+          // Brass mortise pin accent
+          addPart(new THREE.CylinderGeometry(0.018, 0.018, 0.12, 12), brassMat, [x, 0.76, 0.5], [0, 0, Math.PI / 2]);
+        });
+
+        // Seat Platform & Unbleached Linen Cushion
+        addPart(new THREE.BoxGeometry(1.32, 0.08, 1.24), timberMat, [0, 0.66, 0.04], [-0.06, 0, 0]);
+        addPart(new THREE.BoxGeometry(1.24, 0.16, 1.16), linenMat, [0, 0.77, 0.06], [-0.06, 0, 0]);
+
+        // Angled Octagonal Cane Backrest Frame
+        const backGroup = new THREE.Group();
+        backGroup.position.set(0, 0.74, -0.52);
+        backGroup.rotation.x = -0.34;
+        [-0.62, 0.62].forEach(x => {
+          const stile = new THREE.Mesh(new THREE.BoxGeometry(0.08, 1.18, 0.08), timberMat);
+          stile.position.set(x, 0.58, 0);
+          stile.castShadow = true;
+          backGroup.add(stile);
+        });
+        const topRail = new THREE.Mesh(new THREE.BoxGeometry(1.32, 0.11, 0.08), timberMat);
+        topRail.position.set(0, 1.12, 0);
+        topRail.castShadow = true;
+        backGroup.add(topRail);
+
+        const botRail = new THREE.Mesh(new THREE.BoxGeometry(1.32, 0.09, 0.08), timberMat);
+        botRail.position.set(0, 0.06, 0);
+        backGroup.add(botRail);
+
+        // Woven Cane Panel
+        const canePanel = new THREE.Mesh(new THREE.BoxGeometry(1.16, 0.96, 0.025), caneMat);
+        canePanel.position.set(0, 0.59, 0);
+        canePanel.castShadow = true;
+        backGroup.add(canePanel);
+
+        group.add(backGroup);
+
+      } else if (code === 'KC-02') {
+        // KC-02: Solis Woven Cane Daybed
+        // Perimeter Timber Frame
+        addPart(new THREE.BoxGeometry(2.65, 0.12, 1.28), timberMat, [0, 0.48, 0]);
+        // Woven Rattan Cane Deck
+        addPart(new THREE.BoxGeometry(2.48, 0.13, 1.12), caneMat, [0, 0.485, 0]);
+        // Raw Linen Mattress Pad & Bolster
+        addPart(new THREE.BoxGeometry(2.15, 0.14, 1.06), linenMat, [-0.12, 0.61, 0]);
+        addPart(new THREE.CylinderGeometry(0.14, 0.14, 0.98, 20), linenMat, [0.95, 0.72, 0], [Math.PI / 2, 0, 0]);
+
+        // Sloped Cane Headrest Rail
+        addPart(new THREE.BoxGeometry(0.08, 0.62, 1.24), timberMat, [1.28, 0.74, 0], [0, 0, -0.24]);
+        addPart(new THREE.BoxGeometry(0.03, 0.48, 1.1), caneMat, [1.28, 0.74, 0], [0, 0, -0.24]);
+
+        // 4 Turned Timber Legs with Brass Ferrules
+        [[-1.18, 0.24, 0.52], [1.18, 0.24, 0.52], [-1.18, 0.24, -0.52], [1.18, 0.24, -0.52]].forEach(p => {
+          addPart(new THREE.CylinderGeometry(0.055, 0.038, 0.48, 16), timberMat, p);
+          addPart(new THREE.CylinderGeometry(0.04, 0.038, 0.09, 16), brassMat, [p[0], 0.045, p[2]]);
+        });
+
+      } else if (code === 'KC-03') {
+        // KC-03: Monolith Kiln Dining Table
+        // Twin Book-Matched Chamfered Slabs
+        addPart(new THREE.BoxGeometry(2.8, 0.11, 0.62), timberMat, [0, 1.08, 0.32]);
+        addPart(new THREE.BoxGeometry(2.8, 0.11, 0.62), timberMat, [0, 1.08, -0.32]);
+
+        // 3 Unlacquered Brass Butterfly Bowtie Inlays
+        [-0.85, 0, 0.85].forEach(x => {
+          addPart(new THREE.BoxGeometry(0.14, 0.116, 0.22), brassMat, [x, 1.08, 0], [0, 0.26, 0]);
+          addPart(new THREE.BoxGeometry(0.14, 0.116, 0.22), brassMat, [x, 1.08, 0], [0, -0.26, 0]);
+        });
+
+        // Sculptural Architectural Trestle Legs
+        [-0.95, 0.95].forEach(x => {
+          addPart(new THREE.BoxGeometry(0.16, 1.04, 0.78), timberMat, [x, 0.52, 0]);
+          addPart(new THREE.BoxGeometry(0.22, 0.07, 1.02), timberMat, [x, 0.035, 0]);
+        });
+        // Central Mortise Stretcher + Brass Wedges
+        addPart(new THREE.BoxGeometry(2.36, 0.09, 0.12), timberMat, [0, 0.42, 0]);
+        [-1.14, 1.14].forEach(x => {
+          addPart(new THREE.BoxGeometry(0.035, 0.18, 0.05), brassMat, [x, 0.42, 0]);
+        });
+
+      } else {
+        // KC-04: Atelier Cane & Brass Credenza
+        addPart(new THREE.BoxGeometry(2.5, 0.82, 0.78), timberMat, [0, 0.86, 0]);
+        // Brass Horizontal Inlay Band
+        addPart(new THREE.BoxGeometry(2.52, 0.028, 0.8), brassMat, [0, 1.22, 0]);
+
+        // 4 Woven Cane Doors + Brass Vertical Pulls
+        [-0.92, -0.31, 0.31, 0.92].forEach(x => {
+          addPart(new THREE.BoxGeometry(0.55, 0.68, 0.035), caneMat, [x, 0.83, 0.39]);
+          addPart(new THREE.BoxGeometry(0.022, 0.24, 0.035), brassMat, [x + (x < 0 ? 0.21 : -0.21), 0.83, 0.42]);
+        });
+
+        // Tapered Legs + Brass Ferrules
+        [[-1.1, 0.23, 0.3], [1.1, 0.23, 0.3], [-1.1, 0.23, -0.3], [1.1, 0.23, -0.3]].forEach(p => {
+          addPart(new THREE.CylinderGeometry(0.05, 0.032, 0.46, 14), timberMat, p);
+          addPart(new THREE.CylinderGeometry(0.036, 0.032, 0.1, 14), brassMat, [p[0], 0.05, p[2]]);
+        });
+      }
+      return group;
+    }
+
+    function initThreeAtelier() {
+      const canvas = document.getElementById('three-atelier-canvas');
+      const wrapper = document.getElementById('three-stage-wrapper');
+      if (!canvas || !wrapper) return;
+
+      scene = new THREE.Scene();
+      camera = new THREE.PerspectiveCamera(36, wrapper.clientWidth / wrapper.clientHeight, 0.1, 100);
+      camera.position.set(2.9, 2.05, 3.35);
+      camera.lookAt(0, 0.65, 0);
+
+      renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
+      renderer.setSize(wrapper.clientWidth, wrapper.clientHeight);
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+      renderer.shadowMap.enabled = true;
+      renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+      renderer.outputEncoding = THREE.sRGBEncoding;
+
+      // Studio Lighting
+      hemiLight = new THREE.HemisphereLight(0xFFF9EE, 0x8C7B6B, 0.92);
+      scene.add(hemiLight);
+
+      dirLight = new THREE.DirectionalLight(0xFFE7BD, 1.18);
+      dirLight.position.set(3.8, 5.8, 4.2);
+      dirLight.castShadow = true;
+      dirLight.shadow.mapSize.width = 1024;
+      dirLight.shadow.mapSize.height = 1024;
+      scene.add(dirLight);
+
+      rimLight = new THREE.DirectionalLight(0xB8893E, 0.42);
+      rimLight.position.set(-4.2, 3.0, -3.5);
+      scene.add(rimLight);
+
+      // Floor Shadow Disc + Brass Plinth Ring
+      const floorMesh = new THREE.Mesh(
+        new THREE.CircleGeometry(2.5, 64),
+        new THREE.ShadowMaterial({ opacity: 0.14 })
+      );
+      floorMesh.rotation.x = -Math.PI / 2;
+      floorMesh.receiveShadow = true;
+      scene.add(floorMesh);
+
+      const compassRing = new THREE.Mesh(
+        new THREE.RingGeometry(1.72, 1.74, 72),
+        new THREE.MeshBasicMaterial({ color: 0xB8893E, side: THREE.DoubleSide, transparent: true, opacity: 0.35 })
+      );
+      compassRing.rotation.x = -Math.PI / 2;
+      compassRing.position.y = 0.002;
+      scene.add(compassRing);
+
+      // Shared Procedural Materials
+      timberMat = new THREE.MeshStandardMaterial({
+        map: createProceduralWoodTexture('#7A4B26', '#3E220D'),
+        roughness: 0.42,
+        metalness: 0.05
+      });
+      caneMat = new THREE.MeshStandardMaterial({
+        map: createOctagonalCaneTexture(false),
+        roughness: 0.65,
+        metalness: 0.02
+      });
+      brassMat = new THREE.MeshStandardMaterial({
+        color: 0xB8893E,
+        roughness: 0.25,
+        metalness: 0.85
+      });
+      linenMat = new THREE.MeshStandardMaterial({
+        map: createLinenTexture(),
+        roughness: 0.9,
+        metalness: 0.0
+      });
+
+      activeMeshGroup = buildArchitecturalMesh(current3DCode);
+      scene.add(activeMeshGroup);
+
+      // Orbit Pointer Controls (Mouse & Touch)
+      const onDown = (x, y) => {
+        isDragging = true;
+        prevPointerX = x;
+        prevPointerY = y;
+      };
+      const onMove = (x, y) => {
+        if (!isDragging) return;
+        targetRotY += (x - prevPointerX) * 0.01;
+        targetRotX = Math.max(-0.22, Math.min(0.42, targetRotX + (y - prevPointerY) * 0.006));
+        prevPointerX = x;
+        prevPointerY = y;
+      };
+      const onUp = () => { isDragging = false; };
+
+      wrapper.addEventListener('mousedown', e => onDown(e.clientX, e.clientY));
+      window.addEventListener('mousemove', e => onMove(e.clientX, e.clientY));
+      window.addEventListener('mouseup', onUp);
+
+      wrapper.addEventListener('touchstart', e => {
+        if (e.touches.length === 1) onDown(e.touches[0].clientX, e.touches[0].clientY);
+      }, { passive: true });
+      wrapper.addEventListener('touchmove', e => {
+        if (e.touches.length === 1) onMove(e.touches[0].clientX, e.touches[0].clientY);
+      }, { passive: true });
+      wrapper.addEventListener('touchend', onUp);
+
+      window.addEventListener('resize', () => {
+        if (!wrapper.clientWidth) return;
+        camera.aspect = wrapper.clientWidth / wrapper.clientHeight;
+        camera.updateProjectionMatrix();
+        renderer.setSize(wrapper.clientWidth, wrapper.clientHeight);
+      });
+
+      syncStageWhatsAppCTA();
+    }
+
+    function animateThreeLoop() {
+      requestAnimationFrame(animateThreeLoop);
+      if (!renderer || !activeMeshGroup) return;
+
+      const t = performance.now() * 0.001;
+      if (!isDragging) {
+        targetRotY += 0.002;
+      }
+      currentRotY += (targetRotY - currentRotY) * 0.08;
+      currentRotX += (targetRotX - currentRotX) * 0.08;
+
+      activeMeshGroup.rotation.y = currentRotY;
+      activeMeshGroup.rotation.x = currentRotX;
+      activeMeshGroup.position.y = Math.sin(t * 1.4) * 0.01;
+
+      renderer.render(scene, camera);
+    }
+
+    function select3DPiece(code) {
+      current3DCode = code;
+      const piece = ARCHIVE_PIECES.find(p => p.code === code) || ARCHIVE_PIECES[0];
+
+      scene.remove(activeMeshGroup);
+      activeMeshGroup = buildArchitecturalMesh(code);
+      scene.add(activeMeshGroup);
+
+      // Update HUD
+      document.getElementById('stage-code-badge').textContent = piece.code.replace('-', '—');
+      document.getElementById('stage-piece-title').textContent = piece.name;
+      document.getElementById('stage-piece-sub').textContent = `${current3DTimber} • ${current3DCane} • ${piece.dimensions}`;
+      document.getElementById('bp-dimensions').textContent = `W × D × H: ${piece.dimensions}`;
+      document.getElementById('bp-seat-height').textContent = piece.seatSpec;
+      document.getElementById('bp-joinery').textContent = piece.joinery;
+
+      // Update Button Highlights
+      document.querySelectorAll('[data-piece-btn]').forEach(btn => {
+        const active = btn.dataset.pieceBtn === code;
+        btn.classList.toggle('bg-espresso', active);
+        btn.classList.toggle('text-linen', active);
+        btn.classList.toggle('bg-limestone/80', !active);
+        btn.classList.toggle('text-espresso', !active);
+        btn.classList.toggle('hairline-all', !active);
+      });
+
+      syncStageWhatsAppCTA();
+    }
+
+    function set3DTimber(timberName) {
+      current3DTimber = timberName;
+      const map = {
+        'Kiln-Smoked Teak': { base: '#7A4B26', grain: '#3E220D', rough: 0.42 },
+        'Malabar Rosewood': { base: '#361B14', grain: '#170804', rough: 0.34 },
+        'Sun-Bleached Jackwood': { base: '#B9873E', grain: '#734E18', rough: 0.46 }
+      };
+      const cfg = map[timberName];
+      timberMat.map = createProceduralWoodTexture(cfg.base, cfg.grain);
+      timberMat.roughness = cfg.rough;
+      timberMat.needsUpdate = true;
+
+      document.querySelectorAll('[data-timber-btn]').forEach(btn => {
+        const active = btn.dataset.timberBtn === timberName;
+        btn.classList.toggle('bg-limestone', active);
+        btn.classList.toggle('border', active);
+        btn.classList.toggle('border-terracotta', active);
+        btn.classList.toggle('bg-limestone/50', !active);
+      });
+
+      const piece = ARCHIVE_PIECES.find(p => p.code === current3DCode) || ARCHIVE_PIECES[0];
+      document.getElementById('stage-piece-sub').textContent = `${current3DTimber} • ${current3DCane} • ${piece.dimensions}`;
+      syncStageWhatsAppCTA();
+    }
+
+    function set3DCane(caneName) {
+      current3DCane = caneName;
+      const isCarbon = caneName === 'Smoked Carbon Cane';
+      caneMat.map = createOctagonalCaneTexture(isCarbon);
+      caneMat.needsUpdate = true;
+
+      document.querySelectorAll('[data-cane-btn]').forEach(btn => {
+        const active = btn.dataset.caneBtn === caneName;
+        btn.classList.toggle('bg-limestone', active);
+        btn.classList.toggle('border', active);
+        btn.classList.toggle('border-terracotta', active);
+        btn.classList.toggle('bg-limestone/50', !active);
+      });
+
+      const piece = ARCHIVE_PIECES.find(p => p.code === current3DCode) || ARCHIVE_PIECES[0];
+      document.getElementById('stage-piece-sub').textContent = `${current3DTimber} • ${current3DCane} • ${piece.dimensions}`;
+      syncStageWhatsAppCTA();
+    }
+
+    function set3DLighting(mode) {
+      if (mode === 'morning') {
+        hemiLight.color.setHex(0xFFF9EE);
+        hemiLight.groundColor.setHex(0x8C7B6B);
+        dirLight.color.setHex(0xFFE7BD);
+        dirLight.intensity = 1.18;
+      } else {
+        hemiLight.color.setHex(0xF5D2A2);
+        hemiLight.groundColor.setHex(0x3B2618);
+        dirLight.color.setHex(0xFFAA4C);
+        dirLight.intensity = 1.38;
+      }
+
+      document.querySelectorAll('[data-light-btn]').forEach(btn => {
+        const active = btn.dataset.lightBtn === mode;
+        btn.classList.toggle('bg-limestone', active);
+        btn.classList.toggle('border', active);
+        btn.classList.toggle('border-terracotta', active);
+        btn.classList.toggle('bg-limestone/50', !active);
+      });
+    }
+
+    function toggleBlueprintOverlay() {
+      const overlay = document.getElementById('blueprint-overlay');
+      const btn = document.getElementById('blueprint-toggle-btn');
+      const isHidden = overlay.classList.contains('hidden');
+      overlay.classList.toggle('hidden', !isHidden);
+      btn.classList.toggle('bg-espresso', isHidden);
+      btn.classList.toggle('text-linen', isHidden);
+    }
+
+    function resetStageCamera() {
+      targetRotY = 0.52;
+      targetRotX = 0.06;
+    }
+
+    function syncStageWhatsAppCTA() {
+      const piece = ARCHIVE_PIECES.find(p => p.code === current3DCode) || ARCHIVE_PIECES[0];
+      document.getElementById('stage-whatsapp-cta').href = buildWhatsAppUrl(
+        piece.code, piece.name, current3DTimber, current3DCane, piece.dimensions
+      );
+    }
+
+    // -----------------------------------------------------------------------
+    // 7. BOOTSTRAP ON WINDOW LOAD
+    // -----------------------------------------------------------------------
+    window.onload = function () {
+      runPreloader();
+      initMagneticCursor();
+      renderArchiveGrid('All');
+      selectLookbookHotspot('KC-01');
+      initThreeAtelier();
+      animateThreeLoop();
+    };
+  </script>
+</body>
+</html>
