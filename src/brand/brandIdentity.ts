@@ -39,9 +39,9 @@ export const BRAND_IDENTITY = {
     'UNLACQUERED BRASS',
   ] as const,
   typography: {
-    displaySerif: "'Cormorant Garamond', Georgia, serif",
-    geometricSans: "'Plus Jakarta Sans', system-ui, sans-serif",
-    tabularMono: "'JetBrains Mono', monospace",
+    displaySerif: "'Newsreader', Georgia, serif",
+    geometricSans: "'DM Sans', system-ui, sans-serif",
+    tabularMono: "'IBM Plex Mono', monospace",
   },
   assets: {
     monogramPng: '/brand/kc-monogram-2k.png',

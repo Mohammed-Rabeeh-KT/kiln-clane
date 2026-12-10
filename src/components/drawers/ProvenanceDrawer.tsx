@@ -178,7 +178,7 @@ export function ProvenanceDrawer({
           {/* 01. Timber Seasoning & Origin */}
           <section className="dossier-block">
             <div className="dossier-eyebrow">
-              01. TIMBER SEASONING &amp; ORIGIN
+              TIMBER SEASONING &amp; ORIGIN
             </div>
             <div
               style={{
@@ -213,7 +213,7 @@ export function ProvenanceDrawer({
           {/* 02. Hand-Tensioned Octagonal Cane */}
           <section className="dossier-block">
             <div className="dossier-eyebrow">
-              02. HAND-TENSIONED OCTAGONAL CANE
+              HAND-TENSIONED OCTAGONAL CANE
             </div>
             <div
               style={{
@@ -247,7 +247,7 @@ export function ProvenanceDrawer({
           {/* 03. Structural Joinery Anatomy */}
           <section className="dossier-block">
             <div className="dossier-eyebrow">
-              03. STRUCTURAL JOINERY ANATOMY
+              STRUCTURAL JOINERY ANATOMY
             </div>
             <div
               style={{
@@ -269,7 +269,7 @@ export function ProvenanceDrawer({
 
           {/* 04. Longevity & Care Ritual */}
           <section className="dossier-block">
-            <div className="dossier-eyebrow">04. LONGEVITY &amp; CARE RITUAL</div>
+            <div className="dossier-eyebrow">LONGEVITY &amp; CARE RITUAL</div>
             <p className="dossier-copy">{item.careNotes}</p>
             <p className="dossier-copy" style={{ marginTop: '0.5rem' }}>
               Unlacquered brass hardware will oxidize gracefully into a warm

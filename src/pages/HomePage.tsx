@@ -43,7 +43,6 @@ export function HomePage({
     <>
       <HeroSection
         flagshipPiece={pieces[0]}
-        totalCount={pieces.length}
         onInspectFlagship={onInspectFlagship}
       />
 

@@ -143,17 +143,6 @@ export function CollectionExplorer({
               </span>
             </span>
           </h2>
-          <span
-            style={{
-              fontFamily: 'var(--font-mono)',
-              fontSize: '0.72rem',
-              letterSpacing: '0.16em',
-              color: 'var(--accent-brass)',
-              textTransform: 'uppercase',
-            }}
-          >
-            {String(pieces.length).padStart(2, '0')} Pieces
-          </span>
         </div>
 
         {/* Minimal Two-State Hairline Toggle */}

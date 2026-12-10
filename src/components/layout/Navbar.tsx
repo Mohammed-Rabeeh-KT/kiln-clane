@@ -1,15 +1,15 @@
 import { useEffect, useState } from 'react';
-import { Menu, X } from 'lucide-react';
+import { ArrowUpRight, Menu, Moon, Sun, X } from 'lucide-react';
 import { KilnClaneBrand } from '../brand/KilnClaneBrand.tsx';
 import { useTheme } from '../../context/ThemeContext.tsx';
 import { useSmoothScroll } from '../../providers/SmoothScrollProvider.tsx';
 
 const SECTION_LINKS = [
-  { label: 'Collection', target: '#archive', id: 'archive', index: '01' },
-  { label: '3D Atelier', target: '#atelier', id: 'atelier', index: '02' },
-  { label: 'Our Story', target: '#story', id: 'story', index: '03' },
-  { label: 'Clients', target: '#testimonials', id: 'testimonials', index: '04' },
-  { label: 'Contact', target: '#contact', id: 'contact', index: '05' },
+  { label: 'Collection', target: '#archive', id: 'archive' },
+  { label: '3D Atelier', target: '#atelier', id: 'atelier' },
+  { label: 'Our Story', target: '#story', id: 'story' },
+  { label: 'Clients', target: '#testimonials', id: 'testimonials' },
+  { label: 'Contact', target: '#contact', id: 'contact' },
 ] as const;
 
 export function Navbar() {
@@ -142,51 +142,32 @@ export function Navbar() {
             })}
           </nav>
 
-          {/* Right: Compact Theme Toggle + Commission CTA + Mobile Menu */}
+          {/* Right: Refined Theme Switcher + Architectural Commission CTA + Mobile Menu */}
           <div
             style={{
               display: 'flex',
               alignItems: 'center',
-              gap: '0.75rem',
+              gap: '0.85rem',
             }}
           >
             <div
               role="group"
               aria-label="Color theme switcher"
-              style={{
-                display: 'inline-flex',
-                alignItems: 'center',
-                padding: '3px',
-                border: '1px solid var(--hairline)',
-                backgroundColor: 'var(--bg-surface)',
-              }}
+              className="atelier-theme-switch"
             >
               {(['obsidian', 'alabaster'] as const).map((mode) => {
                 const active = theme === mode;
+                const Icon = mode === 'obsidian' ? Moon : Sun;
                 return (
                   <button
                     key={mode}
                     type="button"
                     onClick={() => setTheme(mode)}
                     aria-pressed={active}
-                    className="atelier-theme-btn"
-                    style={{
-                      padding: '5px 9px',
-                      border: 'none',
-                      cursor: 'pointer',
-                      fontFamily: 'var(--font-mono)',
-                      fontSize: '0.62rem',
-                      letterSpacing: '0.12em',
-                      textTransform: 'uppercase',
-                      backgroundColor: active
-                        ? 'var(--accent-brass)'
-                        : 'transparent',
-                      color: active ? 'var(--cta-ink)' : 'var(--ink-muted)',
-                      transition:
-                        'background-color 240ms cubic-bezier(0.22, 1, 0.36, 1), color 240ms cubic-bezier(0.22, 1, 0.36, 1)',
-                    }}
+                    className={`atelier-theme-btn ${active ? 'is-active' : ''}`}
                   >
-                    {mode === 'obsidian' ? 'Obsidian' : 'Alabaster'}
+                    <Icon size={11} strokeWidth={1.75} aria-hidden="true" />
+                    <span>{mode === 'obsidian' ? 'Obsidian' : 'Alabaster'}</span>
                   </button>
                 );
               })}
@@ -198,21 +179,10 @@ export function Navbar() {
                 e.preventDefault();
                 handleJump('#contact');
               }}
-              className="atelier-nav-cta-wrap"
-              style={{
-                padding: '9px 16px',
-                border: '1px solid var(--accent-brass)',
-                backgroundColor: 'var(--accent-terracotta)',
-                color: '#FBEADB',
-                fontFamily: 'var(--font-mono)',
-                fontSize: '0.68rem',
-                letterSpacing: '0.14em',
-                textTransform: 'uppercase',
-                textDecoration: 'none',
-                whiteSpace: 'nowrap',
-              }}
+              className="atelier-nav-cta-wrap atelier-nav-cta"
             >
-              Commission
+              <span>Commission</span>
+              <ArrowUpRight size={13} strokeWidth={1.6} aria-hidden="true" />
             </a>
 
             <button
@@ -299,16 +269,6 @@ export function Navbar() {
                 >
                   {link.label}
                 </span>
-                <span
-                  style={{
-                    fontFamily: 'var(--font-mono)',
-                    fontSize: '0.72rem',
-                    letterSpacing: '0.16em',
-                    color: 'var(--accent-brass)',
-                  }}
-                >
-                  {link.index}
-                </span>
               </a>
             );
           })}
@@ -323,20 +283,24 @@ export function Navbar() {
             }}
             style={{
               width: '100%',
-              display: 'block',
-              textAlign: 'center',
+              display: 'inline-flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              gap: '0.5rem',
               padding: '15px 20px',
               border: '1px solid var(--accent-brass)',
-              backgroundColor: 'var(--accent-terracotta)',
-              color: '#FBEADB',
+              backgroundColor: 'var(--accent-brass)',
+              color: 'var(--cta-ink)',
               fontFamily: 'var(--font-mono)',
               fontSize: '0.74rem',
+              fontWeight: 500,
               letterSpacing: '0.16em',
               textTransform: 'uppercase',
               textDecoration: 'none',
             }}
           >
-            Commission
+            <span>Commission</span>
+            <ArrowUpRight size={14} strokeWidth={1.75} aria-hidden="true" />
           </a>
           <div
             style={{
@@ -386,6 +350,78 @@ export function Navbar() {
         .nav-hairline-link.is-active::after {
           transform: scaleX(1);
         }
+        .atelier-theme-switch {
+          display: inline-flex;
+          align-items: center;
+          gap: 2px;
+          padding: 3px;
+          border-radius: 999px;
+          border: 1px solid var(--hairline-strong);
+          background-color: var(--bg-surface);
+        }
+        .atelier-theme-btn {
+          display: inline-flex;
+          align-items: center;
+          gap: 5px;
+          padding: 5px 11px;
+          border-radius: 999px;
+          border: 1px solid transparent;
+          background-color: transparent;
+          color: var(--ink-muted);
+          cursor: pointer;
+          font-family: var(--font-mono);
+          font-size: 0.62rem;
+          letter-spacing: 0.12em;
+          text-transform: uppercase;
+          transition:
+            background-color 240ms cubic-bezier(0.22, 1, 0.36, 1),
+            color 240ms cubic-bezier(0.22, 1, 0.36, 1),
+            border-color 240ms cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .atelier-theme-btn:hover {
+          color: var(--ink-primary);
+        }
+        .atelier-theme-btn.is-active {
+          background-color: var(--bg-canvas);
+          border-color: var(--hairline-strong);
+          color: var(--ink-primary);
+        }
+        .atelier-theme-btn.is-active svg {
+          color: var(--accent-brass);
+        }
+        .atelier-nav-cta {
+          display: inline-flex;
+          align-items: center;
+          gap: 6px;
+          padding: 8px 16px;
+          border: 1px solid var(--accent-brass);
+          background-color: transparent;
+          color: var(--ink-primary);
+          font-family: var(--font-mono);
+          font-size: 0.66rem;
+          font-weight: 500;
+          letter-spacing: 0.16em;
+          text-transform: uppercase;
+          text-decoration: none;
+          white-space: nowrap;
+          transition:
+            background-color 240ms cubic-bezier(0.22, 1, 0.36, 1),
+            color 240ms cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .atelier-nav-cta svg {
+          color: var(--accent-brass);
+          transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1), color 240ms ease;
+        }
+        .atelier-nav-cta:hover,
+        .atelier-nav-cta:focus-visible {
+          background-color: var(--accent-brass);
+          color: var(--cta-ink);
+        }
+        .atelier-nav-cta:hover svg,
+        .atelier-nav-cta:focus-visible svg {
+          color: var(--cta-ink);
+          transform: translate(1px, -1px);
+        }
         .atelier-mobile-menu-btn {
           display: none;
         }
@@ -400,9 +436,9 @@ export function Navbar() {
         }
         @media (max-width: 640px) {
           .atelier-theme-btn {
-            padding: 4px 8px !important;
-            font-size: 0.6rem !important;
-            letter-spacing: 0.08em !important;
+            padding: 4px 8px;
+            font-size: 0.58rem;
+            letter-spacing: 0.08em;
           }
         }
       `}</style>

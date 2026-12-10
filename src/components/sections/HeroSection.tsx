@@ -11,7 +11,6 @@ gsap.registerPlugin(ScrollTrigger);
 
 interface HeroSectionProps {
   flagshipPiece: NormalizedArchivePiece;
-  totalCount: number;
   onInspectFlagship: (code: string) => void;
 }
 
@@ -24,7 +23,6 @@ const STUDIO_MATERIALS = [
 
 export function HeroSection({
   flagshipPiece,
-  totalCount,
   onInspectFlagship,
 }: HeroSectionProps) {
   const sectionRef = useRef<HTMLElement>(null);
@@ -220,9 +218,7 @@ export function HeroSection({
                   textDecoration: 'none',
                 }}
               >
-                <span>
-                  Explore {String(totalCount).padStart(2, '0')} Pieces
-                </span>
+                <span>Explore Collection</span>
                 <ArrowDown size={14} />
               </a>
             </div>

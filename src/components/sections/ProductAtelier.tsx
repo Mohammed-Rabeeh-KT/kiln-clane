@@ -266,7 +266,7 @@ export function ProductAtelier({
                 color: 'var(--ink-muted)',
               }}
             >
-              <span>01 / Seasoned Timber Finish</span>
+              <span>Seasoned Timber Finish</span>
               <span style={{ color: 'var(--accent-brass)' }}>{activeTimber}</span>
             </div>
 
@@ -347,7 +347,7 @@ export function ProductAtelier({
                 color: 'var(--ink-muted)',
               }}
             >
-              <span>02 / Woven Cane</span>
+              <span>Woven Cane</span>
               <span style={{ color: 'var(--accent-brass)' }}>{activeCane}</span>
             </div>
 
@@ -416,7 +416,7 @@ export function ProductAtelier({
                 marginBottom: '0.75rem',
               }}
             >
-              03 / Architectural Dimension &amp; Craft Ledger
+              Architectural Dimension &amp; Craft Ledger
             </div>
 
             <dl style={{ margin: 0, borderTop: '1px solid var(--hairline)' }}>

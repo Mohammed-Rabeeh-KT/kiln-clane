@@ -107,17 +107,6 @@ export function BespokeSampleSection({
             Select Up to 3 Swatches
           </h2>
         </div>
-
-        <span
-          style={{
-            fontFamily: 'var(--font-mono)',
-            fontSize: '0.7rem',
-            letterSpacing: '0.16em',
-            color: 'var(--accent-brass)',
-          }}
-        >
-          {selected.length} / 3 SELECTED
-        </span>
       </div>
 
       {/* Swatch Selector Grid */}

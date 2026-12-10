@@ -107,7 +107,6 @@ function AtelierShell() {
       <main>
         <HeroSection
           flagshipPiece={NORMALIZED_CATALOG[0]}
-          totalCount={NORMALIZED_CATALOG.length}
           onInspectFlagship={selectPieceAndScroll}
         />
 

@@ -29,7 +29,7 @@ export function WorkshopStorySection() {
         }}
       >
         <span style={{ color: 'var(--accent-brass)' }}>
-          03 / WORKSHOP &amp; STORY
+          WORKSHOP &amp; STORY
         </span>
         <span>
           BEYPORE KILN • {RAW_ATELIER_INFO.kilnSeasoningDays}-DAY SOLAR
@@ -80,7 +80,7 @@ export function WorkshopStorySection() {
               textTransform: 'uppercase',
             }}
           >
-            <span>FIG. 01 — HAND-TENSIONED OCTAGONAL WEAVE</span>
+            <span>HAND-TENSIONED OCTAGONAL WEAVE</span>
             <span style={{ color: 'var(--accent-brass)' }}>WESTERN GHATS RATTAN</span>
           </div>
         </div>
