@@ -256,7 +256,7 @@ export function AtelierFooter({ pieces, onSelectPiece }: AtelierFooterProps) {
             <div>
               <button
                 type="button"
-                onClick={toggleTheme}
+                onClick={(e) => toggleTheme({ x: e.clientX, y: e.clientY })}
                 style={{
                   padding: '9px 16px',
                   borderRadius: '999px',

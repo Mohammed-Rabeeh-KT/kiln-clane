@@ -92,3 +92,14 @@
 .arch-link:focus-visible::after {
   transform: scaleX(1);
 }
+
+/* Smooth Circular View Transition for Theme Switching */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+::view-transition-new(root) {
+  z-index: 9999;
+}

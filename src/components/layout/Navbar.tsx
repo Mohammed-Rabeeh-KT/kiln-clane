@@ -155,12 +155,20 @@ export function Navbar() {
               flexShrink: 0,
             }}
           >
-            {/* Full Desktop Theme Switcher */}
+            {/* Full Desktop Theme Switcher with Sliding Pill */}
             <div
               role="group"
               aria-label="Color theme switcher"
               className="atelier-theme-switch"
             >
+              <span
+                aria-hidden="true"
+                className="atelier-theme-thumb"
+                style={{
+                  transform:
+                    theme === 'obsidian' ? 'translateX(0%)' : 'translateX(100%)',
+                }}
+              />
               {(['obsidian', 'alabaster'] as const).map((mode) => {
                 const active = theme === mode;
                 const Icon = mode === 'obsidian' ? Moon : Sun;
@@ -168,7 +176,9 @@ export function Navbar() {
                   <button
                     key={mode}
                     type="button"
-                    onClick={() => setTheme(mode)}
+                    onClick={(e) =>
+                      setTheme(mode, { x: e.clientX, y: e.clientY })
+                    }
                     aria-pressed={active}
                     className={`atelier-theme-btn ${active ? 'is-active' : ''}`}
                   >
@@ -179,20 +189,31 @@ export function Navbar() {
               })}
             </div>
 
-            {/* Compact Icon Theme Toggle for Narrow Phones */}
+            {/* Animated Icon Theme Toggle for Mobile & Tablet */}
             <button
               type="button"
-              onClick={toggleTheme}
+              onClick={(e) => toggleTheme({ x: e.clientX, y: e.clientY })}
               aria-label={`Switch to ${
                 theme === 'obsidian' ? 'Alabaster light' : 'Obsidian dark'
               } theme`}
               className="atelier-mobile-theme-btn"
             >
-              {theme === 'obsidian' ? (
-                <Sun size={15} strokeWidth={1.65} />
-              ) : (
-                <Moon size={15} strokeWidth={1.65} />
-              )}
+              <span className="atelier-mobile-theme-icon-wrap" aria-hidden="true">
+                <Sun
+                  size={16}
+                  strokeWidth={1.6}
+                  className={`atelier-theme-glyph ${
+                    theme === 'obsidian' ? 'is-visible' : 'is-hidden-sun'
+                  }`}
+                />
+                <Moon
+                  size={16}
+                  strokeWidth={1.6}
+                  className={`atelier-theme-glyph ${
+                    theme === 'alabaster' ? 'is-visible' : 'is-hidden-moon'
+                  }`}
+                />
+              </span>
             </button>
 
             {/* Right-Side Mobile Menu Trigger */}
@@ -376,6 +397,7 @@ export function Navbar() {
               </div>
               <div
                 style={{
+                  position: 'relative',
                   display: 'grid',
                   gridTemplateColumns: 'repeat(2, minmax(0, 1fr))',
                   borderRadius: '999px',
@@ -384,6 +406,25 @@ export function Navbar() {
                   backgroundColor: 'var(--bg-surface)',
                 }}
               >
+                <span
+                  aria-hidden="true"
+                  style={{
+                    position: 'absolute',
+                    top: '3px',
+                    bottom: '3px',
+                    left: '3px',
+                    width: 'calc(50% - 3px)',
+                    borderRadius: '999px',
+                    backgroundColor: 'var(--accent-brass)',
+                    transform:
+                      theme === 'obsidian'
+                        ? 'translateX(0%)'
+                        : 'translateX(100%)',
+                    transition:
+                      'transform 340ms cubic-bezier(0.22, 1, 0.36, 1)',
+                    pointerEvents: 'none',
+                  }}
+                />
                 {(['obsidian', 'alabaster'] as const).map((mode) => {
                   const active = theme === mode;
                   const Icon = mode === 'obsidian' ? Moon : Sun;
@@ -391,9 +432,13 @@ export function Navbar() {
                     <button
                       key={mode}
                       type="button"
-                      onClick={() => setTheme(mode)}
+                      onClick={(e) =>
+                        setTheme(mode, { x: e.clientX, y: e.clientY })
+                      }
                       aria-pressed={active}
                       style={{
+                        position: 'relative',
+                        zIndex: 1,
                         display: 'inline-flex',
                         alignItems: 'center',
                         justifyContent: 'center',
@@ -401,17 +446,14 @@ export function Navbar() {
                         padding: '9px 10px',
                         borderRadius: '999px',
                         border: 'none',
-                        backgroundColor: active
-                          ? 'var(--accent-brass)'
-                          : 'transparent',
+                        backgroundColor: 'transparent',
                         color: active ? 'var(--cta-ink)' : 'var(--ink-muted)',
                         fontFamily: 'var(--font-mono)',
                         fontSize: '0.66rem',
                         letterSpacing: '0.12em',
                         textTransform: 'uppercase',
                         cursor: 'pointer',
-                        transition:
-                          'background-color 240ms cubic-bezier(0.22, 1, 0.36, 1), color 240ms ease',
+                        transition: 'color 240ms ease',
                       }}
                     >
                       <Icon size={12} />
@@ -498,18 +540,34 @@ export function Navbar() {
           transform: scaleX(1);
         }
         .atelier-theme-switch {
-          display: inline-flex;
+          position: relative;
+          display: inline-grid;
+          grid-template-columns: repeat(2, minmax(0, 1fr));
           align-items: center;
           padding: 3px;
           border-radius: 999px;
           border: 1px solid var(--hairline);
           background-color: var(--bg-surface);
         }
+        .atelier-theme-thumb {
+          position: absolute;
+          top: 3px;
+          bottom: 3px;
+          left: 3px;
+          width: calc(50% - 3px);
+          border-radius: 999px;
+          background-color: var(--accent-brass);
+          transition: transform 360ms cubic-bezier(0.22, 1, 0.36, 1);
+          pointer-events: none;
+        }
         .atelier-theme-btn {
+          position: relative;
+          z-index: 1;
           display: inline-flex;
           align-items: center;
+          justify-content: center;
           gap: 5px;
-          padding: 5px 11px;
+          padding: 5px 12px;
           border-radius: 999px;
           border: none;
           background-color: transparent;
@@ -519,13 +577,36 @@ export function Navbar() {
           letter-spacing: 0.12em;
           text-transform: uppercase;
           cursor: pointer;
-          transition:
-            background-color 240ms cubic-bezier(0.22, 1, 0.36, 1),
-            color 240ms cubic-bezier(0.22, 1, 0.36, 1);
+          transition: color 240ms cubic-bezier(0.22, 1, 0.36, 1);
         }
         .atelier-theme-btn.is-active {
-          background-color: var(--accent-brass);
           color: var(--cta-ink);
+        }
+        .atelier-mobile-theme-icon-wrap {
+          position: relative;
+          width: 18px;
+          height: 18px;
+          display: inline-flex;
+          align-items: center;
+          justify-content: center;
+        }
+        .atelier-theme-glyph {
+          position: absolute;
+          transition:
+            transform 360ms cubic-bezier(0.22, 1, 0.36, 1),
+            opacity 260ms ease;
+        }
+        .atelier-theme-glyph.is-visible {
+          opacity: 1;
+          transform: rotate(0deg) scale(1);
+        }
+        .atelier-theme-glyph.is-hidden-sun {
+          opacity: 0;
+          transform: rotate(90deg) scale(0.5);
+        }
+        .atelier-theme-glyph.is-hidden-moon {
+          opacity: 0;
+          transform: rotate(-90deg) scale(0.5);
         }
         .atelier-mobile-menu-btn,
         .atelier-mobile-theme-btn {
