@@ -1,4 +1,5 @@
 import { useEffect, useRef } from 'react';
+import { Link } from 'react-router-dom';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { ExternalLink } from 'lucide-react';
@@ -109,44 +110,90 @@ export function AtelierFooter({ pieces, onSelectPiece }: AtelierFooterProps) {
             </div>
           </div>
 
-          {/* Direct Archive Quick-Links (KC-01 through KC-06) */}
-          <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
-            <div
-              style={{
-                fontFamily: 'var(--font-mono)',
-                fontSize: '0.68rem',
-                letterSpacing: '0.18em',
-                color: '#E69B5F',
-                textTransform: 'uppercase',
-              }}
-            >
-              Archive Quick-Links
+          {/* Studio Pages & Archive Quick-Links */}
+          <div style={{ display: 'flex', flexDirection: 'column', gap: '1.5rem' }}>
+            <div style={{ display: 'flex', flexDirection: 'column', gap: '0.6rem' }}>
+              <div
+                style={{
+                  fontFamily: 'var(--font-mono)',
+                  fontSize: '0.68rem',
+                  letterSpacing: '0.18em',
+                  color: '#E69B5F',
+                  textTransform: 'uppercase',
+                }}
+              >
+                Studio Directory
+              </div>
+              <div
+                style={{
+                  display: 'flex',
+                  flexWrap: 'wrap',
+                  gap: '0.5rem 1.15rem',
+                }}
+              >
+                {[
+                  { label: 'Flagship', to: '/' },
+                  { label: 'Story & Kiln', to: '/story' },
+                  { label: 'Archive & 3D', to: '/archive' },
+                  { label: 'Bespoke Trade', to: '/bespoke' },
+                  { label: 'Contact', to: '/contact' },
+                ].map((page) => (
+                  <Link
+                    key={page.to}
+                    to={page.to}
+                    style={{
+                      color: 'rgba(251, 234, 219, 0.84)',
+                      fontFamily: 'var(--font-mono)',
+                      fontSize: '0.7rem',
+                      letterSpacing: '0.12em',
+                      textTransform: 'uppercase',
+                      textDecoration: 'none',
+                    }}
+                  >
+                    {page.label}
+                  </Link>
+                ))}
+              </div>
             </div>
-            <div style={{ display: 'flex', flexDirection: 'column', gap: '0.45rem' }}>
-              {pieces.map((piece) => (
-                <button
-                  key={piece.code}
-                  type="button"
-                  onClick={() => onSelectPiece(piece.code)}
-                  style={{
-                    background: 'none',
-                    border: 'none',
-                    padding: '4px 0',
-                    textAlign: 'left',
-                    cursor: 'pointer',
-                    color: 'rgba(251, 234, 219, 0.78)',
-                    fontFamily: 'var(--font-mono)',
-                    fontSize: '0.72rem',
-                    letterSpacing: '0.08em',
-                    display: 'inline-flex',
-                    alignItems: 'center',
-                    gap: '0.65rem',
-                  }}
-                >
-                  <span style={{ color: '#E69B5F' }}>{piece.code}</span>
-                  <span>{piece.name}</span>
-                </button>
-              ))}
+
+            <div style={{ display: 'flex', flexDirection: 'column', gap: '0.6rem' }}>
+              <div
+                style={{
+                  fontFamily: 'var(--font-mono)',
+                  fontSize: '0.68rem',
+                  letterSpacing: '0.18em',
+                  color: '#E69B5F',
+                  textTransform: 'uppercase',
+                }}
+              >
+                Archive Quick-Links
+              </div>
+              <div style={{ display: 'flex', flexDirection: 'column', gap: '0.45rem' }}>
+                {pieces.map((piece) => (
+                  <button
+                    key={piece.code}
+                    type="button"
+                    onClick={() => onSelectPiece(piece.code)}
+                    style={{
+                      background: 'none',
+                      border: 'none',
+                      padding: '4px 0',
+                      textAlign: 'left',
+                      cursor: 'pointer',
+                      color: 'rgba(251, 234, 219, 0.78)',
+                      fontFamily: 'var(--font-mono)',
+                      fontSize: '0.72rem',
+                      letterSpacing: '0.08em',
+                      display: 'inline-flex',
+                      alignItems: 'center',
+                      gap: '0.65rem',
+                    }}
+                  >
+                    <span style={{ color: '#E69B5F' }}>{piece.code}</span>
+                    <span>{piece.name}</span>
+                  </button>
+                ))}
+              </div>
             </div>
           </div>
 
