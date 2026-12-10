@@ -72,7 +72,7 @@ export const KilnClaneBrand: React.FC<KilnClaneBrandProps> = ({
           y="134"
           textAnchor="middle"
           fill="currentColor"
-          fontFamily="var(--font-display, var(--font-serif))"
+          fontFamily="var(--font-brand, var(--font-display))"
           fontSize="136"
           fontWeight="400"
           letterSpacing="18"
@@ -127,7 +127,7 @@ export const KilnClaneBrand: React.FC<KilnClaneBrandProps> = ({
         <span
           className="kc-brand-title"
           style={{
-            fontFamily: 'var(--font-display, var(--font-serif))',
+            fontFamily: 'var(--font-brand, var(--font-display))',
             fontSize: 'clamp(1.05rem, 1.4vw, 1.32rem)',
             fontWeight: 500,
             letterSpacing: '0.15em',

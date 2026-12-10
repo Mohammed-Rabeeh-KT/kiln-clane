@@ -1,3 +1,11 @@
+@font-face {
+  font-family: 'Kinetic Bravely';
+  src: url('/fonts/KineticBravely.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
 :root,
 [data-theme="obsidian"] {
   --bg-canvas: #100402;
@@ -10,6 +18,7 @@
   --hairline: rgba(251, 234, 219, 0.15);
   --hairline-strong: rgba(230, 155, 95, 0.36);
 
+  --font-brand: 'Kinetic Bravely', 'Newsreader', Georgia, serif;
   --font-display: 'Newsreader', Georgia, serif;
   --font-sans: 'DM Sans', system-ui, -apple-system, sans-serif;
   --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
