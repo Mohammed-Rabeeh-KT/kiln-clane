@@ -1,5 +1,8 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { KilnClaneLogo } from '../brand/KilnClaneLogo.tsx';
+import {
+  BRAND_IDENTITY,
+  KilnClaneBrand,
+} from '../brand/KilnClaneBrand.tsx';
 
 const PRELOADER_SEEN_KEY = 'kiln-clane-preloader-seen';
 
@@ -111,10 +114,106 @@ export function Preloader() {
           zIndex: 1,
         }}
       >
-        <KilnClaneLogo variant="monogram" size={64} />
+        {/* 1px Architectural Drafting Crosshair Frame (46mm × 46mm) */}
+        <div
+          style={{
+            position: 'relative',
+            width: '156px',
+            height: '156px',
+            border: '1px solid rgba(251, 234, 219, 0.16)',
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+          }}
+        >
+          {/* Corner Crosshair Ticks */}
+          <span
+            aria-hidden="true"
+            style={{
+              position: 'absolute',
+              top: '-5px',
+              left: '-1px',
+              width: '9px',
+              height: '9px',
+              borderTop: '1px solid #E69B5F',
+              borderLeft: '1px solid #E69B5F',
+            }}
+          />
+          <span
+            aria-hidden="true"
+            style={{
+              position: 'absolute',
+              top: '-5px',
+              right: '-1px',
+              width: '9px',
+              height: '9px',
+              borderTop: '1px solid #E69B5F',
+              borderRight: '1px solid #E69B5F',
+            }}
+          />
+          <span
+            aria-hidden="true"
+            style={{
+              position: 'absolute',
+              bottom: '-5px',
+              left: '-1px',
+              width: '9px',
+              height: '9px',
+              borderBottom: '1px solid #E69B5F',
+              borderLeft: '1px solid #E69B5F',
+            }}
+          />
+          <span
+            aria-hidden="true"
+            style={{
+              position: 'absolute',
+              bottom: '-5px',
+              right: '-1px',
+              width: '9px',
+              height: '9px',
+              borderBottom: '1px solid #E69B5F',
+              borderRight: '1px solid #E69B5F',
+            }}
+          />
+
+          {/* 46mm × 46mm Micro-Ticks */}
+          <span
+            style={{
+              position: 'absolute',
+              top: '-18px',
+              left: '50%',
+              transform: 'translateX(-50%)',
+              fontFamily: 'var(--font-mono)',
+              fontSize: '9px',
+              letterSpacing: '0.2em',
+              color: '#8A7982',
+              whiteSpace: 'nowrap',
+            }}
+          >
+            46MM × 46MM
+          </span>
+          <span
+            style={{
+              position: 'absolute',
+              bottom: '-18px',
+              left: '50%',
+              transform: 'translateX(-50%)',
+              fontFamily: 'var(--font-mono)',
+              fontSize: '9px',
+              letterSpacing: '0.2em',
+              color: '#8A7982',
+              whiteSpace: 'nowrap',
+            }}
+          >
+            {BRAND_IDENTITY.draftingCallouts.joineryAngle}
+          </span>
+
+          <KilnClaneBrand variant="monogram" height={84} />
+        </div>
 
         <div
           style={{
+            marginTop: '10px',
             fontFamily: 'var(--font-mono)',
             fontSize: '0.72rem',
             letterSpacing: '0.28em',
@@ -122,7 +221,7 @@ export function Preloader() {
             color: '#E69B5F',
           }}
         >
-          EST. 2024 • ATELIER
+          {BRAND_IDENTITY.established}
         </div>
 
         {/* Hairline Progress Bar */}

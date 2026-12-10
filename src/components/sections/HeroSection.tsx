@@ -2,6 +2,10 @@ import { useEffect, useRef } from 'react';
 import gsap from 'gsap';
 import { ArrowDown, ArrowUpRight } from 'lucide-react';
 import { type NormalizedArchivePiece } from '../../data/catalogAdapter.ts';
+import {
+  BRAND_IDENTITY,
+  KilnClaneBrand,
+} from '../brand/KilnClaneBrand.tsx';
 import { ArchitecturalElevationSvg } from '../ui/ArchitecturalElevationSvg.tsx';
 import { MagneticWrapper } from '../ui/MagneticWrapper.tsx';
 import { useSmoothScroll } from '../../providers/SmoothScrollProvider.tsx';
@@ -248,7 +252,7 @@ export function HeroSection({
             <span>{flagshipPiece.seasoningSpec}</span>
           </div>
 
-          {/* Elevation Plate */}
+          {/* Elevation Plate with Rotating Atelier Seal */}
           <div
             style={{
               padding: '2rem 1rem',
@@ -259,8 +263,22 @@ export function HeroSection({
               alignItems: 'center',
               justifyContent: 'center',
               gap: '0.75rem',
+              position: 'relative',
             }}
           >
+            <div
+              aria-hidden="true"
+              className="hero-seal-orbit"
+              style={{
+                position: 'absolute',
+                top: '12px',
+                right: '12px',
+                opacity: 0.9,
+                pointerEvents: 'none',
+              }}
+            >
+              <KilnClaneBrand variant="seal" height={78} />
+            </div>
             <ArchitecturalElevationSvg code={flagshipPiece.code} />
             <span
               style={{
@@ -272,6 +290,59 @@ export function HeroSection({
             >
               {flagshipPiece.dimensions}
             </span>
+          </div>
+
+          {/* Material-Provenance Preview Strip */}
+          <div
+            style={{
+              display: 'flex',
+              alignItems: 'center',
+              gap: '0.9rem',
+              padding: '0.65rem 0.85rem',
+              border: '1px solid var(--hairline)',
+              backgroundColor: 'var(--bg-canvas)',
+            }}
+          >
+            <img
+              src={BRAND_IDENTITY.assets.timberEngravedPlaquePng}
+              alt="Crafted Joinery Atelier engraved timber plaque"
+              style={{
+                width: '56px',
+                height: '36px',
+                objectFit: 'cover',
+                border: '1px solid var(--hairline)',
+                flexShrink: 0,
+              }}
+            />
+            <div
+              style={{
+                display: 'flex',
+                flexDirection: 'column',
+                gap: '2px',
+              }}
+            >
+              <span
+                style={{
+                  fontFamily: 'var(--font-mono)',
+                  fontSize: '0.65rem',
+                  letterSpacing: '0.18em',
+                  textTransform: 'uppercase',
+                  color: 'var(--accent-brass)',
+                }}
+              >
+                {BRAND_IDENTITY.atelierTagline}
+              </span>
+              <span
+                style={{
+                  fontFamily: 'var(--font-mono)',
+                  fontSize: '0.62rem',
+                  letterSpacing: '0.12em',
+                  color: 'var(--ink-muted)',
+                }}
+              >
+                SOLAR-KILN SEASONED • NUMBERED BRASS PLAQUE
+              </span>
+            </div>
           </div>
 
           <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
@@ -338,7 +409,48 @@ export function HeroSection({
         </div>
       </div>
 
+      {/* Bottom Signature Material Drafting Bar */}
+      <div
+        className="hero-fade-in"
+        style={{
+          display: 'flex',
+          flexWrap: 'wrap',
+          justifyContent: 'space-between',
+          alignItems: 'center',
+          gap: '0.75rem',
+          paddingTop: '1.25rem',
+          borderTop: '1px solid var(--hairline)',
+          fontFamily: 'var(--font-mono)',
+          fontSize: '11px',
+          letterSpacing: '0.18em',
+          color: 'var(--ink-muted)',
+          textTransform: 'uppercase',
+        }}
+      >
+        <span>{BRAND_IDENTITY.signatureMaterials.join(' • ')}</span>
+        <span style={{ color: 'var(--accent-brass)' }}>
+          {BRAND_IDENTITY.draftingCallouts.moduleSpec} •{' '}
+          {BRAND_IDENTITY.draftingCallouts.joineryAngle}
+        </span>
+      </div>
+
       <style>{`
+        @keyframes hero-seal-spin {
+          from {
+            transform: rotate(0deg);
+          }
+          to {
+            transform: rotate(360deg);
+          }
+        }
+        .hero-seal-orbit {
+          animation: hero-seal-spin 36s linear infinite;
+        }
+        @media (prefers-reduced-motion: reduce) {
+          .hero-seal-orbit {
+            animation: none !important;
+          }
+        }
         .hero-grid {
           display: grid;
           grid-template-columns: 1.22fr 1fr;

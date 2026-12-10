@@ -1,4 +1,4 @@
-import { KilnClaneLogo } from '../brand/KilnClaneLogo.tsx';
+import { KilnClaneBrand } from '../brand/KilnClaneBrand.tsx';
 import { MagneticWrapper } from '../ui/MagneticWrapper.tsx';
 import { useTheme } from '../../context/ThemeContext.tsx';
 import { useSmoothScroll } from '../../providers/SmoothScrollProvider.tsx';
@@ -59,7 +59,7 @@ export function Navbar({ onOpenCommission, onOpenProvenance }: NavbarProps) {
             alignItems: 'center',
           }}
         >
-          <KilnClaneLogo variant="lockup" size={38} />
+          <KilnClaneBrand variant="lockup" height={40} showDraftingTicks />
         </a>
 
         {/* Center: Minimal Uppercase Micro-Tracked Links */}
