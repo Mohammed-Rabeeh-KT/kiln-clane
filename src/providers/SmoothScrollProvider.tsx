@@ -61,7 +61,7 @@ export function SmoothScrollProvider({ children }: { children: ReactNode }) {
   }, []);
 
   const scrollTo = useCallback(
-    (target: string | HTMLElement | number, offset = -76, duration = 1.2) => {
+    (target: string | HTMLElement | number, offset = -76, duration = 1.15) => {
       if (lenisRef.current) {
         lenisRef.current.scrollTo(target, { offset, duration });
         return;
@@ -81,8 +81,8 @@ export function SmoothScrollProvider({ children }: { children: ReactNode }) {
   );
 
   const scrollToSection = useCallback(
-    (id: string, offset = -76, duration = 1.2) => {
-      const selector = id.startsWith('#') ? id : `#${id}`;
+    (sectionId: string, offset = -76, duration = 1.15) => {
+      const selector = sectionId.startsWith('#') ? sectionId : `#${sectionId}`;
       scrollTo(selector, offset, duration);
     },
     [scrollTo]

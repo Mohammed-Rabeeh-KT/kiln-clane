@@ -195,7 +195,7 @@ export function StudioContactSection({
             }}
           >
             <img
-              src="/assets/atelier-showroom.jpeg"
+              src="/assets/atelier-showroom.jpg"
               alt="Kiln & Clane physical architectural gallery showroom"
               style={{
                 width: '100%',

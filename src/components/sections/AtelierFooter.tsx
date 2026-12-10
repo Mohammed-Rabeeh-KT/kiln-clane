@@ -133,19 +133,19 @@ export function AtelierFooter({ pieces, onSelectPiece }: AtelierFooterProps) {
                 }}
               >
                 {[
-                  { label: 'Flagship', target: '#hero' },
-                  { label: 'Archive', target: '#archive' },
+                  { label: 'Collection', target: '#archive' },
                   { label: '3D Atelier', target: '#atelier' },
-                  { label: 'Workshop & Story', target: '#story' },
+                  { label: 'Our Story', target: '#story' },
+                  { label: 'Clients', target: '#testimonials' },
                   { label: 'Commissions', target: '#bespoke' },
-                  { label: 'Studio Contact', target: '#contact' },
+                  { label: 'Contact', target: '#contact' },
                 ].map((section) => (
                   <a
                     key={section.target}
                     href={section.target}
                     onClick={(e) => {
                       e.preventDefault();
-                      scrollTo(section.target, section.target === '#hero' ? 0 : -76, 1.2);
+                      scrollTo(section.target, -76, 1.15);
                     }}
                     style={{
                       color: 'rgba(251, 234, 219, 0.84)',

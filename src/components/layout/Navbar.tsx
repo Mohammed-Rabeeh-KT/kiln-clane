@@ -1,31 +1,34 @@
 import { useEffect, useState } from 'react';
 import { Menu, X } from 'lucide-react';
 import { KilnClaneBrand } from '../brand/KilnClaneBrand.tsx';
-import { MagneticWrapper } from '../ui/MagneticWrapper.tsx';
 import { useTheme } from '../../context/ThemeContext.tsx';
 import { useSmoothScroll } from '../../providers/SmoothScrollProvider.tsx';
 
-interface NavbarProps {
-  onOpenCommission: () => void;
-}
-
 const SECTION_LINKS = [
-  { label: 'Archive', target: '#archive', id: 'archive', index: '01' },
+  { label: 'Collection', target: '#archive', id: 'archive', index: '01' },
   { label: '3D Atelier', target: '#atelier', id: 'atelier', index: '02' },
-  { label: 'Workshop & Story', target: '#story', id: 'story', index: '03' },
-  { label: 'Commissions', target: '#bespoke', id: 'bespoke', index: '04' },
-  { label: 'Studio Contact', target: '#contact', id: 'contact', index: '05' },
+  { label: 'Our Story', target: '#story', id: 'story', index: '03' },
+  { label: 'Clients', target: '#testimonials', id: 'testimonials', index: '04' },
+  { label: 'Contact', target: '#contact', id: 'contact', index: '05' },
 ] as const;
 
-export function Navbar({ onOpenCommission }: NavbarProps) {
+export function Navbar() {
   const { theme, setTheme } = useTheme();
-  const { scrollTo } = useSmoothScroll();
+  const { scrollToSection } = useSmoothScroll();
   const [activeSection, setActiveSection] = useState<string>('hero');
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
-  // Highlight active section on scroll via IntersectionObserver
+  // Automatically highlight active section on scroll
   useEffect(() => {
-    const sectionIds = ['hero', 'archive', 'atelier', 'story', 'bespoke', 'contact'];
+    const sectionIds = [
+      'hero',
+      'archive',
+      'atelier',
+      'story',
+      'testimonials',
+      'bespoke',
+      'contact',
+    ];
     const elements = sectionIds
       .map((id) => document.getElementById(id))
       .filter((el): el is HTMLElement => el !== null);
@@ -42,7 +45,7 @@ export function Navbar({ onOpenCommission }: NavbarProps) {
         }
       },
       {
-        rootMargin: '-30% 0px -50% 0px',
+        rootMargin: '-28% 0px -52% 0px',
         threshold: [0.05, 0.2, 0.45],
       }
     );
@@ -61,9 +64,9 @@ export function Navbar({ onOpenCommission }: NavbarProps) {
     return () => window.removeEventListener('keydown', onKeyDown);
   }, [mobileMenuOpen]);
 
-  const handleJump = (target: string, offset = -76) => {
+  const handleJump = (sectionId: string, offset = -76) => {
     setMobileMenuOpen(false);
-    scrollTo(target, offset, 1.2);
+    scrollToSection(sectionId, offset, 1.15);
   };
 
   return (
@@ -94,7 +97,7 @@ export function Navbar({ onOpenCommission }: NavbarProps) {
             gap: '1.25rem',
           }}
         >
-          {/* Left: Official Brand Lockup */}
+          {/* Left: Brand Lockup scrolling smoothly to #hero */}
           <a
             href="#hero"
             onClick={(e) => {
@@ -107,19 +110,18 @@ export function Navbar({ onOpenCommission }: NavbarProps) {
               display: 'inline-flex',
               alignItems: 'center',
             }}
-            data-cursor="OPEN"
           >
-            <KilnClaneBrand variant="lockup" height={40} showDraftingTicks />
+            <KilnClaneBrand variant="lockup" height={38} />
           </a>
 
-          {/* Center: Single-Page Section Links */}
+          {/* Center: Five Clean Single-Page Links */}
           <nav
             aria-label="Primary Navigation"
             className="atelier-nav-links"
             style={{
               display: 'flex',
               alignItems: 'center',
-              gap: 'clamp(1.1rem, 2vw, 1.85rem)',
+              gap: 'clamp(1.25rem, 2.2vw, 2rem)',
             }}
           >
             {SECTION_LINKS.map((link) => {
@@ -140,7 +142,7 @@ export function Navbar({ onOpenCommission }: NavbarProps) {
             })}
           </nav>
 
-          {/* Right: Dual-Theme Toggle + Magnetic Commission Inquiry CTA + Mobile Menu */}
+          {/* Right: Compact Theme Toggle + Commission CTA + Mobile Menu */}
           <div
             style={{
               display: 'flex',
@@ -151,12 +153,10 @@ export function Navbar({ onOpenCommission }: NavbarProps) {
             <div
               role="group"
               aria-label="Color theme switcher"
-              className="atelier-theme-pill"
               style={{
                 display: 'inline-flex',
                 alignItems: 'center',
                 padding: '3px',
-                borderRadius: '0px',
                 border: '1px solid var(--hairline)',
                 backgroundColor: 'var(--bg-surface)',
               }}
@@ -171,12 +171,11 @@ export function Navbar({ onOpenCommission }: NavbarProps) {
                     aria-pressed={active}
                     className="atelier-theme-btn"
                     style={{
-                      padding: '5px 10px',
-                      borderRadius: '0px',
+                      padding: '5px 9px',
                       border: 'none',
                       cursor: 'pointer',
                       fontFamily: 'var(--font-mono)',
-                      fontSize: '0.64rem',
+                      fontSize: '0.62rem',
                       letterSpacing: '0.12em',
                       textTransform: 'uppercase',
                       backgroundColor: active
@@ -184,7 +183,7 @@ export function Navbar({ onOpenCommission }: NavbarProps) {
                         : 'transparent',
                       color: active ? 'var(--cta-ink)' : 'var(--ink-muted)',
                       transition:
-                        'background-color 250ms cubic-bezier(0.22, 1, 0.36, 1), color 250ms cubic-bezier(0.22, 1, 0.36, 1)',
+                        'background-color 240ms cubic-bezier(0.22, 1, 0.36, 1), color 240ms cubic-bezier(0.22, 1, 0.36, 1)',
                     }}
                   >
                     {mode === 'obsidian' ? 'Obsidian' : 'Alabaster'}
@@ -193,33 +192,28 @@ export function Navbar({ onOpenCommission }: NavbarProps) {
               })}
             </div>
 
-            <div className="atelier-nav-cta-wrap">
-              <MagneticWrapper>
-                <button
-                  type="button"
-                  onClick={onOpenCommission}
-                  className="atelier-nav-cta"
-                  data-cursor="OPEN"
-                  style={{
-                    padding: '10px 16px',
-                    borderRadius: '0px',
-                    border: '1px solid var(--accent-brass)',
-                    backgroundColor: 'var(--accent-terracotta)',
-                    color: '#FBEADB',
-                    fontFamily: 'var(--font-mono)',
-                    fontSize: '0.68rem',
-                    letterSpacing: '0.14em',
-                    textTransform: 'uppercase',
-                    cursor: 'pointer',
-                    whiteSpace: 'nowrap',
-                    transition:
-                      'background-color 220ms ease, transform 220ms ease',
-                  }}
-                >
-                  Commission Inquiry
-                </button>
-              </MagneticWrapper>
-            </div>
+            <a
+              href="#contact"
+              onClick={(e) => {
+                e.preventDefault();
+                handleJump('#contact');
+              }}
+              className="atelier-nav-cta-wrap"
+              style={{
+                padding: '9px 16px',
+                border: '1px solid var(--accent-brass)',
+                backgroundColor: 'var(--accent-terracotta)',
+                color: '#FBEADB',
+                fontFamily: 'var(--font-mono)',
+                fontSize: '0.68rem',
+                letterSpacing: '0.14em',
+                textTransform: 'uppercase',
+                textDecoration: 'none',
+                whiteSpace: 'nowrap',
+              }}
+            >
+              Commission
+            </a>
 
             <button
               type="button"
@@ -244,7 +238,7 @@ export function Navbar({ onOpenCommission }: NavbarProps) {
         </div>
       </header>
 
-      {/* Mobile Drawer for Single-Page Jumps */}
+      {/* Full-Height Mobile Slide-Out Menu Drawer */}
       <div
         role="dialog"
         aria-modal="true"
@@ -260,12 +254,12 @@ export function Navbar({ onOpenCommission }: NavbarProps) {
           display: 'flex',
           flexDirection: 'column',
           justifyContent: 'space-between',
-          transform: mobileMenuOpen ? 'translateY(0)' : 'translateY(-100%)',
+          transform: mobileMenuOpen ? 'translateX(0)' : 'translateX(100%)',
           opacity: mobileMenuOpen ? 1 : 0,
           visibility: mobileMenuOpen ? 'visible' : 'hidden',
           transition:
-            'transform 380ms cubic-bezier(0.22, 1, 0.36, 1), opacity 300ms ease, visibility 0s linear ' +
-            (mobileMenuOpen ? '0s' : '380ms'),
+            'transform 360ms cubic-bezier(0.22, 1, 0.36, 1), opacity 280ms ease, visibility 0s linear ' +
+            (mobileMenuOpen ? '0s' : '360ms'),
         }}
       >
         <nav
@@ -321,14 +315,16 @@ export function Navbar({ onOpenCommission }: NavbarProps) {
         </nav>
 
         <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
-          <button
-            type="button"
-            onClick={() => {
-              setMobileMenuOpen(false);
-              onOpenCommission();
+          <a
+            href="#contact"
+            onClick={(e) => {
+              e.preventDefault();
+              handleJump('#contact');
             }}
             style={{
               width: '100%',
+              display: 'block',
+              textAlign: 'center',
               padding: '15px 20px',
               border: '1px solid var(--accent-brass)',
               backgroundColor: 'var(--accent-terracotta)',
@@ -337,11 +333,11 @@ export function Navbar({ onOpenCommission }: NavbarProps) {
               fontSize: '0.74rem',
               letterSpacing: '0.16em',
               textTransform: 'uppercase',
-              cursor: 'pointer',
+              textDecoration: 'none',
             }}
           >
-            Commission Inquiry
-          </button>
+            Commission
+          </a>
           <div
             style={{
               fontFamily: 'var(--font-mono)',
