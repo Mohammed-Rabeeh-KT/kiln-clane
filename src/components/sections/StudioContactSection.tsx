@@ -2,18 +2,25 @@ import { ExternalLink } from 'lucide-react';
 import {
   RAW_ATELIER_INFO,
   STUDIO_WHATSAPP_NUMBER,
+  type NormalizedArchivePiece,
 } from '../../data/catalogAdapter.ts';
 import { MagneticWrapper } from '../ui/MagneticWrapper.tsx';
 
 interface StudioContactSectionProps {
+  selectedPiece: NormalizedArchivePiece;
+  activeTimber: string;
+  activeCane: string;
   onOpenCommission: () => void;
 }
 
 export function StudioContactSection({
+  selectedPiece,
+  activeTimber,
+  activeCane,
   onOpenCommission,
 }: StudioContactSectionProps) {
   const whatsappUrl = `https://wa.me/${STUDIO_WHATSAPP_NUMBER}?text=${encodeURIComponent(
-    'Hello KILN & CLANE Atelier, I would like to book a private gallery viewing or discuss a commission.'
+    `Hello KILN & CLANE Atelier, I would like to commission:\n• Piece: ${selectedPiece.code} — ${selectedPiece.name}\n• Timber: ${activeTimber}\n• Cane: ${activeCane}\n• Dimensions: ${selectedPiece.dimensions}`
   )}`;
 
   return (
@@ -126,6 +133,24 @@ export function StudioContactSection({
                 </div>
               </div>
             ))}
+          </div>
+
+          <div
+            style={{
+              padding: '0.9rem 1rem',
+              border: '1px solid var(--hairline)',
+              backgroundColor: 'var(--bg-surface)',
+              fontFamily: 'var(--font-mono)',
+              fontSize: '0.68rem',
+              letterSpacing: '0.08em',
+              color: 'var(--ink-muted)',
+            }}
+          >
+            <span style={{ color: 'var(--accent-brass)' }}>
+              ACTIVE SPECIFICATION:
+            </span>{' '}
+            {selectedPiece.code} — {selectedPiece.name} ({activeTimber} /{' '}
+            {activeCane})
           </div>
 
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: '1rem' }}>

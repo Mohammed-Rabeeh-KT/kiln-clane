@@ -483,7 +483,7 @@ export function ProductAtelier({
                 cursor: 'pointer',
               }}
             >
-              Material &amp; Provenance Dossier →
+              Material &amp; Care Dossier →
             </button>
 
             <MagneticWrapper maxPull={5} className="full-width-magnetic">
@@ -493,6 +493,7 @@ export function ProductAtelier({
                 style={{
                   width: '100%',
                   padding: '16px 24px',
+                  borderRadius: '0px',
                   border: '1px solid var(--accent-brass)',
                   backgroundColor: 'var(--accent-terracotta)',
                   color: '#FBEADB',
@@ -504,7 +505,7 @@ export function ProductAtelier({
                   cursor: 'pointer',
                 }}
               >
-                Commission Bespoke Piece
+                Commission This Piece
               </button>
             </MagneticWrapper>
           </div>

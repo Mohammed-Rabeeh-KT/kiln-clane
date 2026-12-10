@@ -109,7 +109,7 @@ function AtelierShell() {
           onSelectCameraPreset={setCameraPreset}
           onStepPiece={stepPiece}
           onOpenProvenance={() => setProvenanceOpen(true)}
-          onOpenCommission={() => setCommissionOpen(true)}
+          onOpenCommission={() => scrollTo('#contact', -76, 1.15)}
         />
 
         <WorkshopStorySection />
@@ -170,6 +170,9 @@ function AtelierShell() {
         />
 
         <StudioContactSection
+          selectedPiece={selectedPiece}
+          activeTimber={activeTimber}
+          activeCane={activeCane}
           onOpenCommission={() => setCommissionOpen(true)}
         />
       </main>
