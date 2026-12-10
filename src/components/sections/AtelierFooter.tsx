@@ -7,7 +7,7 @@ import {
   STUDIO_WHATSAPP_NUMBER,
   type NormalizedArchivePiece,
 } from '../../data/catalogAdapter.ts';
-import { KilnClaneLogo } from '../brand/KilnClaneLogo.tsx';
+import { KilnClaneBrand } from '../brand/KilnClaneBrand.tsx';
 import { useTheme } from '../../context/ThemeContext.tsx';
 
 gsap.registerPlugin(ScrollTrigger);
@@ -232,11 +232,11 @@ export function AtelierFooter({ pieces, onSelectPiece }: AtelierFooterProps) {
             overflow: 'hidden',
           }}
         >
-          <div className="footer-wordmark-reveal">
-            <KilnClaneLogo
-              variant="wordmark"
-              style={{ color: '#FBEADB' }}
-            />
+          <div
+            className="footer-wordmark-reveal"
+            style={{ color: '#FBEADB' }}
+          >
+            <KilnClaneBrand variant="wordmark" />
           </div>
         </div>
 
