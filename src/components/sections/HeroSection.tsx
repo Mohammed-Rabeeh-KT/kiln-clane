@@ -1,14 +1,13 @@
 import { useEffect, useRef } from 'react';
 import gsap from 'gsap';
-import { ArrowDown, ArrowRight, ArrowUpRight } from 'lucide-react';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { ArrowDown, ArrowUpRight } from 'lucide-react';
 import { type NormalizedArchivePiece } from '../../data/catalogAdapter.ts';
-import {
-  BRAND_IDENTITY,
-  KilnClaneBrand,
-} from '../brand/KilnClaneBrand.tsx';
-import { ArchitecturalElevationSvg } from '../ui/ArchitecturalElevationSvg.tsx';
+import { KilnClaneBrand } from '../brand/KilnClaneBrand.tsx';
 import { MagneticWrapper } from '../ui/MagneticWrapper.tsx';
 import { useSmoothScroll } from '../../providers/SmoothScrollProvider.tsx';
+
+gsap.registerPlugin(ScrollTrigger);
 
 interface HeroSectionProps {
   flagshipPiece: NormalizedArchivePiece;
@@ -16,13 +15,21 @@ interface HeroSectionProps {
   onInspectFlagship: (code: string) => void;
 }
 
+const STUDIO_MATERIALS = [
+  'Kiln-Smoked Teak',
+  'Sun-Bleached Jackwood',
+  'Malabar Rosewood',
+  'Octagonal Rattan',
+] as const;
+
 export function HeroSection({
   flagshipPiece,
   totalCount,
   onInspectFlagship,
 }: HeroSectionProps) {
   const sectionRef = useRef<HTMLElement>(null);
-  const { scrollTo } = useSmoothScroll();
+  const photoRef = useRef<HTMLImageElement>(null);
+  const { scrollToSection } = useSmoothScroll();
 
   useEffect(() => {
     const prefersReducedMotion = window.matchMedia(
@@ -39,16 +46,34 @@ export function HeroSection({
         duration: 0.95,
         stagger: 0.1,
         ease: 'power3.out',
-        delay: 0.15,
+        delay: 0.12,
       });
+
       gsap.from('.hero-fade-in', {
-        y: 18,
+        y: 16,
         opacity: 0,
         duration: 0.8,
         stagger: 0.08,
         ease: 'power2.out',
-        delay: 0.35,
+        delay: 0.28,
       });
+
+      if (photoRef.current) {
+        gsap.fromTo(
+          photoRef.current,
+          { scale: 1.06 },
+          {
+            scale: 1.0,
+            ease: 'none',
+            scrollTrigger: {
+              trigger: sectionRef.current,
+              start: 'top top',
+              end: 'bottom top',
+              scrub: true,
+            },
+          }
+        );
+      }
     }, sectionRef);
 
     return () => ctx.revert();
@@ -60,387 +85,283 @@ export function HeroSection({
       ref={sectionRef}
       style={{
         minHeight: 'calc(100svh - var(--nav-height))',
-        position: 'relative',
         borderBottom: '1px solid var(--hairline)',
-        display: 'flex',
-        flexDirection: 'column',
-        justifyContent: 'space-between',
-        padding: 'clamp(1.75rem, 3.5vw, 3.25rem) clamp(1.25rem, 3.5vw, 3rem)',
         maxWidth: '1440px',
         margin: '0 auto',
+        padding: 'clamp(1.5rem, 3vw, 2.75rem) clamp(1.25rem, 3.5vw, 3rem)',
+        display: 'flex',
+        alignItems: 'stretch',
       }}
     >
-      {/* Top Drafting Coordinate Bar */}
-      <div
-        className="hero-fade-in"
-        style={{
-          display: 'flex',
-          flexWrap: 'wrap',
-          justifyContent: 'space-between',
-          alignItems: 'center',
-          gap: '0.75rem',
-          paddingBottom: '1.25rem',
-          borderBottom: '1px solid var(--hairline)',
-          fontFamily: 'var(--font-mono)',
-          fontSize: '0.68rem',
-          letterSpacing: '0.18em',
-          color: 'var(--ink-muted)',
-          textTransform: 'uppercase',
-        }}
-      >
-        <span>46MM SLAB • 90° MORTISE-TENON JOINERY</span>
-        <span>
-          ARCHIVE ({String(totalCount).padStart(2, '0')}) • FORT KOCHI &amp;
-          CALICUT ATELIER
-        </span>
-      </div>
-
-      {/* Main 55% / 45% Asymmetric Composition */}
-      <div className="hero-grid">
-        {/* Left Editorial Column (55%) */}
+      <div className="hero-split-layout">
+        {/* Left Architectural Editorial Column (46%) */}
         <div
           style={{
             display: 'flex',
             flexDirection: 'column',
-            justifyContent: 'center',
-            gap: '1.75rem',
+            justifyContent: 'space-between',
+            gap: '2.5rem',
+            paddingTop: 'clamp(0.5rem, 2vw, 1.5rem)',
           }}
         >
           <div
-            className="hero-fade-in"
-            style={{
-              fontFamily: 'var(--font-mono)',
-              fontSize: '0.72rem',
-              letterSpacing: '0.2em',
-              textTransform: 'uppercase',
-              color: 'var(--accent-brass)',
-            }}
-          >
-            COLLECTION 01 — ARCHITECTURAL TIMBER &amp; WOVEN CANE
-          </div>
-
-          <h1
-            style={{
-              fontFamily: 'var(--font-serif)',
-              fontSize: 'var(--text-hero)',
-              fontWeight: 300,
-              lineHeight: 0.98,
-              letterSpacing: '-0.025em',
-              margin: 0,
-              color: 'var(--ink-primary)',
-            }}
-          >
-            <span className="masked-line-wrap">
-              <span className="masked-line hero-masked-line">
-                Timber cut by joinery.
-              </span>
-            </span>
-            <span className="masked-line-wrap">
-              <span
-                className="masked-line hero-masked-line"
-                style={{ fontStyle: 'italic', color: 'var(--accent-brass)' }}
-              >
-                Tensioned in cane.
-              </span>
-            </span>
-          </h1>
-
-          <p
-            className="hero-fade-in"
-            style={{
-              fontSize: 'var(--text-lead)',
-              color: 'var(--ink-muted)',
-              maxWidth: '50ch',
-              margin: 0,
-              lineHeight: 1.65,
-            }}
-          >
-            45-day solar-kiln seasoned Nilambur teak, jackwood, and Malabar
-            rosewood—shaped to 46mm architectural tolerances, wedged with
-            unlacquered brass pins, and hand-loomed with Western Ghats rattan.
-          </p>
-
-          {/* Dual Action Row */}
-          <div
-            className="hero-fade-in"
             style={{
               display: 'flex',
-              flexWrap: 'wrap',
-              alignItems: 'center',
-              gap: '1.25rem',
-              paddingTop: '0.5rem',
+              flexDirection: 'column',
+              gap: '1.75rem',
+              justifyContent: 'center',
+              flex: 1,
             }}
           >
-            <MagneticWrapper>
-              <button
-                type="button"
-                onClick={() => scrollTo('#atelier', -76, 1.2)}
+            <div
+              className="hero-fade-in"
+              style={{
+                fontFamily: 'var(--font-mono)',
+                fontSize: '0.7rem',
+                letterSpacing: '0.2em',
+                textTransform: 'uppercase',
+                color: 'var(--accent-brass)',
+              }}
+            >
+              KILN &amp; CLANE — ARCHITECTURAL TIMBER &amp; WOVEN
+            </div>
+
+            <h1
+              style={{
+                fontFamily: 'var(--font-serif)',
+                fontSize: 'clamp(2.9rem, 5.4vw, 5.6rem)',
+                fontWeight: 300,
+                lineHeight: 0.98,
+                letterSpacing: '-0.025em',
+                margin: 0,
+                color: 'var(--ink-primary)',
+              }}
+            >
+              <span className="masked-line-wrap">
+                <span className="masked-line hero-masked-line">
+                  Solid Timber,
+                </span>
+              </span>
+              <span className="masked-line-wrap">
+                <span
+                  className="masked-line hero-masked-line"
+                  style={{ fontStyle: 'italic', color: 'var(--accent-brass)' }}
+                >
+                  Tensioned in Cane.
+                </span>
+              </span>
+            </h1>
+
+            <p
+              className="hero-fade-in"
+              style={{
+                fontSize: 'var(--text-lead)',
+                color: 'var(--ink-muted)',
+                maxWidth: '44ch',
+                margin: 0,
+                lineHeight: 1.65,
+              }}
+            >
+              Kiln-seasoned hardwoods, hand-cut mortise joinery, and octagonal
+              rattan—built to order in limited studio runs.
+            </p>
+
+            {/* Clean Action Row */}
+            <div
+              className="hero-fade-in"
+              style={{
+                display: 'flex',
+                flexWrap: 'wrap',
+                alignItems: 'center',
+                gap: '1.25rem',
+                paddingTop: '0.25rem',
+              }}
+            >
+              <MagneticWrapper>
+                <button
+                  type="button"
+                  onClick={() => scrollToSection('#atelier')}
+                  style={{
+                    padding: '14px 24px',
+                    borderRadius: '0px',
+                    border: '1px solid var(--accent-brass)',
+                    backgroundColor: 'var(--accent-brass)',
+                    color: 'var(--cta-ink)',
+                    fontFamily: 'var(--font-mono)',
+                    fontSize: '0.72rem',
+                    fontWeight: 500,
+                    letterSpacing: '0.16em',
+                    textTransform: 'uppercase',
+                    cursor: 'pointer',
+                  }}
+                >
+                  Inspect in 3D
+                </button>
+              </MagneticWrapper>
+
+              <a
+                href="#archive"
+                onClick={(e) => {
+                  e.preventDefault();
+                  scrollToSection('#archive');
+                }}
                 style={{
                   display: 'inline-flex',
                   alignItems: 'center',
                   gap: '0.5rem',
-                  padding: '14px 24px',
+                  padding: '13px 20px',
                   borderRadius: '0px',
-                  border: '1px solid var(--accent-brass)',
-                  backgroundColor: 'var(--accent-brass)',
-                  color: 'var(--cta-ink)',
+                  border: '1px solid var(--hairline-strong)',
+                  color: 'var(--ink-primary)',
                   fontFamily: 'var(--font-mono)',
-                  fontSize: '0.74rem',
-                  fontWeight: 500,
-                  letterSpacing: '0.16em',
+                  fontSize: '0.72rem',
+                  letterSpacing: '0.15em',
                   textTransform: 'uppercase',
-                  cursor: 'pointer',
+                  textDecoration: 'none',
                 }}
               >
-                <span>View 3D Atelier</span>
+                <span>
+                  Explore {String(totalCount).padStart(2, '0')} Pieces
+                </span>
                 <ArrowDown size={14} />
-              </button>
-            </MagneticWrapper>
+              </a>
+            </div>
+          </div>
 
-            <a
-              href="#bespoke"
-              onClick={(e) => {
-                e.preventDefault();
-                scrollTo('#bespoke', -76, 1.2);
-              }}
-              style={{
-                display: 'inline-flex',
-                alignItems: 'center',
-                gap: '0.5rem',
-                padding: '13px 20px',
-                borderRadius: '0px',
-                border: '1px solid var(--hairline-strong)',
-                color: 'var(--ink-primary)',
-                fontFamily: 'var(--font-mono)',
-                fontSize: '0.72rem',
-                letterSpacing: '0.15em',
-                textTransform: 'uppercase',
-                textDecoration: 'none',
-              }}
-            >
-              <span>Private Commission</span>
-              <ArrowRight size={14} />
-            </a>
+          {/* Bottom Anchor Bar — Four Studio Materials */}
+          <div
+            className="hero-fade-in"
+            style={{
+              paddingTop: '1.15rem',
+              borderTop: '1px solid var(--hairline)',
+              fontFamily: 'var(--font-mono)',
+              fontSize: '0.68rem',
+              letterSpacing: '0.14em',
+              color: 'var(--ink-muted)',
+              display: 'flex',
+              flexWrap: 'wrap',
+              gap: '0.45rem 0.85rem',
+            }}
+          >
+            {STUDIO_MATERIALS.map((mat, idx) => (
+              <span key={mat}>
+                {mat}
+                {idx < STUDIO_MATERIALS.length - 1 ? '  •' : ''}
+              </span>
+            ))}
           </div>
         </div>
 
-        {/* Right Architectural Spotlight Stage (45%) */}
+        {/* Right Full-Bleed Gallery Frame (54%) */}
         <div
-          className="hero-fade-in"
+          className="hero-fade-in hero-gallery-frame"
           style={{
             border: '1px solid var(--hairline)',
             backgroundColor: 'var(--bg-surface)',
-            padding: 'clamp(1.5rem, 2.5vw, 2.25rem)',
+            position: 'relative',
             display: 'flex',
             flexDirection: 'column',
-            justifyContent: 'space-between',
-            gap: '1.5rem',
-            position: 'relative',
+            overflow: 'hidden',
           }}
         >
           <div
             style={{
-              display: 'flex',
-              justifyContent: 'space-between',
-              alignItems: 'center',
-              fontFamily: 'var(--font-mono)',
-              fontSize: '0.68rem',
-              letterSpacing: '0.16em',
-              textTransform: 'uppercase',
-              color: 'var(--ink-muted)',
-              borderBottom: '1px solid var(--hairline)',
-              paddingBottom: '0.9rem',
-            }}
-          >
-            <span style={{ color: 'var(--accent-brass)' }}>
-              {flagshipPiece.code} • FLAGSHIP SILHOUETTE
-            </span>
-            <span>{flagshipPiece.seasoningSpec}</span>
-          </div>
-
-          {/* Elevation Plate with Rotating Atelier Seal */}
-          <div
-            style={{
-              padding: '2rem 1rem',
-              border: '1px solid var(--hairline)',
-              backgroundColor: 'var(--bg-canvas)',
-              display: 'flex',
-              flexDirection: 'column',
-              alignItems: 'center',
-              justifyContent: 'center',
-              gap: '0.75rem',
               position: 'relative',
+              flex: 1,
+              minHeight: '380px',
+              overflow: 'hidden',
+              backgroundColor: '#100402',
             }}
           >
+            <img
+              ref={photoRef}
+              src="/assets/atelier-showroom.jpg"
+              alt="KILN & CLANE architectural timber and woven cane gallery showroom"
+              style={{
+                width: '100%',
+                height: '100%',
+                objectFit: 'cover',
+                display: 'block',
+                willChange: 'transform',
+              }}
+            />
+
+            {/* Top-Right Rotating Atelier Seal */}
             <div
               aria-hidden="true"
               className="hero-seal-orbit"
               style={{
                 position: 'absolute',
-                top: '12px',
-                right: '12px',
-                opacity: 0.9,
+                top: '16px',
+                right: '16px',
                 pointerEvents: 'none',
+                opacity: 0.92,
               }}
             >
-              <KilnClaneBrand variant="seal" height={78} />
+              <KilnClaneBrand variant="seal" height={72} />
             </div>
-            <ArchitecturalElevationSvg code={flagshipPiece.code} />
+          </div>
+
+          {/* Minimal Bottom Caption Bar (KC-01 Live Data) */}
+          <div
+            style={{
+              display: 'flex',
+              flexWrap: 'wrap',
+              justifyContent: 'space-between',
+              alignItems: 'center',
+              gap: '0.75rem',
+              padding: '0.9rem 1.15rem',
+              borderTop: '1px solid var(--hairline)',
+              backgroundColor: 'var(--bg-surface)',
+            }}
+          >
             <span
               style={{
                 fontFamily: 'var(--font-mono)',
                 fontSize: '0.68rem',
-                letterSpacing: '0.16em',
+                letterSpacing: '0.12em',
                 color: 'var(--ink-muted)',
               }}
             >
-              {flagshipPiece.dimensions}
+              <strong style={{ color: 'var(--ink-primary)', fontWeight: 500 }}>
+                {flagshipPiece.code}
+              </strong>{' '}
+              • {flagshipPiece.name} — {flagshipPiece.dimensions}
             </span>
-          </div>
 
-          {/* Material-Provenance Preview Strip */}
-          <div
-            style={{
-              display: 'flex',
-              alignItems: 'center',
-              gap: '0.9rem',
-              padding: '0.65rem 0.85rem',
-              border: '1px solid var(--hairline)',
-              backgroundColor: 'var(--bg-canvas)',
-            }}
-          >
-            <img
-              src={BRAND_IDENTITY.assets.timberEngravedPlaquePng}
-              alt="Crafted Joinery Atelier engraved timber plaque"
+            <button
+              type="button"
+              onClick={() => onInspectFlagship(flagshipPiece.code)}
               style={{
-                width: '56px',
-                height: '36px',
-                objectFit: 'cover',
-                border: '1px solid var(--hairline)',
-                flexShrink: 0,
-              }}
-            />
-            <div
-              style={{
-                display: 'flex',
-                flexDirection: 'column',
-                gap: '2px',
-              }}
-            >
-              <span
-                style={{
-                  fontFamily: 'var(--font-mono)',
-                  fontSize: '0.65rem',
-                  letterSpacing: '0.18em',
-                  textTransform: 'uppercase',
-                  color: 'var(--accent-brass)',
-                }}
-              >
-                {BRAND_IDENTITY.atelierTagline}
-              </span>
-              <span
-                style={{
-                  fontFamily: 'var(--font-mono)',
-                  fontSize: '0.62rem',
-                  letterSpacing: '0.12em',
-                  color: 'var(--ink-muted)',
-                }}
-              >
-                SOLAR-KILN SEASONED • NUMBERED BRASS PLAQUE
-              </span>
-            </div>
-          </div>
-
-          <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
-            <h2
-              style={{
-                fontFamily: 'var(--font-serif)',
-                fontSize: '1.75rem',
-                fontWeight: 400,
-                margin: 0,
-                color: 'var(--ink-primary)',
-              }}
-            >
-              {flagshipPiece.name}
-            </h2>
-
-            {/* Live Architectural Callout Tags */}
-            <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.5rem' }}>
-              <span className="hero-callout-tag">{flagshipPiece.seatSpec}</span>
-              <span className="hero-callout-tag">{flagshipPiece.joinery}</span>
-            </div>
-
-            <div
-              style={{
-                paddingTop: '0.75rem',
-                borderTop: '1px solid var(--hairline)',
-                display: 'flex',
-                justifyContent: 'space-between',
+                display: 'inline-flex',
                 alignItems: 'center',
+                gap: '0.35rem',
+                background: 'none',
+                border: 'none',
+                padding: 0,
+                cursor: 'pointer',
+                fontFamily: 'var(--font-mono)',
+                fontSize: '0.7rem',
+                letterSpacing: '0.14em',
+                textTransform: 'uppercase',
+                color: 'var(--accent-brass)',
               }}
             >
-              <span
-                style={{
-                  fontFamily: 'var(--font-mono)',
-                  fontSize: '0.68rem',
-                  color: 'var(--ink-muted)',
-                  letterSpacing: '0.12em',
-                }}
-              >
-                {flagshipPiece.defaultTimber}
-              </span>
-              <button
-                type="button"
-                onClick={() => onInspectFlagship(flagshipPiece.code)}
-                style={{
-                  display: 'inline-flex',
-                  alignItems: 'center',
-                  gap: '0.4rem',
-                  background: 'none',
-                  border: 'none',
-                  padding: 0,
-                  cursor: 'pointer',
-                  fontFamily: 'var(--font-mono)',
-                  fontSize: '0.72rem',
-                  letterSpacing: '0.14em',
-                  textTransform: 'uppercase',
-                  color: 'var(--accent-brass)',
-                }}
-              >
-                <span>Inspect in 3D</span>
-                <ArrowUpRight size={14} />
-              </button>
-            </div>
+              <span>Configure</span>
+              <ArrowUpRight size={14} />
+            </button>
           </div>
         </div>
       </div>
 
-      {/* Bottom Signature Material Drafting Bar */}
-      <div
-        className="hero-fade-in"
-        style={{
-          display: 'flex',
-          flexWrap: 'wrap',
-          justifyContent: 'space-between',
-          alignItems: 'center',
-          gap: '0.75rem',
-          paddingTop: '1.25rem',
-          borderTop: '1px solid var(--hairline)',
-          fontFamily: 'var(--font-mono)',
-          fontSize: '11px',
-          letterSpacing: '0.18em',
-          color: 'var(--ink-muted)',
-          textTransform: 'uppercase',
-        }}
-      >
-        <span>{BRAND_IDENTITY.signatureMaterials.join(' • ')}</span>
-        <span style={{ color: 'var(--accent-brass)' }}>
-          {BRAND_IDENTITY.draftingCallouts.moduleSpec} •{' '}
-          {BRAND_IDENTITY.draftingCallouts.joineryAngle}
-        </span>
-      </div>
-
       <style>{`
+        .hero-split-layout {
+          width: 100%;
+          display: grid;
+          grid-template-columns: 0.46fr 0.54fr;
+          gap: clamp(2rem, 4vw, 4rem);
+          align-items: stretch;
+        }
         @keyframes hero-seal-spin {
           from {
             transform: rotate(0deg);
@@ -457,25 +378,12 @@ export function HeroSection({
             animation: none !important;
           }
         }
-        .hero-grid {
-          display: grid;
-          grid-template-columns: 1.22fr 1fr;
-          gap: clamp(2rem, 4vw, 4.5rem);
-          align-items: center;
-          padding: clamp(2rem, 4vw, 3.5rem) 0;
-        }
-        .hero-callout-tag {
-          font-family: var(--font-mono);
-          font-size: 0.65rem;
-          letter-spacing: 0.1em;
-          padding: 5px 10px;
-          border: 1px solid var(--hairline);
-          color: var(--ink-muted);
-          text-transform: uppercase;
-        }
         @media (max-width: 960px) {
-          .hero-grid {
+          .hero-split-layout {
             grid-template-columns: 1fr;
+          }
+          .hero-gallery-frame {
+            min-height: 420px;
           }
         }
       `}</style>
