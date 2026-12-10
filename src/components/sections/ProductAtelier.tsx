@@ -148,6 +148,7 @@ export function ProductAtelier({
           <div
             role="group"
             aria-label="3D Camera Presets"
+            className="atelier-camera-dock"
             style={{
               position: 'absolute',
               bottom: '1.25rem',
@@ -162,7 +163,7 @@ export function ProductAtelier({
               backgroundColor: 'var(--bg-elevated)',
               backdropFilter: 'blur(12px)',
               WebkitBackdropFilter: 'blur(12px)',
-              maxWidth: 'calc(100% - 2rem)',
+              maxWidth: 'calc(100% - 1.5rem)',
             }}
           >
             {CAMERA_PRESETS.map((preset) => {
@@ -173,6 +174,7 @@ export function ProductAtelier({
                   type="button"
                   onClick={() => onSelectCameraPreset(preset.id)}
                   aria-pressed={active}
+                  className="atelier-camera-btn"
                   style={{
                     padding: '7px 13px',
                     borderRadius: '999px',
@@ -555,10 +557,21 @@ export function ProductAtelier({
           .atelier-viewport-col {
             position: relative;
             top: 0;
-            height: 56vh;
-            min-height: 380px;
+            height: 52vh;
+            min-height: 340px;
             border-right: none;
             border-bottom: 1px solid var(--hairline);
+          }
+        }
+        @media (max-width: 520px) {
+          .atelier-camera-btn {
+            padding: 6px 8px !important;
+            font-size: 0.56rem !important;
+            letter-spacing: 0.08em !important;
+          }
+          .atelier-hud-btn {
+            padding: 6px 9px;
+            font-size: 0.58rem;
           }
         }
       `}</style>

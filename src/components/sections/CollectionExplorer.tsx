@@ -225,6 +225,7 @@ export function CollectionExplorer({
                 }}
               >
                 <span
+                  className="editorial-row-code"
                   style={{
                     fontFamily: 'var(--font-mono)',
                     fontSize: '0.75rem',
@@ -260,6 +261,7 @@ export function CollectionExplorer({
                 </span>
 
                 <span
+                  className="editorial-row-action"
                   style={{
                     display: 'inline-flex',
                     alignItems: 'center',
@@ -581,15 +583,40 @@ export function CollectionExplorer({
         }
         @media (max-width: 1024px) {
           .editorial-index-row {
-            grid-template-columns: 70px 1fr auto;
+            grid-template-columns: 70px 1fr 1.1fr auto;
           }
-          .editorial-row-material,
-          .editorial-row-dims {
+          .editorial-row-material {
             display: none;
           }
           .lookbook-card-wide,
           .lookbook-card-tall {
             grid-column: span 12;
+          }
+        }
+        @media (max-width: 720px) {
+          .editorial-index-row {
+            grid-template-columns: 1fr auto;
+            grid-template-areas:
+              'code action'
+              'name name'
+              'dims dims';
+            gap: 0.45rem 0.75rem;
+            padding: 1.15rem 0.25rem !important;
+          }
+          .editorial-row-code {
+            grid-area: code;
+          }
+          .editorial-row-action {
+            grid-area: action;
+          }
+          .editorial-row-name {
+            grid-area: name;
+            font-size: 1.4rem !important;
+          }
+          .editorial-row-dims {
+            grid-area: dims;
+            display: block !important;
+            font-size: 0.68rem !important;
           }
         }
       `}</style>

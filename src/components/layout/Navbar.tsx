@@ -1,8 +1,10 @@
 import { useEffect, useState } from 'react';
 import { Menu, Moon, Sun, X } from 'lucide-react';
 import { KilnClaneBrand } from '../brand/KilnClaneBrand.tsx';
+import { SocialLinks } from '../ui/SocialLinks.tsx';
 import { useTheme } from '../../context/ThemeContext.tsx';
 import { useSmoothScroll } from '../../providers/SmoothScrollProvider.tsx';
+import { STUDIO_WHATSAPP_NUMBER } from '../../data/catalogAdapter.ts';
 
 const SECTION_LINKS = [
   { label: 'Collection', target: '#archive', id: 'archive' },
@@ -13,7 +15,7 @@ const SECTION_LINKS = [
 ] as const;
 
 export function Navbar() {
-  const { theme, setTheme } = useTheme();
+  const { theme, setTheme, toggleTheme } = useTheme();
   const { scrollToSection } = useSmoothScroll();
   const [activeSection, setActiveSection] = useState<string>('hero');
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -90,31 +92,33 @@ export function Navbar() {
             maxWidth: '1440px',
             margin: '0 auto',
             height: '100%',
-            padding: '0 clamp(1.25rem, 3.5vw, 3rem)',
+            padding: '0 clamp(1rem, 3.5vw, 3rem)',
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'space-between',
-            gap: '1.25rem',
+            gap: '0.75rem',
           }}
         >
-          {/* Left: Brand Lockup scrolling smoothly to #hero */}
+          {/* Left: Brand Lockup */}
           <a
             href="#hero"
             onClick={(e) => {
               e.preventDefault();
               handleJump('#hero', 0);
             }}
+            className="navbar-brand-link"
             style={{
               textDecoration: 'none',
               color: 'var(--ink-primary)',
               display: 'inline-flex',
               alignItems: 'center',
+              minWidth: 0,
             }}
           >
-            <KilnClaneBrand variant="lockup" height={38} />
+            <KilnClaneBrand variant="lockup" height={36} />
           </a>
 
-          {/* Center: Five Clean Single-Page Links */}
+          {/* Center: Five Clean Single-Page Links (Desktop) */}
           <nav
             aria-label="Primary Navigation"
             className="atelier-nav-links"
@@ -142,14 +146,16 @@ export function Navbar() {
             })}
           </nav>
 
-          {/* Right: Refined Theme Switcher + Mobile Menu */}
+          {/* Right: Desktop Theme Switcher + Mobile Compact Controls */}
           <div
             style={{
               display: 'flex',
               alignItems: 'center',
-              gap: '0.85rem',
+              gap: '0.6rem',
+              flexShrink: 0,
             }}
           >
+            {/* Full Desktop Theme Switcher */}
             <div
               role="group"
               aria-label="Color theme switcher"
@@ -173,106 +179,282 @@ export function Navbar() {
               })}
             </div>
 
+            {/* Compact Icon Theme Toggle for Narrow Phones */}
+            <button
+              type="button"
+              onClick={toggleTheme}
+              aria-label={`Switch to ${
+                theme === 'obsidian' ? 'Alabaster light' : 'Obsidian dark'
+              } theme`}
+              className="atelier-mobile-theme-btn"
+            >
+              {theme === 'obsidian' ? (
+                <Sun size={15} strokeWidth={1.65} />
+              ) : (
+                <Moon size={15} strokeWidth={1.65} />
+              )}
+            </button>
+
+            {/* Right-Side Mobile Menu Trigger */}
             <button
               type="button"
               onClick={() => setMobileMenuOpen((v) => !v)}
               aria-expanded={mobileMenuOpen}
-              aria-label={mobileMenuOpen ? 'Close menu' : 'Open menu'}
+              aria-label={mobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
               className="atelier-mobile-menu-btn"
-              style={{
-                width: '38px',
-                height: '38px',
-                border: '1px solid var(--hairline)',
-                backgroundColor: 'var(--bg-surface)',
-                color: 'var(--ink-primary)',
-                alignItems: 'center',
-                justifyContent: 'center',
-                cursor: 'pointer',
-              }}
             >
-              {mobileMenuOpen ? <X size={16} /> : <Menu size={16} />}
+              {mobileMenuOpen ? <X size={17} /> : <Menu size={17} />}
             </button>
           </div>
         </div>
       </header>
 
-      {/* Full-Height Mobile Slide-Out Menu Drawer */}
+      {/* Right-Side Slide-Over Mobile Drawer */}
       <div
-        role="dialog"
-        aria-modal="true"
-        aria-label="Mobile Navigation"
         aria-hidden={!mobileMenuOpen}
         {...(!mobileMenuOpen ? ({ inert: '' } as Record<string, string>) : {})}
         style={{
           position: 'fixed',
           inset: 0,
-          zIndex: 48,
-          backgroundColor: 'var(--bg-canvas)',
-          padding: 'calc(var(--nav-height) + 2rem) 1.5rem 2.5rem',
-          display: 'flex',
-          flexDirection: 'column',
-          justifyContent: 'space-between',
-          transform: mobileMenuOpen ? 'translateX(0)' : 'translateX(100%)',
-          opacity: mobileMenuOpen ? 1 : 0,
+          zIndex: 60,
+          pointerEvents: mobileMenuOpen ? 'auto' : 'none',
           visibility: mobileMenuOpen ? 'visible' : 'hidden',
-          transition:
-            'transform 360ms cubic-bezier(0.22, 1, 0.36, 1), opacity 280ms ease, visibility 0s linear ' +
-            (mobileMenuOpen ? '0s' : '360ms'),
+          transition: mobileMenuOpen
+            ? 'visibility 0s linear 0s'
+            : 'visibility 0s linear 360ms',
         }}
       >
-        <nav
-          aria-label="Mobile Section Links"
+        {/* Dimmed Backdrop */}
+        <div
+          onClick={() => setMobileMenuOpen(false)}
           style={{
+            position: 'absolute',
+            inset: 0,
+            backgroundColor: 'var(--backdrop-tint)',
+            backdropFilter: 'blur(6px)',
+            WebkitBackdropFilter: 'blur(6px)',
+            opacity: mobileMenuOpen ? 1 : 0,
+            transition: 'opacity 300ms ease',
+          }}
+        />
+
+        {/* Right Side Panel */}
+        <aside
+          role="dialog"
+          aria-modal="true"
+          aria-label="Mobile Navigation"
+          style={{
+            position: 'absolute',
+            top: 0,
+            right: 0,
+            bottom: 0,
+            width: 'min(360px, 86vw)',
+            backgroundColor: 'var(--bg-canvas)',
+            borderLeft: '1px solid var(--hairline-strong)',
+            padding: '1.25rem 1.5rem 2rem',
             display: 'flex',
             flexDirection: 'column',
-            borderTop: '1px solid var(--hairline)',
+            justifyContent: 'space-between',
+            overflowY: 'auto',
+            transform: mobileMenuOpen ? 'translateX(0)' : 'translateX(100%)',
+            transition: 'transform 360ms cubic-bezier(0.22, 1, 0.36, 1)',
           }}
         >
-          {SECTION_LINKS.map((link) => {
-            const isActive = activeSection === link.id;
-            return (
-              <a
-                key={link.target}
-                href={link.target}
-                onClick={(e) => {
-                  e.preventDefault();
-                  handleJump(link.target);
-                }}
+          <div>
+            {/* Drawer Header */}
+            <div
+              style={{
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'space-between',
+                paddingBottom: '1.15rem',
+                borderBottom: '1px solid var(--hairline)',
+              }}
+            >
+              <span
                 style={{
-                  display: 'flex',
-                  alignItems: 'baseline',
-                  justifyContent: 'space-between',
-                  padding: '1.15rem 0',
-                  borderBottom: '1px solid var(--hairline)',
-                  textDecoration: 'none',
-                  color: isActive ? 'var(--accent-brass)' : 'var(--ink-primary)',
+                  fontFamily: 'var(--font-mono)',
+                  fontSize: '0.66rem',
+                  letterSpacing: '0.18em',
+                  textTransform: 'uppercase',
+                  color: 'var(--accent-brass)',
                 }}
               >
-                <span
-                  style={{
-                    fontFamily: 'var(--font-serif)',
-                    fontSize: '1.85rem',
-                    fontWeight: 400,
-                  }}
-                >
-                  {link.label}
-                </span>
-              </a>
-            );
-          })}
-        </nav>
+                ATELIER MENU
+              </span>
+              <button
+                type="button"
+                onClick={() => setMobileMenuOpen(false)}
+                aria-label="Close navigation menu"
+                style={{
+                  width: '36px',
+                  height: '36px',
+                  border: '1px solid var(--hairline)',
+                  backgroundColor: 'transparent',
+                  color: 'var(--ink-primary)',
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  cursor: 'pointer',
+                }}
+              >
+                <X size={16} />
+              </button>
+            </div>
 
-        <div
-          style={{
-            fontFamily: 'var(--font-mono)',
-            fontSize: '0.68rem',
-            letterSpacing: '0.16em',
-            color: 'var(--ink-muted)',
-            textTransform: 'uppercase',
-          }}
-        >
-          EST. 2024 • FORT KOCHI &amp; CALICUT ATELIER
-        </div>
+            {/* Navigation Links */}
+            <nav
+              aria-label="Mobile Section Links"
+              style={{
+                display: 'flex',
+                flexDirection: 'column',
+                marginTop: '0.5rem',
+              }}
+            >
+              {SECTION_LINKS.map((link) => {
+                const isActive = activeSection === link.id;
+                return (
+                  <a
+                    key={link.target}
+                    href={link.target}
+                    onClick={(e) => {
+                      e.preventDefault();
+                      handleJump(link.target);
+                    }}
+                    style={{
+                      display: 'flex',
+                      alignItems: 'center',
+                      justifyContent: 'space-between',
+                      padding: '1.05rem 0',
+                      borderBottom: '1px solid var(--hairline)',
+                      textDecoration: 'none',
+                      color: isActive
+                        ? 'var(--accent-brass)'
+                        : 'var(--ink-primary)',
+                    }}
+                  >
+                    <span
+                      style={{
+                        fontFamily: 'var(--font-serif)',
+                        fontSize: '1.75rem',
+                        fontWeight: 400,
+                      }}
+                    >
+                      {link.label}
+                    </span>
+                    <span
+                      style={{
+                        width: '6px',
+                        height: '6px',
+                        borderRadius: '50%',
+                        backgroundColor: isActive
+                          ? 'var(--accent-brass)'
+                          : 'transparent',
+                        border: '1px solid var(--hairline-strong)',
+                      }}
+                    />
+                  </a>
+                );
+              })}
+            </nav>
+
+            {/* Theme Switcher Inside Mobile Drawer */}
+            <div style={{ marginTop: '1.75rem' }}>
+              <div
+                style={{
+                  fontFamily: 'var(--font-mono)',
+                  fontSize: '0.62rem',
+                  letterSpacing: '0.16em',
+                  textTransform: 'uppercase',
+                  color: 'var(--ink-muted)',
+                  marginBottom: '0.6rem',
+                }}
+              >
+                Surface Finish
+              </div>
+              <div
+                style={{
+                  display: 'grid',
+                  gridTemplateColumns: 'repeat(2, minmax(0, 1fr))',
+                  border: '1px solid var(--hairline)',
+                  padding: '3px',
+                  backgroundColor: 'var(--bg-surface)',
+                }}
+              >
+                {(['obsidian', 'alabaster'] as const).map((mode) => {
+                  const active = theme === mode;
+                  const Icon = mode === 'obsidian' ? Moon : Sun;
+                  return (
+                    <button
+                      key={mode}
+                      type="button"
+                      onClick={() => setTheme(mode)}
+                      aria-pressed={active}
+                      style={{
+                        display: 'inline-flex',
+                        alignItems: 'center',
+                        justifyContent: 'center',
+                        gap: '6px',
+                        padding: '9px 10px',
+                        border: 'none',
+                        backgroundColor: active
+                          ? 'var(--accent-brass)'
+                          : 'transparent',
+                        color: active ? 'var(--cta-ink)' : 'var(--ink-muted)',
+                        fontFamily: 'var(--font-mono)',
+                        fontSize: '0.66rem',
+                        letterSpacing: '0.12em',
+                        textTransform: 'uppercase',
+                        cursor: 'pointer',
+                      }}
+                    >
+                      <Icon size={12} />
+                      <span>{mode === 'obsidian' ? 'Obsidian' : 'Alabaster'}</span>
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+          </div>
+
+          {/* Drawer Footer */}
+          <div
+            style={{
+              paddingTop: '1.5rem',
+              borderTop: '1px solid var(--hairline)',
+              display: 'flex',
+              flexDirection: 'column',
+              gap: '0.75rem',
+            }}
+          >
+            <a
+              href={`https://wa.me/${STUDIO_WHATSAPP_NUMBER}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              style={{
+                fontFamily: 'var(--font-mono)',
+                fontSize: '0.68rem',
+                letterSpacing: '0.12em',
+                color: 'var(--accent-brass)',
+                textDecoration: 'none',
+              }}
+            >
+              WhatsApp +{STUDIO_WHATSAPP_NUMBER} ↗
+            </a>
+            <SocialLinks />
+            <div
+              style={{
+                fontFamily: 'var(--font-mono)',
+                fontSize: '0.62rem',
+                letterSpacing: '0.14em',
+                color: 'var(--ink-muted)',
+                textTransform: 'uppercase',
+              }}
+            >
+              FORT KOCHI &amp; CALICUT ATELIER
+            </div>
+          </div>
+        </aside>
       </div>
 
       <style>{`
@@ -312,81 +494,45 @@ export function Navbar() {
         .atelier-theme-switch {
           display: inline-flex;
           align-items: center;
-          gap: 2px;
           padding: 3px;
-          border-radius: 999px;
-          border: 1px solid var(--hairline-strong);
+          border: 1px solid var(--hairline);
           background-color: var(--bg-surface);
         }
         .atelier-theme-btn {
           display: inline-flex;
           align-items: center;
           gap: 5px;
-          padding: 5px 11px;
-          border-radius: 999px;
-          border: 1px solid transparent;
+          padding: 5px 10px;
+          border: none;
           background-color: transparent;
           color: var(--ink-muted);
-          cursor: pointer;
           font-family: var(--font-mono);
           font-size: 0.62rem;
           letter-spacing: 0.12em;
           text-transform: uppercase;
-          transition:
-            background-color 240ms cubic-bezier(0.22, 1, 0.36, 1),
-            color 240ms cubic-bezier(0.22, 1, 0.36, 1),
-            border-color 240ms cubic-bezier(0.22, 1, 0.36, 1);
-        }
-        .atelier-theme-btn:hover {
-          color: var(--ink-primary);
-        }
-        .atelier-theme-btn.is-active {
-          background-color: var(--bg-canvas);
-          border-color: var(--hairline-strong);
-          color: var(--ink-primary);
-        }
-        .atelier-theme-btn.is-active svg {
-          color: var(--accent-brass);
-        }
-        .atelier-nav-cta {
-          display: inline-flex;
-          align-items: center;
-          gap: 6px;
-          padding: 8px 16px;
-          border: 1px solid var(--accent-brass);
-          background-color: transparent;
-          color: var(--ink-primary);
-          font-family: var(--font-mono);
-          font-size: 0.66rem;
-          font-weight: 500;
-          letter-spacing: 0.16em;
-          text-transform: uppercase;
-          text-decoration: none;
-          white-space: nowrap;
+          cursor: pointer;
           transition:
             background-color 240ms cubic-bezier(0.22, 1, 0.36, 1),
             color 240ms cubic-bezier(0.22, 1, 0.36, 1);
         }
-        .atelier-nav-cta svg {
-          color: var(--accent-brass);
-          transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1), color 240ms ease;
-        }
-        .atelier-nav-cta:hover,
-        .atelier-nav-cta:focus-visible {
+        .atelier-theme-btn.is-active {
           background-color: var(--accent-brass);
           color: var(--cta-ink);
         }
-        .atelier-nav-cta:hover svg,
-        .atelier-nav-cta:focus-visible svg {
-          color: var(--cta-ink);
-          transform: translate(1px, -1px);
-        }
-        .atelier-mobile-menu-btn {
+        .atelier-mobile-menu-btn,
+        .atelier-mobile-theme-btn {
           display: none;
+          width: 38px;
+          height: 38px;
+          border: 1px solid var(--hairline);
+          background-color: var(--bg-surface);
+          color: var(--ink-primary);
+          align-items: center;
+          justify-content: center;
+          cursor: pointer;
         }
         @media (max-width: 1024px) {
-          .atelier-nav-links,
-          .atelier-nav-cta-wrap {
+          .atelier-nav-links {
             display: none !important;
           }
           .atelier-mobile-menu-btn {
@@ -394,10 +540,11 @@ export function Navbar() {
           }
         }
         @media (max-width: 640px) {
-          .atelier-theme-btn {
-            padding: 4px 8px;
-            font-size: 0.58rem;
-            letter-spacing: 0.08em;
+          .atelier-theme-switch {
+            display: none !important;
+          }
+          .atelier-mobile-theme-btn {
+            display: inline-flex !important;
           }
         }
       `}</style>

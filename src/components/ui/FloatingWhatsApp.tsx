@@ -111,6 +111,14 @@ export function FloatingWhatsApp({ selectedPiece }: FloatingWhatsAppProps) {
           transform: scale(1.12);
           opacity: 0.9;
         }
+        @media (max-width: 640px) {
+          .atelier-whatsapp-orb {
+            width: 48px;
+            height: 48px;
+            right: 16px;
+            bottom: 16px;
+          }
+        }
         @media (prefers-reduced-motion: reduce) {
           .atelier-whatsapp-orb,
           .atelier-whatsapp-halo {

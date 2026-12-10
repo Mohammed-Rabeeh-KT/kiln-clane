@@ -379,7 +379,16 @@ export function HeroSection({
             grid-template-columns: 1fr;
           }
           .hero-gallery-frame {
-            min-height: 420px;
+            min-height: 320px;
+          }
+        }
+        @media (max-width: 640px) {
+          .hero-seal-orbit img {
+            height: 50px !important;
+          }
+          .hero-gallery-frame > div:first-child {
+            min-height: 260px !important;
+            aspect-ratio: 4 / 3;
           }
         }
       `}</style>
