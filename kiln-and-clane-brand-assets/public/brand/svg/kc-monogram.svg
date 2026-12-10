@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" fill="none" role="img" aria-label="Kiln &amp; Clane Monogram">
+  <defs>
+    <linearGradient id="kcTimberLight" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#E69B5F"/>
+      <stop offset="55%" stop-color="#AF6535"/>
+      <stop offset="100%" stop-color="#7A3E1D"/>
+    </linearGradient>
+    <linearGradient id="kcTimberDark" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#8C4A26"/>
+      <stop offset="100%" stop-color="#4A1B0C"/>
+    </linearGradient>
+    <clipPath id="kcCaneCounter">
+      <path d="M98 76 L146 76 C126 102 126 138 146 164 L98 164 L118 120 Z"/>
+    </clipPath>
+  </defs>
+  <!-- Octagonal Cane Lattice inside counter -->
+  <g clip-path="url(#kcCaneCounter)" stroke="#E69B5F" stroke-width="2.2" stroke-opacity="0.72">
+    <line x1="88" y1="72" x2="156" y2="140"/>
+    <line x1="88" y1="96" x2="156" y2="164"/>
+    <line x1="88" y1="120" x2="144" y2="176"/>
+    <line x1="156" y1="72" x2="88" y2="140"/>
+    <line x1="156" y1="96" x2="88" y2="164"/>
+    <line x1="156" y1="120" x2="100" y2="176"/>
+    <line x1="112" y1="68" x2="112" y2="172"/>
+    <line x1="128" y1="68" x2="128" y2="172"/>
+    <line x1="90" y1="104" x2="154" y2="104"/>
+    <line x1="90" y1="136" x2="154" y2="136"/>
+  </g>
+  <!-- Outer Mitered C Arch -->
+  <path d="M196 74 C178 52 152 42 122 42 C76 42 42 76 42 120 C42 164 76 198 122 198 C152 198 178 188 196 166 L180 152 C166 169 146 177 123 177 C89 177 64 152 64 120 C64 88 89 63 123 63 C146 63 166 71 180 88 Z" fill="url(#kcTimberLight)" stroke="#100402" stroke-width="2"/>
+  <path d="M180 88 C166 71 146 63 123 63 C95 63 72 80 66 105 L84 111 C90 92 105 81 125 81 C141 81 155 87 166 100 Z" fill="url(#kcTimberDark)" stroke="#100402" stroke-width="1.6"/>
+  <!-- Vertical Timber Post of K -->
+  <polygon points="58,34 70,27 82,34 82,206 70,213 58,206" fill="url(#kcTimberLight)" stroke="#100402" stroke-width="2"/>
+  <polygon points="70,27 82,34 82,206 70,213" fill="url(#kcTimberDark)" stroke="#100402" stroke-width="1.6"/>
+  <polygon points="58,34 70,27 82,34 70,41" fill="#FBEADB" fill-opacity="0.72" stroke="#100402" stroke-width="1.4"/>
+  <!-- Lower Diagonal Timber Beam of K -->
+  <polygon points="84,122 100,112 168,206 146,206" fill="url(#kcTimberLight)" stroke="#100402" stroke-width="2"/>
+  <polygon points="100,112 110,118 176,206 168,206" fill="url(#kcTimberDark)" stroke="#100402" stroke-width="1.6"/>
+  <!-- Upper Diagonal Timber Beam of K (Overlapping Cross-Lap Joinery) -->
+  <polygon points="34,136 146,34 168,34 46,148" fill="url(#kcTimberLight)" stroke="#100402" stroke-width="2"/>
+  <polygon points="46,148 168,34 176,41 54,156" fill="url(#kcTimberDark)" stroke="#100402" stroke-width="1.6"/>
+</svg>

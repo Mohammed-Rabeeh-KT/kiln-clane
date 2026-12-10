@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 260" fill="none" role="img" aria-label="Kiln &amp; Clane Atelier Seal">
+  <defs>
+    <path id="sealTopArc" d="M 38,130 A 92,92 0 1,1 222,130"/>
+    <path id="sealBottomArc" d="M 226,130 A 96,96 0 1,1 34,130"/>
+  </defs>
+  <circle cx="130" cy="130" r="122" stroke="#E69B5F" stroke-width="1.5" stroke-opacity="0.85"/>
+  <circle cx="130" cy="130" r="115" stroke="#E69B5F" stroke-width="0.9" stroke-opacity="0.55"/>
+  <circle cx="130" cy="130" r="76" stroke="#E69B5F" stroke-width="1.2" stroke-opacity="0.75"/>
+  <circle cx="36" cy="130" r="3" fill="#E69B5F"/>
+  <circle cx="224" cy="130" r="3" fill="#E69B5F"/>
+  <text fill="#FBEADB" font-family="'Plus Jakarta Sans', sans-serif" font-size="14" font-weight="600" letter-spacing="3.2">
+    <textPath href="#sealTopArc" startOffset="50%" text-anchor="middle">KILN &amp; CLANE</textPath>
+  </text>
+  <text fill="#E69B5F" font-family="'Plus Jakarta Sans', sans-serif" font-size="10.2" font-weight="500" letter-spacing="2.2">
+    <textPath href="#sealBottomArc" startOffset="50%" text-anchor="middle">ARCHITECTURAL TIMBER &amp; WOVEN</textPath>
+  </text>
+  <!-- Centered KC Mark -->
+  <g transform="translate(74, 74) scale(0.466)">
+    <path d="M196 74 C178 52 152 42 122 42 C76 42 42 76 42 120 C42 164 76 198 122 198 C152 198 178 188 196 166 L180 152 C166 169 146 177 123 177 C89 177 64 152 64 120 C64 88 89 63 123 63 C146 63 166 71 180 88 Z" fill="#AF6535"/>
+    <polygon points="58,34 70,27 82,34 82,206 70,213 58,206" fill="#E69B5F"/>
+    <polygon points="84,122 100,112 168,206 146,206" fill="#AF6535"/>
+    <polygon points="34,136 146,34 168,34 46,148" fill="#E69B5F"/>
+  </g>
+</svg>

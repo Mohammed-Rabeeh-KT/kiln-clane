@@ -1,0 +1,28 @@
+:root,
+[data-theme="obsidian"] {
+  --bg-canvas: #100402;
+  --bg-surface: #1A0906;
+  --accent-umber: #5F2310;
+  --ink-primary: #FBEADB;
+  --ink-muted: #8A7982;
+  --accent-terracotta: #AF6535;
+  --accent-brass: #E69B5F;
+  --hairline: rgba(251, 234, 219, 0.15);
+  --hairline-strong: rgba(230, 155, 95, 0.36);
+
+  --font-display: 'Cormorant Garamond', Georgia, serif;
+  --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+}
+
+[data-theme="alabaster"] {
+  --bg-canvas: #FFFAF5;
+  --bg-surface: #F5F5F5;
+  --accent-umber: #E8DFD5;
+  --ink-primary: #111112;
+  --ink-muted: #5C5855;
+  --accent-terracotta: #AF6535;
+  --accent-brass: #5F2310;
+  --hairline: rgba(17, 17, 18, 0.14);
+  --hairline-strong: rgba(95, 35, 16, 0.34);
+}
