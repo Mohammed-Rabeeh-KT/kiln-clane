@@ -14,10 +14,12 @@ gsap.registerPlugin(ScrollTrigger);
 
 interface SmoothScrollContextValue {
   scrollTo: (target: string | HTMLElement | number, offset?: number) => void;
+  scrollToSection: (id: string, offset?: number) => void;
 }
 
 const SmoothScrollContext = createContext<SmoothScrollContextValue>({
   scrollTo: () => {},
+  scrollToSection: () => {},
 });
 
 export function SmoothScrollProvider({ children }: { children: ReactNode }) {
@@ -74,8 +76,16 @@ export function SmoothScrollProvider({ children }: { children: ReactNode }) {
     []
   );
 
+  const scrollToSection = useCallback(
+    (id: string, offset = -76) => {
+      const selector = id.startsWith('#') ? id : `#${id}`;
+      scrollTo(selector, offset);
+    },
+    [scrollTo]
+  );
+
   return (
-    <SmoothScrollContext.Provider value={{ scrollTo }}>
+    <SmoothScrollContext.Provider value={{ scrollTo, scrollToSection }}>
       {children}
     </SmoothScrollContext.Provider>
   );

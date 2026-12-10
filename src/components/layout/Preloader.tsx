@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { KilnClaneLogo } from '../brand/KilnClaneLogo.tsx';
 
 const PRELOADER_SEEN_KEY = 'kiln-clane-preloader-seen';
@@ -17,9 +17,11 @@ export function Preloader() {
   });
   const [progress, setProgress] = useState(0);
   const [exiting, setExiting] = useState(false);
+  const exitingRef = useRef(false);
 
   const dismiss = useCallback(() => {
-    if (exiting) return;
+    if (exitingRef.current) return;
+    exitingRef.current = true;
     setExiting(true);
     try {
       window.sessionStorage.setItem(PRELOADER_SEEN_KEY, '1');
@@ -29,7 +31,7 @@ export function Preloader() {
     window.setTimeout(() => {
       setVisible(false);
     }, 360);
-  }, [exiting]);
+  }, []);
 
   useEffect(() => {
     if (!visible) return;

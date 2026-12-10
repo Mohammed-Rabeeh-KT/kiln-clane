@@ -112,6 +112,7 @@ export function Navbar({ onOpenCommission, onOpenProvenance }: NavbarProps) {
           <div
             role="group"
             aria-label="Color theme switcher"
+            className="atelier-theme-pill"
             style={{
               display: 'inline-flex',
               alignItems: 'center',
@@ -130,6 +131,7 @@ export function Navbar({ onOpenCommission, onOpenProvenance }: NavbarProps) {
                   type="button"
                   onClick={() => setTheme(mode)}
                   aria-pressed={active}
+                  className="atelier-theme-btn"
                   style={{
                     padding: '5px 11px',
                     borderRadius: '999px',
@@ -158,6 +160,7 @@ export function Navbar({ onOpenCommission, onOpenProvenance }: NavbarProps) {
             <button
               type="button"
               onClick={onOpenCommission}
+              className="atelier-nav-cta"
               style={{
                 padding: '10px 18px',
                 borderRadius: '999px',
@@ -214,6 +217,18 @@ export function Navbar({ onOpenCommission, onOpenProvenance }: NavbarProps) {
         @media (max-width: 960px) {
           .atelier-nav-links {
             display: none !important;
+          }
+        }
+        @media (max-width: 640px) {
+          .atelier-theme-btn {
+            padding: 4px 8px !important;
+            font-size: 0.6rem !important;
+            letter-spacing: 0.08em !important;
+          }
+          .atelier-nav-cta {
+            padding: 8px 12px !important;
+            font-size: 0.62rem !important;
+            letter-spacing: 0.1em !important;
           }
         }
       `}</style>
