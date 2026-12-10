@@ -47,7 +47,7 @@ export function ProductAtelier({
 
   return (
     <section
-      id="atelier-stage"
+      id="atelier"
       style={{
         borderBottom: '1px solid var(--hairline)',
         maxWidth: '1440px',

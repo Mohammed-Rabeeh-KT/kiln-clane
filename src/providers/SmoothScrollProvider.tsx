@@ -13,8 +13,12 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 gsap.registerPlugin(ScrollTrigger);
 
 interface SmoothScrollContextValue {
-  scrollTo: (target: string | HTMLElement | number, offset?: number) => void;
-  scrollToSection: (id: string, offset?: number) => void;
+  scrollTo: (
+    target: string | HTMLElement | number,
+    offset?: number,
+    duration?: number
+  ) => void;
+  scrollToSection: (id: string, offset?: number, duration?: number) => void;
 }
 
 const SmoothScrollContext = createContext<SmoothScrollContextValue>({
@@ -57,9 +61,9 @@ export function SmoothScrollProvider({ children }: { children: ReactNode }) {
   }, []);
 
   const scrollTo = useCallback(
-    (target: string | HTMLElement | number, offset = -76) => {
+    (target: string | HTMLElement | number, offset = -76, duration = 1.2) => {
       if (lenisRef.current) {
-        lenisRef.current.scrollTo(target, { offset });
+        lenisRef.current.scrollTo(target, { offset, duration });
         return;
       }
       if (typeof target === 'number') {
@@ -77,9 +81,9 @@ export function SmoothScrollProvider({ children }: { children: ReactNode }) {
   );
 
   const scrollToSection = useCallback(
-    (id: string, offset = -76) => {
+    (id: string, offset = -76, duration = 1.2) => {
       const selector = id.startsWith('#') ? id : `#${id}`;
-      scrollTo(selector, offset);
+      scrollTo(selector, offset, duration);
     },
     [scrollTo]
   );

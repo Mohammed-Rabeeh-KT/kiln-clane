@@ -1,31 +1,55 @@
 import { useEffect, useState } from 'react';
-import { NavLink, useLocation } from 'react-router-dom';
 import { Menu, X } from 'lucide-react';
 import { KilnClaneBrand } from '../brand/KilnClaneBrand.tsx';
 import { MagneticWrapper } from '../ui/MagneticWrapper.tsx';
 import { useTheme } from '../../context/ThemeContext.tsx';
+import { useSmoothScroll } from '../../providers/SmoothScrollProvider.tsx';
 
 interface NavbarProps {
   onOpenCommission: () => void;
 }
 
-const ROUTE_LINKS = [
-  { label: 'Flagship', to: '/', index: '01' },
-  { label: 'Story & Kiln', to: '/story', index: '02' },
-  { label: 'Archive & 3D', to: '/archive', index: '03' },
-  { label: 'Bespoke', to: '/bespoke', index: '04' },
-  { label: 'Contact', to: '/contact', index: '05' },
+const SECTION_LINKS = [
+  { label: 'Archive', target: '#archive', id: 'archive', index: '01' },
+  { label: '3D Atelier', target: '#atelier', id: 'atelier', index: '02' },
+  { label: 'Workshop & Story', target: '#story', id: 'story', index: '03' },
+  { label: 'Commissions', target: '#bespoke', id: 'bespoke', index: '04' },
+  { label: 'Studio Contact', target: '#contact', id: 'contact', index: '05' },
 ] as const;
 
 export function Navbar({ onOpenCommission }: NavbarProps) {
   const { theme, setTheme } = useTheme();
-  const { pathname } = useLocation();
+  const { scrollTo } = useSmoothScroll();
+  const [activeSection, setActiveSection] = useState<string>('hero');
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
-  // Close mobile drawer on route change
+  // Highlight active section on scroll via IntersectionObserver
   useEffect(() => {
-    setMobileMenuOpen(false);
-  }, [pathname]);
+    const sectionIds = ['hero', 'archive', 'atelier', 'story', 'bespoke', 'contact'];
+    const elements = sectionIds
+      .map((id) => document.getElementById(id))
+      .filter((el): el is HTMLElement => el !== null);
+
+    if (elements.length === 0) return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const visible = entries
+          .filter((entry) => entry.isIntersecting)
+          .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
+        if (visible.length > 0) {
+          setActiveSection(visible[0].target.id);
+        }
+      },
+      {
+        rootMargin: '-30% 0px -50% 0px',
+        threshold: [0.05, 0.2, 0.45],
+      }
+    );
+
+    elements.forEach((el) => observer.observe(el));
+    return () => observer.disconnect();
+  }, []);
 
   // Close mobile drawer on Escape
   useEffect(() => {
@@ -36,6 +60,11 @@ export function Navbar({ onOpenCommission }: NavbarProps) {
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
   }, [mobileMenuOpen]);
+
+  const handleJump = (target: string, offset = -76) => {
+    setMobileMenuOpen(false);
+    scrollTo(target, offset, 1.2);
+  };
 
   return (
     <>
@@ -66,8 +95,12 @@ export function Navbar({ onOpenCommission }: NavbarProps) {
           }}
         >
           {/* Left: Official Brand Lockup */}
-          <NavLink
-            to="/"
+          <a
+            href="#hero"
+            onClick={(e) => {
+              e.preventDefault();
+              handleJump('#hero', 0);
+            }}
             style={{
               textDecoration: 'none',
               color: 'var(--ink-primary)',
@@ -77,9 +110,9 @@ export function Navbar({ onOpenCommission }: NavbarProps) {
             data-cursor="OPEN"
           >
             <KilnClaneBrand variant="lockup" height={40} showDraftingTicks />
-          </NavLink>
+          </a>
 
-          {/* Center: 5-Page Architectural Navigation */}
+          {/* Center: Single-Page Section Links */}
           <nav
             aria-label="Primary Navigation"
             className="atelier-nav-links"
@@ -89,18 +122,22 @@ export function Navbar({ onOpenCommission }: NavbarProps) {
               gap: 'clamp(1.1rem, 2vw, 1.85rem)',
             }}
           >
-            {ROUTE_LINKS.map((link) => (
-              <NavLink
-                key={link.to}
-                to={link.to}
-                end={link.to === '/'}
-                className={({ isActive }) =>
-                  `nav-hairline-link ${isActive ? 'is-active' : ''}`
-                }
-              >
-                {link.label}
-              </NavLink>
-            ))}
+            {SECTION_LINKS.map((link) => {
+              const isActive = activeSection === link.id;
+              return (
+                <a
+                  key={link.target}
+                  href={link.target}
+                  onClick={(e) => {
+                    e.preventDefault();
+                    handleJump(link.target);
+                  }}
+                  className={`nav-hairline-link ${isActive ? 'is-active' : ''}`}
+                >
+                  {link.label}
+                </a>
+              );
+            })}
           </nav>
 
           {/* Right: Dual-Theme Toggle + Magnetic Commission Inquiry CTA + Mobile Menu */}
@@ -111,7 +148,6 @@ export function Navbar({ onOpenCommission }: NavbarProps) {
               gap: '0.75rem',
             }}
           >
-            {/* Tactile Dual-Theme Pill */}
             <div
               role="group"
               aria-label="Color theme switcher"
@@ -123,7 +159,6 @@ export function Navbar({ onOpenCommission }: NavbarProps) {
                 borderRadius: '0px',
                 border: '1px solid var(--hairline)',
                 backgroundColor: 'var(--bg-surface)',
-                position: 'relative',
               }}
             >
               {(['obsidian', 'alabaster'] as const).map((mode) => {
@@ -158,7 +193,6 @@ export function Navbar({ onOpenCommission }: NavbarProps) {
               })}
             </div>
 
-            {/* Primary Magnetic CTA */}
             <div className="atelier-nav-cta-wrap">
               <MagneticWrapper>
                 <button
@@ -187,7 +221,6 @@ export function Navbar({ onOpenCommission }: NavbarProps) {
               </MagneticWrapper>
             </div>
 
-            {/* Mobile Architectural Menu Toggle */}
             <button
               type="button"
               onClick={() => setMobileMenuOpen((v) => !v)}
@@ -211,7 +244,7 @@ export function Navbar({ onOpenCommission }: NavbarProps) {
         </div>
       </header>
 
-      {/* Full-Screen Architectural Mobile Menu Drawer */}
+      {/* Mobile Drawer for Single-Page Jumps */}
       <div
         role="dialog"
         aria-modal="true"
@@ -236,50 +269,55 @@ export function Navbar({ onOpenCommission }: NavbarProps) {
         }}
       >
         <nav
-          aria-label="Mobile Navigation Links"
+          aria-label="Mobile Section Links"
           style={{
             display: 'flex',
             flexDirection: 'column',
             borderTop: '1px solid var(--hairline)',
           }}
         >
-          {ROUTE_LINKS.map((link) => (
-            <NavLink
-              key={link.to}
-              to={link.to}
-              end={link.to === '/'}
-              onClick={() => setMobileMenuOpen(false)}
-              style={({ isActive }) => ({
-                display: 'flex',
-                alignItems: 'baseline',
-                justifyContent: 'space-between',
-                padding: '1.15rem 0',
-                borderBottom: '1px solid var(--hairline)',
-                textDecoration: 'none',
-                color: isActive ? 'var(--accent-brass)' : 'var(--ink-primary)',
-              })}
-            >
-              <span
+          {SECTION_LINKS.map((link) => {
+            const isActive = activeSection === link.id;
+            return (
+              <a
+                key={link.target}
+                href={link.target}
+                onClick={(e) => {
+                  e.preventDefault();
+                  handleJump(link.target);
+                }}
                 style={{
-                  fontFamily: 'var(--font-serif)',
-                  fontSize: '1.85rem',
-                  fontWeight: 400,
+                  display: 'flex',
+                  alignItems: 'baseline',
+                  justifyContent: 'space-between',
+                  padding: '1.15rem 0',
+                  borderBottom: '1px solid var(--hairline)',
+                  textDecoration: 'none',
+                  color: isActive ? 'var(--accent-brass)' : 'var(--ink-primary)',
                 }}
               >
-                {link.label}
-              </span>
-              <span
-                style={{
-                  fontFamily: 'var(--font-mono)',
-                  fontSize: '0.72rem',
-                  letterSpacing: '0.16em',
-                  color: 'var(--accent-brass)',
-                }}
-              >
-                {link.index}
-              </span>
-            </NavLink>
-          ))}
+                <span
+                  style={{
+                    fontFamily: 'var(--font-serif)',
+                    fontSize: '1.85rem',
+                    fontWeight: 400,
+                  }}
+                >
+                  {link.label}
+                </span>
+                <span
+                  style={{
+                    fontFamily: 'var(--font-mono)',
+                    fontSize: '0.72rem',
+                    letterSpacing: '0.16em',
+                    color: 'var(--accent-brass)',
+                  }}
+                >
+                  {link.index}
+                </span>
+              </a>
+            );
+          })}
         </nav>
 
         <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>

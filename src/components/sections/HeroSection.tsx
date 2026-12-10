@@ -1,6 +1,6 @@
 import { useEffect, useRef } from 'react';
 import gsap from 'gsap';
-import { ArrowDown, ArrowUpRight } from 'lucide-react';
+import { ArrowDown, ArrowRight, ArrowUpRight } from 'lucide-react';
 import { type NormalizedArchivePiece } from '../../data/catalogAdapter.ts';
 import {
   BRAND_IDENTITY,
@@ -56,7 +56,7 @@ export function HeroSection({
 
   return (
     <section
-      id="hero-stage"
+      id="hero"
       ref={sectionRef}
       style={{
         minHeight: 'calc(100svh - var(--nav-height))',
@@ -89,7 +89,10 @@ export function HeroSection({
         }}
       >
         <span>46MM SLAB • 90° MORTISE-TENON JOINERY</span>
-        <span>EST. 2024 • FORT KOCHI &amp; CALICUT ATELIER</span>
+        <span>
+          ARCHIVE ({String(totalCount).padStart(2, '0')}) • FORT KOCHI &amp;
+          CALICUT ATELIER
+        </span>
       </div>
 
       {/* Main 55% / 45% Asymmetric Composition */}
@@ -129,7 +132,7 @@ export function HeroSection({
           >
             <span className="masked-line-wrap">
               <span className="masked-line hero-masked-line">
-                Sculpted Timber,
+                Timber cut by joinery.
               </span>
             </span>
             <span className="masked-line-wrap">
@@ -137,7 +140,7 @@ export function HeroSection({
                 className="masked-line hero-masked-line"
                 style={{ fontStyle: 'italic', color: 'var(--accent-brass)' }}
               >
-                Tensioned in Cane.
+                Tensioned in cane.
               </span>
             </span>
           </h1>
@@ -147,15 +150,14 @@ export function HeroSection({
             style={{
               fontSize: 'var(--text-lead)',
               color: 'var(--ink-muted)',
-              maxWidth: '54ch',
+              maxWidth: '50ch',
               margin: 0,
               lineHeight: 1.65,
             }}
           >
-            Architectural silhouettes crafted from 45-day solar-kiln seasoned
-            Nilambur teak, sun-bleached jackwood, and Malabar rosewood—paired
-            with hand-tensioned octagonal rattan cane and unlacquered brass
-            joinery.
+            45-day solar-kiln seasoned Nilambur teak, jackwood, and Malabar
+            rosewood—shaped to 46mm architectural tolerances, wedged with
+            unlacquered brass pins, and hand-loomed with Western Ghats rattan.
           </p>
 
           {/* Dual Action Row */}
@@ -172,10 +174,13 @@ export function HeroSection({
             <MagneticWrapper>
               <button
                 type="button"
-                onClick={() => scrollTo('#atelier-stage')}
+                onClick={() => scrollTo('#atelier', -76, 1.2)}
                 style={{
-                  padding: '14px 26px',
-                  borderRadius: '999px',
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  gap: '0.5rem',
+                  padding: '14px 24px',
+                  borderRadius: '0px',
                   border: '1px solid var(--accent-brass)',
                   backgroundColor: 'var(--accent-brass)',
                   color: 'var(--cta-ink)',
@@ -187,22 +192,23 @@ export function HeroSection({
                   cursor: 'pointer',
                 }}
               >
-                Enter 3D Atelier
+                <span>View 3D Atelier</span>
+                <ArrowDown size={14} />
               </button>
             </MagneticWrapper>
 
             <a
-              href="#collection-explorer"
+              href="#bespoke"
               onClick={(e) => {
                 e.preventDefault();
-                scrollTo('#collection-explorer');
+                scrollTo('#bespoke', -76, 1.2);
               }}
               style={{
                 display: 'inline-flex',
                 alignItems: 'center',
                 gap: '0.5rem',
-                padding: '12px 20px',
-                borderRadius: '999px',
+                padding: '13px 20px',
+                borderRadius: '0px',
                 border: '1px solid var(--hairline-strong)',
                 color: 'var(--ink-primary)',
                 fontFamily: 'var(--font-mono)',
@@ -212,8 +218,8 @@ export function HeroSection({
                 textDecoration: 'none',
               }}
             >
-              <span>Browse Index ({String(totalCount).padStart(2, '0')})</span>
-              <ArrowDown size={14} />
+              <span>Private Commission</span>
+              <ArrowRight size={14} />
             </a>
           </div>
         </div>

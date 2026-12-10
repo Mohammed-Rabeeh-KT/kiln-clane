@@ -1,12 +1,5 @@
 import { useCallback, useState } from 'react';
 import {
-  BrowserRouter,
-  Route,
-  Routes,
-  useLocation,
-  useNavigate,
-} from 'react-router-dom';
-import {
   NORMALIZED_CATALOG,
   getPieceByCode,
 } from './data/catalogAdapter.ts';
@@ -17,22 +10,21 @@ import {
 } from './providers/SmoothScrollProvider.tsx';
 import { Preloader } from './components/layout/Preloader.tsx';
 import { Navbar } from './components/layout/Navbar.tsx';
-import { PageTransition } from './components/layout/PageTransition.tsx';
+import { HeroSection } from './components/sections/HeroSection.tsx';
+import { MaterialTickerSection } from './components/sections/MaterialTickerSection.tsx';
+import { CollectionExplorer } from './components/sections/CollectionExplorer.tsx';
+import { ProductAtelier } from './components/sections/ProductAtelier.tsx';
+import { WorkshopStorySection } from './components/sections/WorkshopStorySection.tsx';
+import { BespokeCommissionSection } from './components/sections/BespokeCommissionSection.tsx';
+import { StudioContactSection } from './components/sections/StudioContactSection.tsx';
 import { AtelierFooter } from './components/sections/AtelierFooter.tsx';
 import { ProvenanceDrawer } from './components/drawers/ProvenanceDrawer.tsx';
 import { CommissionModal } from './components/drawers/CommissionModal.tsx';
 import { AtelierCursor } from './components/ui/AtelierCursor.tsx';
 import { type CameraPreset } from './components/three/ThreeViewport.tsx';
-import { HomePage } from './pages/HomePage.tsx';
-import { StoryPage } from './pages/StoryPage.tsx';
-import { ArchivePage } from './pages/ArchivePage.tsx';
-import { BespokePage } from './pages/BespokePage.tsx';
-import { ContactPage } from './pages/ContactPage.tsx';
 
 function AtelierShell() {
   const { scrollTo } = useSmoothScroll();
-  const navigate = useNavigate();
-  const { pathname } = useLocation();
 
   const [selectedCode, setSelectedCode] = useState<string>(
     NORMALIZED_CATALOG[0].code
@@ -58,15 +50,9 @@ function AtelierShell() {
       setActiveTimber(next.defaultTimber);
       setActiveCane(next.defaultCane);
       setCameraPreset('perspective');
-
-      if (pathname !== '/' && pathname !== '/archive') {
-        navigate('/archive');
-        window.setTimeout(() => scrollTo('#atelier-stage'), 420);
-      } else {
-        scrollTo('#atelier-stage');
-      }
+      scrollTo('#atelier', -76, 1.2);
     },
-    [navigate, pathname, scrollTo]
+    [scrollTo]
   );
 
   const selectPieceInPlace = useCallback((code: string) => {
@@ -99,86 +85,42 @@ function AtelierShell() {
       <Navbar onOpenCommission={() => setCommissionOpen(true)} />
 
       <main>
-        <PageTransition>
-          <Routes>
-            <Route
-              path="/"
-              element={
-                <HomePage
-                  pieces={NORMALIZED_CATALOG}
-                  selectedPiece={selectedPiece}
-                  activeTimber={activeTimber}
-                  activeCane={activeCane}
-                  cameraPreset={cameraPreset}
-                  onInspectFlagship={selectPieceAndScroll}
-                  onSelectPiece={selectPieceAndScroll}
-                  onSelectTimber={setActiveTimber}
-                  onSelectCane={setActiveCane}
-                  onSelectCameraPreset={setCameraPreset}
-                  onStepPiece={stepPiece}
-                  onOpenProvenance={() => setProvenanceOpen(true)}
-                  onOpenCommission={() => setCommissionOpen(true)}
-                />
-              }
-            />
-            <Route path="/story" element={<StoryPage />} />
-            <Route
-              path="/archive"
-              element={
-                <ArchivePage
-                  pieces={NORMALIZED_CATALOG}
-                  selectedPiece={selectedPiece}
-                  activeTimber={activeTimber}
-                  activeCane={activeCane}
-                  cameraPreset={cameraPreset}
-                  onSelectPiece={selectPieceAndScroll}
-                  onSelectTimber={setActiveTimber}
-                  onSelectCane={setActiveCane}
-                  onSelectCameraPreset={setCameraPreset}
-                  onStepPiece={stepPiece}
-                  onOpenProvenance={() => setProvenanceOpen(true)}
-                  onOpenCommission={() => setCommissionOpen(true)}
-                />
-              }
-            />
-            <Route
-              path="/bespoke"
-              element={
-                <BespokePage
-                  onOpenCommission={() => setCommissionOpen(true)}
-                />
-              }
-            />
-            <Route
-              path="/contact"
-              element={
-                <ContactPage
-                  onOpenCommission={() => setCommissionOpen(true)}
-                />
-              }
-            />
-            <Route
-              path="*"
-              element={
-                <HomePage
-                  pieces={NORMALIZED_CATALOG}
-                  selectedPiece={selectedPiece}
-                  activeTimber={activeTimber}
-                  activeCane={activeCane}
-                  cameraPreset={cameraPreset}
-                  onInspectFlagship={selectPieceAndScroll}
-                  onSelectPiece={selectPieceAndScroll}
-                  onSelectTimber={setActiveTimber}
-                  onSelectCane={setActiveCane}
-                  onSelectCameraPreset={setCameraPreset}
-                  onStepPiece={stepPiece}
-                  onOpenProvenance={() => setProvenanceOpen(true)}
-                  onOpenCommission={() => setCommissionOpen(true)}
-                />
-              }
-            />
-          </Routes>
-        </PageTransition>
+        <HeroSection
+          flagshipPiece={NORMALIZED_CATALOG[0]}
+          totalCount={NORMALIZED_CATALOG.length}
+          onInspectFlagship={selectPieceAndScroll}
+        />
+
+        <MaterialTickerSection />
+
+        <CollectionExplorer
+          pieces={NORMALIZED_CATALOG}
+          activeCode={selectedPiece.code}
+          onSelectPiece={selectPieceAndScroll}
+        />
+
+        <ProductAtelier
+          item={selectedPiece}
+          activeTimber={activeTimber}
+          activeCane={activeCane}
+          cameraPreset={cameraPreset}
+          onSelectTimber={setActiveTimber}
+          onSelectCane={setActiveCane}
+          onSelectCameraPreset={setCameraPreset}
+          onStepPiece={stepPiece}
+          onOpenProvenance={() => setProvenanceOpen(true)}
+          onOpenCommission={() => setCommissionOpen(true)}
+        />
+
+        <WorkshopStorySection />
+
+        <BespokeCommissionSection
+          onOpenCommission={() => setCommissionOpen(true)}
+        />
+
+        <StudioContactSection
+          onOpenCommission={() => setCommissionOpen(true)}
+        />
       </main>
 
       <AtelierFooter
@@ -210,11 +152,9 @@ function AtelierShell() {
 export function App() {
   return (
     <ThemeProvider>
-      <BrowserRouter>
-        <SmoothScrollProvider>
-          <AtelierShell />
-        </SmoothScrollProvider>
-      </BrowserRouter>
+      <SmoothScrollProvider>
+        <AtelierShell />
+      </SmoothScrollProvider>
     </ThemeProvider>
   );
 }

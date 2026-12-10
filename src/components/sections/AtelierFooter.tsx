@@ -1,5 +1,4 @@
 import { useEffect, useRef } from 'react';
-import { Link } from 'react-router-dom';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { ExternalLink } from 'lucide-react';
@@ -10,6 +9,7 @@ import {
 } from '../../data/catalogAdapter.ts';
 import { KilnClaneBrand } from '../brand/KilnClaneBrand.tsx';
 import { useTheme } from '../../context/ThemeContext.tsx';
+import { useSmoothScroll } from '../../providers/SmoothScrollProvider.tsx';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -21,6 +21,7 @@ interface AtelierFooterProps {
 export function AtelierFooter({ pieces, onSelectPiece }: AtelierFooterProps) {
   const footerRef = useRef<HTMLElement>(null);
   const { theme, toggleTheme } = useTheme();
+  const { scrollTo } = useSmoothScroll();
 
   useEffect(() => {
     const prefersReducedMotion = window.matchMedia(
@@ -132,15 +133,20 @@ export function AtelierFooter({ pieces, onSelectPiece }: AtelierFooterProps) {
                 }}
               >
                 {[
-                  { label: 'Flagship', to: '/' },
-                  { label: 'Story & Kiln', to: '/story' },
-                  { label: 'Archive & 3D', to: '/archive' },
-                  { label: 'Bespoke Trade', to: '/bespoke' },
-                  { label: 'Contact', to: '/contact' },
-                ].map((page) => (
-                  <Link
-                    key={page.to}
-                    to={page.to}
+                  { label: 'Flagship', target: '#hero' },
+                  { label: 'Archive', target: '#archive' },
+                  { label: '3D Atelier', target: '#atelier' },
+                  { label: 'Workshop & Story', target: '#story' },
+                  { label: 'Commissions', target: '#bespoke' },
+                  { label: 'Studio Contact', target: '#contact' },
+                ].map((section) => (
+                  <a
+                    key={section.target}
+                    href={section.target}
+                    onClick={(e) => {
+                      e.preventDefault();
+                      scrollTo(section.target, section.target === '#hero' ? 0 : -76, 1.2);
+                    }}
                     style={{
                       color: 'rgba(251, 234, 219, 0.84)',
                       fontFamily: 'var(--font-mono)',
@@ -150,8 +156,8 @@ export function AtelierFooter({ pieces, onSelectPiece }: AtelierFooterProps) {
                       textDecoration: 'none',
                     }}
                   >
-                    {page.label}
-                  </Link>
+                    {section.label}
+                  </a>
                 ))}
               </div>
             </div>

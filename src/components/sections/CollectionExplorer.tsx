@@ -97,7 +97,7 @@ export function CollectionExplorer({
 
   return (
     <section
-      id="collection-explorer"
+      id="archive"
       ref={sectionRef}
       style={{
         maxWidth: '1440px',
