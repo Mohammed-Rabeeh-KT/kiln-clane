@@ -286,10 +286,12 @@ export function Navbar() {
                 type="button"
                 onClick={() => setMobileMenuOpen(false)}
                 aria-label="Close navigation menu"
+                className="atelier-icon-btn"
                 style={{
                   width: '36px',
                   height: '36px',
-                  border: '1px solid var(--hairline)',
+                  borderRadius: '999px',
+                  border: 'none',
                   backgroundColor: 'transparent',
                   color: 'var(--ink-primary)',
                   display: 'inline-flex',
@@ -298,7 +300,7 @@ export function Navbar() {
                   cursor: 'pointer',
                 }}
               >
-                <X size={16} />
+                <X size={18} strokeWidth={1.5} />
               </button>
             </div>
 
@@ -376,6 +378,7 @@ export function Navbar() {
                 style={{
                   display: 'grid',
                   gridTemplateColumns: 'repeat(2, minmax(0, 1fr))',
+                  borderRadius: '999px',
                   border: '1px solid var(--hairline)',
                   padding: '3px',
                   backgroundColor: 'var(--bg-surface)',
@@ -396,6 +399,7 @@ export function Navbar() {
                         justifyContent: 'center',
                         gap: '6px',
                         padding: '9px 10px',
+                        borderRadius: '999px',
                         border: 'none',
                         backgroundColor: active
                           ? 'var(--accent-brass)'
@@ -406,6 +410,8 @@ export function Navbar() {
                         letterSpacing: '0.12em',
                         textTransform: 'uppercase',
                         cursor: 'pointer',
+                        transition:
+                          'background-color 240ms cubic-bezier(0.22, 1, 0.36, 1), color 240ms ease',
                       }}
                     >
                       <Icon size={12} />
@@ -495,6 +501,7 @@ export function Navbar() {
           display: inline-flex;
           align-items: center;
           padding: 3px;
+          border-radius: 999px;
           border: 1px solid var(--hairline);
           background-color: var(--bg-surface);
         }
@@ -502,7 +509,8 @@ export function Navbar() {
           display: inline-flex;
           align-items: center;
           gap: 5px;
-          padding: 5px 10px;
+          padding: 5px 11px;
+          border-radius: 999px;
           border: none;
           background-color: transparent;
           color: var(--ink-muted);
@@ -522,14 +530,22 @@ export function Navbar() {
         .atelier-mobile-menu-btn,
         .atelier-mobile-theme-btn {
           display: none;
-          width: 38px;
-          height: 38px;
-          border: 1px solid var(--hairline);
-          background-color: var(--bg-surface);
+          width: 36px;
+          height: 36px;
+          border-radius: 999px;
+          border: none;
+          background-color: transparent;
           color: var(--ink-primary);
           align-items: center;
           justify-content: center;
           cursor: pointer;
+          transition: background-color 220ms ease, color 220ms ease;
+        }
+        .atelier-mobile-menu-btn:hover,
+        .atelier-mobile-theme-btn:hover,
+        .atelier-icon-btn:hover {
+          background-color: rgba(230, 155, 95, 0.12) !important;
+          color: var(--accent-brass) !important;
         }
         @media (max-width: 1024px) {
           .atelier-nav-links,
