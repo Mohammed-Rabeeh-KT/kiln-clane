@@ -1,13 +1,7 @@
 import React from 'react';
 import { BRAND_IDENTITY } from '../../brand/brandIdentity';
 
-export type BrandVariant =
-  | 'lockup'
-  | 'drafting-lockup'
-  | 'monogram'
-  | 'seal'
-  | 'plaque'
-  | 'wordmark';
+export type BrandVariant = 'lockup' | 'monogram' | 'seal' | 'wordmark';
 
 export interface KilnClaneBrandProps {
   variant?: BrandVariant;
@@ -45,42 +39,6 @@ export const KilnClaneBrand: React.FC<KilnClaneBrandProps> = ({
       <img
         src={BRAND_IDENTITY.assets.sealBadgeTransparentPng}
         alt="Kiln & Clane Atelier Seal"
-        className={className}
-        style={{
-          display: 'inline-block',
-          height,
-          width: 'auto',
-          objectFit: 'contain',
-          userSelect: 'none',
-        }}
-        draggable={false}
-      />
-    );
-  }
-
-  if (variant === 'plaque') {
-    return (
-      <img
-        src={BRAND_IDENTITY.assets.plaqueWordmarkTransparentPng}
-        alt="Kiln & Clane Architectural Timber & Woven"
-        className={className}
-        style={{
-          display: 'inline-block',
-          height,
-          width: 'auto',
-          objectFit: 'contain',
-          userSelect: 'none',
-        }}
-        draggable={false}
-      />
-    );
-  }
-
-  if (variant === 'drafting-lockup') {
-    return (
-      <img
-        src={BRAND_IDENTITY.assets.lockupTransparentPng}
-        alt="Kiln & Clane — 46mm / 90° Joinery Drafting Lockup"
         className={className}
         style={{
           display: 'inline-block',
