@@ -72,10 +72,12 @@ export const KilnClaneBrand: React.FC<KilnClaneBrandProps> = ({
           y="134"
           textAnchor="middle"
           fill="currentColor"
-          fontFamily="var(--font-brand, var(--font-display))"
           fontSize="136"
           fontWeight="400"
           letterSpacing="18"
+          style={{
+            fontFamily: "'Kinetic Bravely', var(--font-brand), Georgia, serif",
+          }}
         >
           {BRAND_IDENTITY.name}
         </text>
@@ -127,9 +129,9 @@ export const KilnClaneBrand: React.FC<KilnClaneBrandProps> = ({
         <span
           className="kc-brand-title"
           style={{
-            fontFamily: 'var(--font-brand, var(--font-display))',
+            fontFamily: "'Kinetic Bravely', var(--font-brand), Georgia, serif",
             fontSize: 'clamp(1.05rem, 1.4vw, 1.32rem)',
-            fontWeight: 500,
+            fontWeight: 400,
             letterSpacing: '0.15em',
             textTransform: 'uppercase',
             color: 'var(--ink-primary)',
