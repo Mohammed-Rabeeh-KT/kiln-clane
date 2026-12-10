@@ -10,20 +10,16 @@ interface FloatingWhatsAppProps {
 export function FloatingWhatsApp({ selectedPiece }: FloatingWhatsAppProps) {
   const message = selectedPiece
     ? [
-        'Hello KILN & CLANE Atelier,',
+        'Hi KILN & CLANE,',
         '',
-        'Interested to commission / enquire about:',
-        `• Piece: ${selectedPiece.name} (${selectedPiece.code})`,
-        `• Dimensions: ${selectedPiece.dimensions}`,
-        `• Timber & Cane: ${selectedPiece.defaultTimber} • ${selectedPiece.defaultCane}`,
+        `I am interested in the ${selectedPiece.name} (${selectedPiece.code}) — ${selectedPiece.dimensions}, in ${selectedPiece.defaultTimber} with ${selectedPiece.defaultCane}.`,
         '',
-        'Could you please share availability, physical swatch options, and bespoke lead time?',
+        'Please share availability, swatch options, and lead time.',
       ].join('\n')
     : [
-        'Hello KILN & CLANE Atelier,',
+        'Hi KILN & CLANE,',
         '',
-        'Interested to enquire about commissioning architectural timber and woven cane furniture.',
-        'Could you please share your studio availability and material swatch options?',
+        'I am interested in your architectural timber and woven cane furniture. Please share availability, swatch options, and lead time.',
       ].join('\n');
 
   const href = `https://wa.me/${STUDIO_WHATSAPP_NUMBER}?text=${encodeURIComponent(
@@ -35,8 +31,8 @@ export function FloatingWhatsApp({ selectedPiece }: FloatingWhatsAppProps) {
       href={href}
       target="_blank"
       rel="noopener noreferrer"
-      aria-label="Enquire through WhatsApp"
-      title="Studio Concierge on WhatsApp"
+      aria-label="Open WhatsApp"
+      title="Open"
       className="atelier-whatsapp-orb"
       data-cursor="OPEN"
     >
@@ -59,9 +55,6 @@ export function FloatingWhatsApp({ selectedPiece }: FloatingWhatsAppProps) {
         <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" />
         <path d="M9.5 9.5c.4 1.6 2 3.2 3.6 3.6.5.1 1-.2 1.3-.5l.6-.6c.2-.2.6-.2.8 0l1.1.9c.3.2.3.7 0 1-.6.6-1.5.9-2.4.7-2.6-.5-5.3-3.2-5.8-5.8-.2-.9.1-1.8.7-2.4.3-.3.8-.3 1 0l.9 1.1c.2.2.2.6 0 .8l-.6.6c-.3.3-.6.8-.5 1.3z" />
       </svg>
-
-      {/* Live Concierge Dot */}
-      <span className="atelier-whatsapp-dot" aria-hidden="true" />
 
       <style>{`
         .atelier-whatsapp-orb {
@@ -103,16 +96,6 @@ export function FloatingWhatsApp({ selectedPiece }: FloatingWhatsAppProps) {
           transition:
             transform 380ms cubic-bezier(0.22, 1, 0.36, 1),
             opacity 300ms ease;
-        }
-        .atelier-whatsapp-dot {
-          position: absolute;
-          top: 9px;
-          right: 10px;
-          width: 6px;
-          height: 6px;
-          border-radius: 50%;
-          background-color: var(--accent-brass);
-          box-shadow: 0 0 8px rgba(230, 155, 95, 0.8);
         }
         .atelier-whatsapp-orb:hover,
         .atelier-whatsapp-orb:focus-visible {
