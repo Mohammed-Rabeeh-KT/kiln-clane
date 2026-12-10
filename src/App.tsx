@@ -1,0 +1,149 @@
+import { useCallback, useState } from 'react';
+import {
+  NORMALIZED_CATALOG,
+  getPieceByCode,
+} from './data/catalogAdapter.ts';
+import { ThemeProvider } from './context/ThemeContext.tsx';
+import {
+  SmoothScrollProvider,
+  useSmoothScroll,
+} from './providers/SmoothScrollProvider.tsx';
+import { Preloader } from './components/layout/Preloader.tsx';
+import { Navbar } from './components/layout/Navbar.tsx';
+import { HeroSection } from './components/sections/HeroSection.tsx';
+import { CollectionExplorer } from './components/sections/CollectionExplorer.tsx';
+import { ProductAtelier } from './components/sections/ProductAtelier.tsx';
+import { CraftManifestoSection } from './components/sections/CraftManifestoSection.tsx';
+import { AtelierFooter } from './components/sections/AtelierFooter.tsx';
+import { ProvenanceDrawer } from './components/drawers/ProvenanceDrawer.tsx';
+import { CommissionModal } from './components/drawers/CommissionModal.tsx';
+import { type CameraPreset } from './components/three/ThreeViewport.tsx';
+
+function AtelierShell() {
+  const { scrollTo } = useSmoothScroll();
+
+  const [selectedCode, setSelectedCode] = useState<string>(
+    NORMALIZED_CATALOG[0].code
+  );
+  const selectedPiece =
+    getPieceByCode(selectedCode) ?? NORMALIZED_CATALOG[0];
+
+  const [activeTimber, setActiveTimber] = useState<string>(
+    selectedPiece.defaultTimber
+  );
+  const [activeCane, setActiveCane] = useState<string>(
+    selectedPiece.defaultCane
+  );
+  const [cameraPreset, setCameraPreset] =
+    useState<CameraPreset>('perspective');
+  const [provenanceOpen, setProvenanceOpen] = useState(false);
+  const [commissionOpen, setCommissionOpen] = useState(false);
+
+  const selectPieceAndScroll = useCallback(
+    (code: string) => {
+      const next = getPieceByCode(code) ?? NORMALIZED_CATALOG[0];
+      setSelectedCode(next.code);
+      setActiveTimber(next.defaultTimber);
+      setActiveCane(next.defaultCane);
+      setCameraPreset('perspective');
+      scrollTo('#atelier-stage');
+    },
+    [scrollTo]
+  );
+
+  const selectPieceInPlace = useCallback((code: string) => {
+    const next = getPieceByCode(code) ?? NORMALIZED_CATALOG[0];
+    setSelectedCode(next.code);
+    setActiveTimber(next.defaultTimber);
+    setActiveCane(next.defaultCane);
+    setCameraPreset('perspective');
+  }, []);
+
+  const stepPiece = useCallback(
+    (direction: 'prev' | 'next') => {
+      const idx = NORMALIZED_CATALOG.findIndex((p) => p.code === selectedCode);
+      const safeIdx = idx === -1 ? 0 : idx;
+      const nextIdx =
+        direction === 'next'
+          ? (safeIdx + 1) % NORMALIZED_CATALOG.length
+          : (safeIdx - 1 + NORMALIZED_CATALOG.length) %
+            NORMALIZED_CATALOG.length;
+      selectPieceInPlace(NORMALIZED_CATALOG[nextIdx].code);
+    },
+    [selectedCode, selectPieceInPlace]
+  );
+
+  return (
+    <>
+      <Preloader />
+      <Navbar
+        onOpenCommission={() => setCommissionOpen(true)}
+        onOpenProvenance={() => setProvenanceOpen(true)}
+      />
+
+      <main>
+        <HeroSection
+          flagshipPiece={NORMALIZED_CATALOG[0]}
+          totalCount={NORMALIZED_CATALOG.length}
+          onInspectFlagship={selectPieceAndScroll}
+        />
+
+        <CollectionExplorer
+          pieces={NORMALIZED_CATALOG}
+          activeCode={selectedPiece.code}
+          onSelectPiece={selectPieceAndScroll}
+        />
+
+        <ProductAtelier
+          item={selectedPiece}
+          activeTimber={activeTimber}
+          activeCane={activeCane}
+          cameraPreset={cameraPreset}
+          onSelectTimber={setActiveTimber}
+          onSelectCane={setActiveCane}
+          onSelectCameraPreset={setCameraPreset}
+          onStepPiece={stepPiece}
+          onOpenProvenance={() => setProvenanceOpen(true)}
+          onOpenCommission={() => setCommissionOpen(true)}
+        />
+
+        <CraftManifestoSection />
+      </main>
+
+      <AtelierFooter
+        pieces={NORMALIZED_CATALOG}
+        onSelectPiece={selectPieceAndScroll}
+      />
+
+      <ProvenanceDrawer
+        open={provenanceOpen}
+        item={selectedPiece}
+        activeTimber={activeTimber}
+        activeCane={activeCane}
+        onClose={() => setProvenanceOpen(false)}
+        onOpenCommission={() => setCommissionOpen(true)}
+      />
+
+      <CommissionModal
+        open={commissionOpen}
+        item={selectedPiece}
+        activeTimber={activeTimber}
+        activeCane={activeCane}
+        onSelectPiece={selectPieceInPlace}
+        onClose={() => setCommissionOpen(false)}
+      />
+    </>
+  );
+}
+
+export function App() {
+  return (
+    <ThemeProvider>
+      <SmoothScrollProvider>
+        <AtelierShell />
+      </SmoothScrollProvider>
+    </ThemeProvider>
+  );
+}
+
+export default App;

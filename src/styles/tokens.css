@@ -1,0 +1,152 @@
+/* ==========================================================================
+   KILN & CLANE — ARCHITECTURAL DESIGN TOKENS & TYPOGRAPHY
+   Dual-Theme System: Obsidian Atelier (Default) & Architectural Alabaster
+   ========================================================================== */
+
+:root,
+[data-theme='obsidian'] {
+  --bg-canvas: #100402;
+  --bg-surface: #1A0906;
+  --bg-elevated: rgba(26, 9, 6, 0.84);
+  --accent-umber: #5F2310;
+  --ink-primary: #FBEADB;
+  --ink-muted: #8A7982;
+  --accent-brass: #E69B5F;
+  --accent-terracotta: #AF6535;
+  --hairline: rgba(251, 234, 219, 0.14);
+  --hairline-strong: rgba(251, 234, 219, 0.28);
+  --backdrop-tint: rgba(16, 4, 2, 0.78);
+  --nav-glass: rgba(16, 4, 2, 0.76);
+  --cta-ink: #100402;
+  --studio-disc-inner: rgba(230, 155, 95, 0.08);
+  --studio-disc-outer: rgba(16, 4, 2, 0);
+}
+
+[data-theme='alabaster'] {
+  --bg-canvas: #FFFAF5;
+  --bg-surface: #F5F5F5;
+  --bg-elevated: rgba(255, 250, 245, 0.88);
+  --accent-umber: #E8DFD5;
+  --ink-primary: #111112;
+  --ink-muted: #5C5855;
+  --accent-brass: #AF6535;
+  --accent-terracotta: #5F2310;
+  --hairline: rgba(17, 17, 18, 0.14);
+  --hairline-strong: rgba(17, 17, 18, 0.28);
+  --backdrop-tint: rgba(17, 17, 18, 0.48);
+  --nav-glass: rgba(255, 250, 245, 0.82);
+  --cta-ink: #FFFAF5;
+  --studio-disc-inner: rgba(175, 101, 53, 0.09);
+  --studio-disc-outer: rgba(255, 250, 245, 0);
+}
+
+:root {
+  --font-serif: 'Cormorant Garamond', Georgia, serif;
+  --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+
+  /* Fluid Architectural Typography Scale */
+  --text-hero: clamp(2.85rem, 5.8vw, 6rem);
+  --text-h1: clamp(2.35rem, 4.4vw, 4.5rem);
+  --text-h2: clamp(2rem, 3.8vw, 3.5rem);
+  --text-h3: clamp(1.45rem, 2.2vw, 2.1rem);
+  --text-lead: clamp(1rem, 1.25vw, 1.2rem);
+  --text-body: clamp(0.9rem, 1vw, 0.98rem);
+  --text-micro: clamp(0.68rem, 0.78vw, 0.75rem);
+
+  --ease-atelier: cubic-bezier(0.22, 1, 0.36, 1);
+  --nav-height: 76px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  background-color: var(--bg-canvas);
+  color: var(--ink-primary);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  margin: 0;
+  background-color: var(--bg-canvas);
+  color: var(--ink-primary);
+  font-family: var(--font-sans);
+  font-size: var(--text-body);
+  line-height: 1.65;
+  overflow-x: hidden;
+  transition:
+    background-color 320ms var(--ease-atelier),
+    color 320ms var(--ease-atelier);
+}
+
+::selection {
+  background-color: var(--accent-brass);
+  color: var(--cta-ink);
+}
+
+/* Subtle Architectural Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-canvas);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--hairline-strong);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--accent-brass);
+}
+
+/* Typography Utilities */
+.font-serif {
+  font-family: var(--font-serif);
+}
+
+.font-sans {
+  font-family: var(--font-sans);
+}
+
+.font-mono {
+  font-family: var(--font-mono);
+}
+
+.masked-line-wrap {
+  overflow: hidden;
+  display: block;
+}
+
+.masked-line {
+  display: block;
+  will-change: transform, opacity;
+}
+
+/* Focus Visibility */
+:focus-visible {
+  outline: 1.5px solid var(--accent-brass);
+  outline-offset: 3px;
+}
+
+/* Reduced Motion Overrides */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
