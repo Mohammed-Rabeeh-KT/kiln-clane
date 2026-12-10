@@ -15,6 +15,7 @@ import { MaterialTickerSection } from './components/sections/MaterialTickerSecti
 import { CollectionExplorer } from './components/sections/CollectionExplorer.tsx';
 import { ProductAtelier } from './components/sections/ProductAtelier.tsx';
 import { WorkshopStorySection } from './components/sections/WorkshopStorySection.tsx';
+import { TestimonialsSection } from './components/sections/TestimonialsSection.tsx';
 import { BespokeCommissionSection } from './components/sections/BespokeCommissionSection.tsx';
 import { StudioContactSection } from './components/sections/StudioContactSection.tsx';
 import { AtelierFooter } from './components/sections/AtelierFooter.tsx';
@@ -114,56 +115,7 @@ function AtelierShell() {
 
         <WorkshopStorySection />
 
-        <section
-          id="testimonials"
-          className="atelier-container"
-          aria-label="Architectural Clients & Endorsements"
-          style={{
-            paddingTop: 'clamp(3.5rem, 6vw, 5.5rem)',
-            paddingBottom: 'clamp(3.5rem, 6vw, 5.5rem)',
-            borderBottom: '1px solid var(--hairline)',
-          }}
-        >
-          <div
-            style={{
-              fontFamily: 'var(--font-mono)',
-              fontSize: '0.68rem',
-              letterSpacing: '0.2em',
-              color: 'var(--accent-brass)',
-              textTransform: 'uppercase',
-              marginBottom: '1rem',
-            }}
-          >
-            CLIENT &amp; ARCHITECT PERSPECTIVES
-          </div>
-          <blockquote
-            style={{
-              margin: 0,
-              fontFamily: 'var(--font-serif)',
-              fontSize: 'clamp(1.65rem, 2.8vw, 2.5rem)',
-              fontWeight: 300,
-              lineHeight: 1.22,
-              color: 'var(--ink-primary)',
-              maxWidth: '38ch',
-            }}
-          >
-            &ldquo;The 46mm Nilambur teak slabs and wedged brass joinery hold
-            their line across coastal monsoons without a millimeter of
-            compromise.&rdquo;
-          </blockquote>
-          <div
-            style={{
-              marginTop: '1.15rem',
-              fontFamily: 'var(--font-mono)',
-              fontSize: '0.68rem',
-              letterSpacing: '0.16em',
-              color: 'var(--ink-muted)',
-              textTransform: 'uppercase',
-            }}
-          >
-            STUDIO MALABAR ARCHITECTURE — FORT KOCHI RESIDENCE
-          </div>
-        </section>
+        <TestimonialsSection onSelectPiece={selectPieceAndScroll} />
 
         <BespokeCommissionSection
           onOpenCommission={() => setCommissionOpen(true)}
