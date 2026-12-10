@@ -60,9 +60,9 @@ export function CollectionExplorer({
 
     const ctx = gsap.context(() => {
       gsap.from('.lookbook-card-reveal', {
-        y: 28,
+        y: 26,
         opacity: 0,
-        duration: 0.75,
+        duration: 0.72,
         stagger: 0.08,
         ease: 'power3.out',
         clearProps: 'transform,opacity',
@@ -80,11 +80,11 @@ export function CollectionExplorer({
   useEffect(() => {
     if (!previewCardRef.current) return;
     quickXRef.current = gsap.quickTo(previewCardRef.current, 'x', {
-      duration: 0.28,
+      duration: 0.26,
       ease: 'power3.out',
     });
     quickYRef.current = gsap.quickTo(previewCardRef.current, 'y', {
-      duration: 0.28,
+      duration: 0.26,
       ease: 'power3.out',
     });
   }, []);
@@ -107,7 +107,7 @@ export function CollectionExplorer({
         position: 'relative',
       }}
     >
-      {/* Section Header & Segmented View Toggle */}
+      {/* Header & Instant Two-State Toggle */}
       <div
         style={{
           display: 'flex',
@@ -119,20 +119,14 @@ export function CollectionExplorer({
           borderBottom: '1px solid var(--hairline)',
         }}
       >
-        <div>
-          <div
-            style={{
-              fontFamily: 'var(--font-mono)',
-              fontSize: '0.7rem',
-              letterSpacing: '0.2em',
-              textTransform: 'uppercase',
-              color: 'var(--accent-brass)',
-              marginBottom: '0.75rem',
-            }}
-          >
-            THE PERMANENT ARCHIVE — 01 TO{' '}
-            {String(pieces.length).padStart(2, '0')}
-          </div>
+        <div
+          style={{
+            display: 'flex',
+            alignItems: 'baseline',
+            gap: '1.15rem',
+            flexWrap: 'wrap',
+          }}
+        >
           <h2
             style={{
               fontFamily: 'var(--font-serif)',
@@ -145,28 +139,37 @@ export function CollectionExplorer({
           >
             <span className="masked-line-wrap">
               <span className="masked-line explorer-masked-line">
-                Curated Architectural Forms
+                The Permanent Archive
               </span>
             </span>
           </h2>
+          <span
+            style={{
+              fontFamily: 'var(--font-mono)',
+              fontSize: '0.72rem',
+              letterSpacing: '0.16em',
+              color: 'var(--accent-brass)',
+              textTransform: 'uppercase',
+            }}
+          >
+            {String(pieces.length).padStart(2, '0')} Pieces
+          </span>
         </div>
 
-        {/* Segmented View Toggle */}
+        {/* Minimal Two-State Hairline Toggle */}
         <div
           role="tablist"
-          aria-label="Collection view mode"
+          aria-label="Archive view mode"
           style={{
             display: 'inline-flex',
-            border: '1px solid var(--hairline)',
-            backgroundColor: 'var(--bg-surface)',
-            padding: '4px',
-            gap: '4px',
+            alignItems: 'center',
+            gap: '1.5rem',
           }}
         >
           {(
             [
-              { id: 'index', label: '01 / Editorial Index' },
-              { id: 'lookbook', label: '02 / Asymmetric Lookbook' },
+              { id: 'index', label: 'Index' },
+              { id: 'lookbook', label: 'Lookbook' },
             ] as const
           ).map((tab) => {
             const active = mode === tab.id;
@@ -178,18 +181,20 @@ export function CollectionExplorer({
                 aria-selected={active}
                 onClick={() => setMode(tab.id)}
                 style={{
-                  padding: '9px 16px',
+                  padding: '6px 0',
                   border: 'none',
+                  borderBottom: active
+                    ? '1px solid var(--accent-brass)'
+                    : '1px solid transparent',
+                  backgroundColor: 'transparent',
                   cursor: 'pointer',
                   fontFamily: 'var(--font-mono)',
-                  fontSize: '0.68rem',
-                  letterSpacing: '0.14em',
+                  fontSize: '0.72rem',
+                  letterSpacing: '0.16em',
                   textTransform: 'uppercase',
-                  backgroundColor: active
-                    ? 'var(--accent-brass)'
-                    : 'transparent',
-                  color: active ? 'var(--cta-ink)' : 'var(--ink-muted)',
-                  transition: 'background-color 250ms ease-in-out, color 250ms ease-in-out',
+                  color: active ? 'var(--ink-primary)' : 'var(--ink-muted)',
+                  transition:
+                    'color 240ms ease-in-out, border-color 240ms ease-in-out',
                 }}
               >
                 {tab.label}
@@ -199,14 +204,14 @@ export function CollectionExplorer({
         </div>
       </div>
 
-      {/* MODE A: EDITORIAL INDEX */}
+      {/* MODE A: EDITORIAL INDEX (DEFAULT) */}
       {mode === 'index' && (
         <div
           onPointerMove={handleRowPointerMove}
           onPointerLeave={() => setHoveredPiece(null)}
           style={{ display: 'flex', flexDirection: 'column' }}
         >
-          {pieces.map((piece, idx) => {
+          {pieces.map((piece) => {
             const isActive = piece.code === activeCode;
             return (
               <button
@@ -230,16 +235,6 @@ export function CollectionExplorer({
                   color: 'var(--ink-primary)',
                 }}
               >
-                <span
-                  style={{
-                    fontFamily: 'var(--font-mono)',
-                    fontSize: '0.72rem',
-                    color: 'var(--ink-muted)',
-                  }}
-                >
-                  {String(idx + 1).padStart(2, '0')}
-                </span>
-
                 <span
                   style={{
                     fontFamily: 'var(--font-mono)',
@@ -268,6 +263,7 @@ export function CollectionExplorer({
                   style={{
                     fontFamily: 'var(--font-mono)',
                     fontSize: '0.74rem',
+                    fontVariantNumeric: 'tabular-nums',
                     color: 'var(--ink-muted)',
                   }}
                 >
@@ -289,7 +285,7 @@ export function CollectionExplorer({
                       : 'var(--ink-primary)',
                   }}
                 >
-                  <span>Configure in 3D</span>
+                  <span>Inspect 3D</span>
                   <ArrowRight size={13} />
                 </span>
               </button>
@@ -306,7 +302,9 @@ export function CollectionExplorer({
             return (
               <article
                 key={piece.code}
-                className={`${isWide ? 'lookbook-card-wide' : 'lookbook-card-tall'} lookbook-card-reveal`}
+                className={`${
+                  isWide ? 'lookbook-card-wide' : 'lookbook-card-tall'
+                } lookbook-card-reveal`}
                 style={{
                   border: '1px solid var(--hairline)',
                   backgroundColor: 'var(--bg-surface)',
@@ -318,7 +316,7 @@ export function CollectionExplorer({
                 }}
               >
                 <div>
-                  {/* Top Hairline Metadata Bar */}
+                  {/* Code + Category Hairline */}
                   <div
                     style={{
                       display: 'flex',
@@ -336,10 +334,12 @@ export function CollectionExplorer({
                     <span style={{ color: 'var(--accent-brass)' }}>
                       {piece.code} • {piece.category}
                     </span>
-                    <span>{piece.dimensions}</span>
+                    <span style={{ fontVariantNumeric: 'tabular-nums' }}>
+                      {piece.dimensions}
+                    </span>
                   </div>
 
-                  {/* Architectural Elevation Plate */}
+                  {/* Gallery Elevation Plate */}
                   <div
                     className="lookbook-plate"
                     onClick={() => onSelectPiece(piece.code)}
@@ -404,10 +404,8 @@ export function CollectionExplorer({
                     <span
                       style={{
                         fontFamily: 'var(--font-mono)',
-                        fontSize: '0.65rem',
+                        fontSize: '0.66rem',
                         letterSpacing: '0.1em',
-                        padding: '4px 9px',
-                        border: '1px solid var(--hairline)',
                         color: 'var(--ink-muted)',
                         textTransform: 'uppercase',
                       }}
@@ -433,7 +431,7 @@ export function CollectionExplorer({
                         color: 'var(--accent-brass)',
                       }}
                     >
-                      <span>Open in 3D Atelier</span>
+                      <span>Configure in 3D</span>
                       <ArrowUpRight size={14} />
                     </button>
                   </div>
@@ -444,10 +442,11 @@ export function CollectionExplorer({
         </div>
       )}
 
-      {/* Floating Cursor-Tracked Architectural Preview Card (Mode A) */}
+      {/* Cursor-Tracked Floating Preview Card (Desktop Fine-Pointer Only) */}
       <div
         ref={previewCardRef}
         aria-hidden="true"
+        className="archive-floating-preview"
         style={{
           position: 'fixed',
           top: 0,
@@ -550,7 +549,7 @@ export function CollectionExplorer({
       <style>{`
         .editorial-index-row {
           display: grid;
-          grid-template-columns: 44px 80px 1.6fr 1.3fr 1.1fr 145px;
+          grid-template-columns: 80px 1.65fr 1.35fr 1.1fr 125px;
           align-items: center;
           gap: 1rem;
           transition: background-color 220ms ease;
@@ -560,12 +559,12 @@ export function CollectionExplorer({
         }
         .editorial-row-name {
           font-family: var(--font-serif);
-          font-size: clamp(1.35rem, 1.9vw, 1.75rem);
+          font-size: clamp(1.5rem, 1.85vw, 1.85rem);
           font-weight: 400;
           transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1);
         }
         .editorial-index-row:hover .editorial-row-name {
-          transform: translateX(6px);
+          transform: translateX(8px);
         }
         .lookbook-grid {
           display: grid;
@@ -581,14 +580,19 @@ export function CollectionExplorer({
         }
         .lookbook-plate-inner {
           width: 100%;
-          transition: transform 350ms cubic-bezier(0.22, 1, 0.36, 1);
+          transition: transform 320ms cubic-bezier(0.22, 1, 0.36, 1);
         }
         .lookbook-plate:hover .lookbook-plate-inner {
           transform: scale(1.03);
         }
+        @media (pointer: coarse) {
+          .archive-floating-preview {
+            display: none !important;
+          }
+        }
         @media (max-width: 1024px) {
           .editorial-index-row {
-            grid-template-columns: 36px 70px 1fr auto;
+            grid-template-columns: 70px 1fr auto;
           }
           .editorial-row-material,
           .editorial-row-dims {
