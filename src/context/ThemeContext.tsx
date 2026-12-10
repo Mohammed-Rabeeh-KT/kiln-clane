@@ -28,7 +28,7 @@ const ThemeContext = createContext<ThemeContextValue | undefined>(undefined);
 
 function readInitialTheme(): AtelierTheme {
   if (typeof window === 'undefined') {
-    return 'obsidian';
+    return 'alabaster';
   }
   try {
     const stored = window.localStorage.getItem(THEME_STORAGE_KEY);
@@ -38,7 +38,7 @@ function readInitialTheme(): AtelierTheme {
   } catch {
     // Ignore storage access errors in restricted contexts
   }
-  return 'obsidian';
+  return 'alabaster';
 }
 
 type ViewTransitionDoc = Document & {
