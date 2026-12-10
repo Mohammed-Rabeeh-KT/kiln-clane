@@ -137,7 +137,6 @@ export function AtelierFooter({ pieces, onSelectPiece }: AtelierFooterProps) {
                   { label: '3D Atelier', target: '#atelier' },
                   { label: 'Our Story', target: '#story' },
                   { label: 'Clients', target: '#testimonials' },
-                  { label: 'Commissions', target: '#bespoke' },
                   { label: 'Contact', target: '#contact' },
                 ].map((section) => (
                   <a
@@ -308,8 +307,10 @@ export function AtelierFooter({ pieces, onSelectPiece }: AtelierFooterProps) {
             textTransform: 'uppercase',
           }}
         >
-          <span>© 2024–2026 KILN &amp; CLANE ATELIER</span>
-          <span>Architectural Timber &amp; Woven Cane • Kerala, India</span>
+          <span>
+            © 2024–2026 KILN &amp; CLANE — ARCHITECTURAL TIMBER &amp; WOVEN
+          </span>
+          <span>Kerala, India</span>
         </div>
       </div>
 

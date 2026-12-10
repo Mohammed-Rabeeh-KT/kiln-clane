@@ -16,8 +16,11 @@ import { CollectionExplorer } from './components/sections/CollectionExplorer.tsx
 import { ProductAtelier } from './components/sections/ProductAtelier.tsx';
 import { WorkshopStorySection } from './components/sections/WorkshopStorySection.tsx';
 import { TestimonialsSection } from './components/sections/TestimonialsSection.tsx';
-import { BespokeCommissionSection } from './components/sections/BespokeCommissionSection.tsx';
-import { StudioContactSection } from './components/sections/StudioContactSection.tsx';
+import { BespokeSampleSection } from './components/sections/BespokeSampleSection.tsx';
+import {
+  ContactSection,
+  type InquiryMode,
+} from './components/sections/ContactSection.tsx';
 import { AtelierFooter } from './components/sections/AtelierFooter.tsx';
 import { ProvenanceDrawer } from './components/drawers/ProvenanceDrawer.tsx';
 import { CommissionModal } from './components/drawers/CommissionModal.tsx';
@@ -25,7 +28,7 @@ import { AtelierCursor } from './components/ui/AtelierCursor.tsx';
 import { type CameraPreset } from './components/three/ThreeViewport.tsx';
 
 function AtelierShell() {
-  const { scrollTo } = useSmoothScroll();
+  const { scrollToSection } = useSmoothScroll();
 
   const [selectedCode, setSelectedCode] = useState<string>(
     NORMALIZED_CATALOG[0].code
@@ -43,6 +46,8 @@ function AtelierShell() {
     useState<CameraPreset>('perspective');
   const [provenanceOpen, setProvenanceOpen] = useState(false);
   const [commissionOpen, setCommissionOpen] = useState(false);
+  const [requestedSwatches, setRequestedSwatches] = useState<string[]>([]);
+  const [inquiryMode, setInquiryMode] = useState<InquiryMode>('Bespoke Piece');
 
   const selectPieceAndScroll = useCallback(
     (code: string) => {
@@ -51,9 +56,9 @@ function AtelierShell() {
       setActiveTimber(next.defaultTimber);
       setActiveCane(next.defaultCane);
       setCameraPreset('perspective');
-      scrollTo('#atelier', -76, 1.2);
+      scrollToSection('#atelier', -76, 1.15);
     },
-    [scrollTo]
+    [scrollToSection]
   );
 
   const selectPieceInPlace = useCallback((code: string) => {
@@ -77,6 +82,20 @@ function AtelierShell() {
     },
     [selectedCode, selectPieceInPlace]
   );
+
+  const handleRequestSwatches = useCallback(
+    (swatches: string[]) => {
+      setRequestedSwatches(swatches);
+      setInquiryMode('Sample Box');
+      scrollToSection('#contact', -76, 1.15);
+    },
+    [scrollToSection]
+  );
+
+  const handleCommissionFromAtelier = useCallback(() => {
+    setInquiryMode('Bespoke Piece');
+    scrollToSection('#contact', -76, 1.15);
+  }, [scrollToSection]);
 
   return (
     <>
@@ -110,22 +129,23 @@ function AtelierShell() {
           onSelectCameraPreset={setCameraPreset}
           onStepPiece={stepPiece}
           onOpenProvenance={() => setProvenanceOpen(true)}
-          onOpenCommission={() => scrollTo('#contact', -76, 1.15)}
+          onOpenCommission={handleCommissionFromAtelier}
         />
 
         <WorkshopStorySection />
 
         <TestimonialsSection onSelectPiece={selectPieceAndScroll} />
 
-        <BespokeCommissionSection
-          onOpenCommission={() => setCommissionOpen(true)}
-        />
+        <BespokeSampleSection onRequestSwatches={handleRequestSwatches} />
 
-        <StudioContactSection
+        <ContactSection
           selectedPiece={selectedPiece}
           activeTimber={activeTimber}
           activeCane={activeCane}
-          onOpenCommission={() => setCommissionOpen(true)}
+          requestedSwatches={requestedSwatches}
+          inquiryMode={inquiryMode}
+          onChangeInquiryMode={setInquiryMode}
+          onSelectPiece={selectPieceInPlace}
         />
       </main>
 
