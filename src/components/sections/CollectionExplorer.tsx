@@ -52,6 +52,32 @@ export function CollectionExplorer({
   }, []);
 
   useEffect(() => {
+    if (mode !== 'lookbook') return;
+    const prefersReducedMotion = window.matchMedia(
+      '(prefers-reduced-motion: reduce)'
+    ).matches;
+    if (prefersReducedMotion || !sectionRef.current) return;
+
+    const ctx = gsap.context(() => {
+      gsap.from('.lookbook-card-reveal', {
+        y: 28,
+        opacity: 0,
+        duration: 0.75,
+        stagger: 0.08,
+        ease: 'power3.out',
+        clearProps: 'transform,opacity',
+        scrollTrigger: {
+          trigger: '.lookbook-grid',
+          start: 'top 85%',
+          once: true,
+        },
+      });
+    }, sectionRef);
+
+    return () => ctx.revert();
+  }, [mode]);
+
+  useEffect(() => {
     if (!previewCardRef.current) return;
     quickXRef.current = gsap.quickTo(previewCardRef.current, 'x', {
       duration: 0.28,
@@ -280,7 +306,7 @@ export function CollectionExplorer({
             return (
               <article
                 key={piece.code}
-                className={isWide ? 'lookbook-card-wide' : 'lookbook-card-tall'}
+                className={`${isWide ? 'lookbook-card-wide' : 'lookbook-card-tall'} lookbook-card-reveal`}
                 style={{
                   border: '1px solid var(--hairline)',
                   backgroundColor: 'var(--bg-surface)',
@@ -476,24 +502,46 @@ export function CollectionExplorer({
               </span>
             </div>
 
-            <div style={{ height: '82px' }}>
+            <div style={{ height: '74px' }}>
               <ArchitecturalElevationSvg code={hoveredPiece.code} />
             </div>
 
             <div
               style={{
-                fontFamily: 'var(--font-mono)',
-                fontSize: '0.58rem',
-                letterSpacing: '0.08em',
-                color: 'var(--ink-muted)',
+                display: 'flex',
+                flexDirection: 'column',
+                gap: '3px',
                 borderTop: '1px solid var(--hairline)',
                 paddingTop: '6px',
-                whiteSpace: 'nowrap',
-                overflow: 'hidden',
-                textOverflow: 'ellipsis',
               }}
             >
-              {hoveredPiece.seatSpec}
+              <div
+                style={{
+                  fontFamily: 'var(--font-mono)',
+                  fontSize: '0.56rem',
+                  letterSpacing: '0.1em',
+                  textTransform: 'uppercase',
+                  color: 'var(--accent-brass)',
+                  whiteSpace: 'nowrap',
+                  overflow: 'hidden',
+                  textOverflow: 'ellipsis',
+                }}
+              >
+                {hoveredPiece.joinery}
+              </div>
+              <div
+                style={{
+                  fontFamily: 'var(--font-mono)',
+                  fontSize: '0.58rem',
+                  letterSpacing: '0.08em',
+                  color: 'var(--ink-muted)',
+                  whiteSpace: 'nowrap',
+                  overflow: 'hidden',
+                  textOverflow: 'ellipsis',
+                }}
+              >
+                {hoveredPiece.seatSpec}
+              </div>
             </div>
           </>
         )}
