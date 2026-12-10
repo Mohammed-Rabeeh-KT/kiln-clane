@@ -85,7 +85,7 @@ export const KilnClaneBrand: React.FC<KilnClaneBrandProps> = ({
 
   return (
     <span
-      className={className}
+      className={`kc-brand-lockup ${className}`}
       style={{
         display: 'inline-flex',
         alignItems: 'center',
@@ -96,6 +96,7 @@ export const KilnClaneBrand: React.FC<KilnClaneBrandProps> = ({
       <img
         src={BRAND_IDENTITY.assets.monogramTransparentPng}
         alt="KC Monogram"
+        className="kc-brand-monogram"
         style={{
           height,
           width: 'auto',
@@ -107,6 +108,7 @@ export const KilnClaneBrand: React.FC<KilnClaneBrandProps> = ({
       />
       <span
         aria-hidden="true"
+        className="kc-brand-divider"
         style={{
           height: `${Math.round(height * 0.78)}px`,
           width: '1px',
@@ -123,6 +125,7 @@ export const KilnClaneBrand: React.FC<KilnClaneBrandProps> = ({
         }}
       >
         <span
+          className="kc-brand-title"
           style={{
             fontFamily: 'var(--font-display, var(--font-serif))',
             fontSize: 'clamp(1.05rem, 1.4vw, 1.32rem)',
@@ -136,6 +139,7 @@ export const KilnClaneBrand: React.FC<KilnClaneBrandProps> = ({
           {BRAND_IDENTITY.name}
         </span>
         <span
+          className="kc-brand-subtitle"
           style={{
             marginTop: '4px',
             fontFamily: 'var(--font-sans)',
@@ -171,6 +175,25 @@ export const KilnClaneBrand: React.FC<KilnClaneBrandProps> = ({
         @media (max-width: 1180px) {
           .kc-brand-drafting-tick {
             display: none !important;
+          }
+        }
+        @media (max-width: 520px) {
+          .kc-brand-lockup {
+            gap: 10px !important;
+          }
+          .kc-brand-monogram {
+            height: 28px !important;
+          }
+          .kc-brand-divider {
+            height: 22px !important;
+          }
+          .kc-brand-title {
+            font-size: 0.95rem !important;
+            letter-spacing: 0.12em !important;
+          }
+          .kc-brand-subtitle {
+            font-size: 0.48rem !important;
+            letter-spacing: 0.15em !important;
           }
         }
       `}</style>

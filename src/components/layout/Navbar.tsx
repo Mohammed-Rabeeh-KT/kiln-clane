@@ -532,17 +532,11 @@ export function Navbar() {
           cursor: pointer;
         }
         @media (max-width: 1024px) {
-          .atelier-nav-links {
-            display: none !important;
-          }
-          .atelier-mobile-menu-btn {
-            display: inline-flex !important;
-          }
-        }
-        @media (max-width: 640px) {
+          .atelier-nav-links,
           .atelier-theme-switch {
             display: none !important;
           }
+          .atelier-mobile-menu-btn,
           .atelier-mobile-theme-btn {
             display: inline-flex !important;
           }
