@@ -124,7 +124,8 @@ export function BespokeSampleSection({
                 alignItems: 'center',
                 justifyContent: 'space-between',
                 gap: '0.85rem',
-                padding: '1.15rem 1rem',
+                padding: '1.15rem 1.15rem',
+                borderRadius: '14px',
                 border: active
                   ? '1px solid var(--accent-brass)'
                   : '1px solid var(--hairline)',
@@ -132,7 +133,8 @@ export function BespokeSampleSection({
                 color: 'var(--ink-primary)',
                 textAlign: 'left',
                 cursor: 'pointer',
-                transition: 'border-color 220ms ease, background-color 220ms ease',
+                transition:
+                  'border-color 220ms ease, background-color 220ms ease, transform 240ms cubic-bezier(0.22, 1, 0.36, 1)',
               }}
             >
               <span
@@ -223,19 +225,10 @@ export function BespokeSampleSection({
             type="button"
             disabled={selected.length === 0}
             onClick={() => onRequestSwatches(selected)}
+            className="kc-btn-primary"
             style={{
-              display: 'inline-flex',
-              alignItems: 'center',
-              gap: '0.5rem',
-              padding: '13px 22px',
-              borderRadius: '0px',
-              border: '1px solid var(--accent-brass)',
-              backgroundColor: 'var(--accent-terracotta)',
-              color: '#FBEADB',
-              fontFamily: 'var(--font-mono)',
+              padding: '14px 24px',
               fontSize: '0.72rem',
-              letterSpacing: '0.15em',
-              textTransform: 'uppercase',
               cursor: selected.length === 0 ? 'not-allowed' : 'pointer',
               opacity: selected.length === 0 ? 0.5 : 1,
             }}

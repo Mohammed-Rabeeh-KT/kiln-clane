@@ -92,20 +92,21 @@ export function SocialLinks({ variant = 'default' }: SocialLinksProps) {
           title={item.name}
           className={`atelier-social-icon ${isFooter ? 'is-footer' : ''}`}
           style={{
-            width: '34px',
-            height: '34px',
+            width: '36px',
+            height: '36px',
+            borderRadius: '999px',
             display: 'inline-flex',
             alignItems: 'center',
             justifyContent: 'center',
             border: isFooter
-              ? '1px solid rgba(251, 234, 219, 0.2)'
+              ? '1px solid rgba(251, 234, 219, 0.22)'
               : '1px solid var(--hairline)',
             color: isFooter
               ? 'rgba(251, 234, 219, 0.78)'
               : 'var(--ink-muted)',
             textDecoration: 'none',
             transition:
-              'color 220ms ease, border-color 220ms ease, transform 220ms cubic-bezier(0.22, 1, 0.36, 1)',
+              'color 220ms ease, border-color 220ms ease, background-color 220ms ease, transform 240ms cubic-bezier(0.22, 1, 0.36, 1)',
           }}
         >
           {item.icon}

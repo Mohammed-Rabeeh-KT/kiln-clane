@@ -103,3 +103,138 @@
 ::view-transition-new(root) {
   z-index: 9999;
 }
+
+/* ==========================================================================
+   CURVED WOOD-TEXTURED ATELIER BUTTON SYSTEM
+   ========================================================================== */
+.kc-btn-primary,
+.kc-btn-secondary {
+  position: relative;
+  overflow: hidden;
+  border-radius: 999px !important;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  font-family: var(--font-mono);
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    transform 320ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 320ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 260ms ease,
+    background-color 260ms ease,
+    color 260ms ease;
+}
+
+/* Primary: Rich Kiln-Smoked Teak Wood Grain */
+.kc-btn-primary {
+  border: 1px solid rgba(230, 155, 95, 0.65);
+  color: #FBEADB;
+  background-color: #6B3A1E;
+  background-image:
+    repeating-linear-gradient(
+      6deg,
+      rgba(251, 234, 219, 0.045) 0px,
+      rgba(251, 234, 219, 0.045) 1px,
+      transparent 1px,
+      transparent 5px
+    ),
+    repeating-linear-gradient(
+      -3deg,
+      rgba(16, 4, 2, 0.22) 0px,
+      rgba(16, 4, 2, 0.22) 2px,
+      transparent 2px,
+      transparent 9px
+    ),
+    linear-gradient(135deg, #7A4B26 0%, #5F2310 55%, #4A1C0D 100%);
+  box-shadow:
+    0 6px 18px rgba(16, 4, 2, 0.18),
+    inset 0 1px 0 rgba(251, 234, 219, 0.24);
+}
+
+.kc-btn-primary::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    110deg,
+    transparent 20%,
+    rgba(251, 234, 219, 0.14) 50%,
+    transparent 80%
+  );
+  transform: translateX(-110%);
+  transition: transform 650ms cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+
+.kc-btn-primary:hover,
+.kc-btn-primary:focus-visible {
+  transform: translateY(-2px);
+  border-color: var(--accent-brass);
+  box-shadow:
+    0 12px 26px rgba(95, 35, 16, 0.28),
+    inset 0 1px 0 rgba(251, 234, 219, 0.36);
+}
+
+.kc-btn-primary:hover::after {
+  transform: translateX(110%);
+}
+
+.kc-btn-primary:active {
+  transform: translateY(0) scale(0.985);
+}
+
+/* Secondary: Subtle Pale Timber Grain Veil */
+.kc-btn-secondary {
+  border: 1px solid var(--hairline-strong);
+  color: var(--ink-primary);
+  background-color: transparent;
+  background-image:
+    repeating-linear-gradient(
+      4deg,
+      rgba(175, 101, 53, 0.04) 0px,
+      rgba(175, 101, 53, 0.04) 1px,
+      transparent 1px,
+      transparent 6px
+    );
+}
+
+.kc-btn-secondary:hover,
+.kc-btn-secondary:focus-visible {
+  transform: translateY(-1.5px);
+  border-color: var(--accent-brass);
+  background-color: rgba(175, 101, 53, 0.09);
+  box-shadow: 0 6px 18px rgba(95, 35, 16, 0.1);
+}
+
+.kc-btn-secondary:active {
+  transform: translateY(0) scale(0.985);
+}
+
+/* Curved Chip / Mode Toggle */
+.kc-btn-chip {
+  border-radius: 999px !important;
+  transition:
+    transform 260ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 220ms ease,
+    background-color 220ms ease,
+    color 220ms ease;
+}
+
+.kc-btn-chip:hover {
+  transform: translateY(-1px);
+  border-color: var(--accent-brass) !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kc-btn-primary,
+  .kc-btn-secondary,
+  .kc-btn-chip,
+  .kc-btn-primary::after {
+    transition: none !important;
+    transform: none !important;
+  }
+}

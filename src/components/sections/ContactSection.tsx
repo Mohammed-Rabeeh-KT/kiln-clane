@@ -270,8 +270,9 @@ export function ContactSection({
                     type="button"
                     onClick={() => onChangeInquiryMode(mode)}
                     aria-pressed={active}
+                    className="kc-btn-chip"
                     style={{
-                      padding: '8px 14px',
+                      padding: '8px 16px',
                       border: active
                         ? '1px solid var(--accent-brass)'
                         : '1px solid var(--hairline)',
@@ -391,19 +392,10 @@ export function ContactSection({
                 href={whatsappUrl}
                 target="_blank"
                 rel="noopener noreferrer"
+                className="kc-btn-primary"
                 style={{
-                  display: 'inline-flex',
-                  alignItems: 'center',
-                  gap: '0.5rem',
-                  padding: '14px 24px',
-                  border: '1px solid var(--accent-brass)',
-                  backgroundColor: 'var(--accent-terracotta)',
-                  color: '#FBEADB',
-                  fontFamily: 'var(--font-mono)',
+                  padding: '14px 26px',
                   fontSize: '0.72rem',
-                  letterSpacing: '0.15em',
-                  textTransform: 'uppercase',
-                  textDecoration: 'none',
                 }}
               >
                 <span>Dispatch via WhatsApp →</span>
@@ -413,19 +405,11 @@ export function ContactSection({
             <button
               type="button"
               onClick={handleCopySpec}
+              className="kc-btn-secondary"
               style={{
-                display: 'inline-flex',
-                alignItems: 'center',
-                gap: '0.5rem',
-                padding: '14px 20px',
-                border: '1px solid var(--hairline-strong)',
-                backgroundColor: 'transparent',
+                padding: '14px 22px',
                 color: copied ? 'var(--accent-brass)' : 'var(--ink-primary)',
-                fontFamily: 'var(--font-mono)',
                 fontSize: '0.72rem',
-                letterSpacing: '0.14em',
-                textTransform: 'uppercase',
-                cursor: 'pointer',
               }}
             >
               {copied ? <Check size={14} /> : <Copy size={14} />}

@@ -285,7 +285,8 @@ export function ProductAtelier({
                       display: 'flex',
                       alignItems: 'center',
                       justifyContent: 'space-between',
-                      padding: '0.85rem 1rem',
+                      padding: '0.85rem 1.05rem',
+                      borderRadius: '14px',
                       border: active
                         ? '1px solid var(--accent-brass)'
                         : '1px solid var(--hairline)',
@@ -295,7 +296,8 @@ export function ProductAtelier({
                       cursor: 'pointer',
                       textAlign: 'left',
                       color: 'var(--ink-primary)',
-                      transition: 'border-color 220ms ease, background-color 220ms ease',
+                      transition:
+                        'border-color 220ms ease, background-color 220ms ease, transform 220ms cubic-bezier(0.22, 1, 0.36, 1)',
                     }}
                   >
                     <span
@@ -372,7 +374,8 @@ export function ProductAtelier({
                       display: 'flex',
                       alignItems: 'center',
                       gap: '0.7rem',
-                      padding: '0.85rem 0.9rem',
+                      padding: '0.85rem 1rem',
+                      borderRadius: '14px',
                       border: active
                         ? '1px solid var(--accent-brass)'
                         : '1px solid var(--hairline)',
@@ -382,7 +385,8 @@ export function ProductAtelier({
                       cursor: 'pointer',
                       textAlign: 'left',
                       color: 'var(--ink-primary)',
-                      transition: 'border-color 220ms ease, background-color 220ms ease',
+                      transition:
+                        'border-color 220ms ease, background-color 220ms ease, transform 220ms cubic-bezier(0.22, 1, 0.36, 1)',
                     }}
                   >
                     <span
@@ -472,17 +476,11 @@ export function ProductAtelier({
             <button
               type="button"
               onClick={onOpenProvenance}
+              className="kc-btn-secondary"
               style={{
                 width: '100%',
-                padding: '14px 20px',
-                border: '1px solid var(--hairline-strong)',
-                backgroundColor: 'transparent',
-                color: 'var(--ink-primary)',
-                fontFamily: 'var(--font-mono)',
+                padding: '14px 22px',
                 fontSize: '0.72rem',
-                letterSpacing: '0.16em',
-                textTransform: 'uppercase',
-                cursor: 'pointer',
               }}
             >
               Material &amp; Care Dossier →
@@ -492,19 +490,12 @@ export function ProductAtelier({
               <button
                 type="button"
                 onClick={onOpenCommission}
+                className="kc-btn-primary"
                 style={{
                   width: '100%',
-                  padding: '16px 24px',
-                  borderRadius: '0px',
-                  border: '1px solid var(--accent-brass)',
-                  backgroundColor: 'var(--accent-terracotta)',
-                  color: '#FBEADB',
-                  fontFamily: 'var(--font-mono)',
+                  padding: '16px 26px',
                   fontSize: '0.75rem',
                   fontWeight: 500,
-                  letterSpacing: '0.18em',
-                  textTransform: 'uppercase',
-                  cursor: 'pointer',
                 }}
               >
                 Commission This Piece
@@ -531,7 +522,8 @@ export function ProductAtelier({
           display: inline-flex;
           align-items: center;
           gap: 5px;
-          padding: 7px 12px;
+          padding: 7px 13px;
+          border-radius: 999px;
           border: 1px solid var(--hairline);
           background-color: var(--bg-elevated);
           backdrop-filter: blur(10px);
@@ -541,10 +533,15 @@ export function ProductAtelier({
           letter-spacing: 0.12em;
           text-transform: uppercase;
           cursor: pointer;
+          transition:
+            border-color 220ms ease,
+            color 220ms ease,
+            transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
         }
         .atelier-hud-btn:hover {
           border-color: var(--accent-brass);
           color: var(--accent-brass);
+          transform: translateY(-1px);
         }
         .full-width-magnetic {
           width: 100%;

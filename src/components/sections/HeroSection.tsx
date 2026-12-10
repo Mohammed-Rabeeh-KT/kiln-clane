@@ -179,18 +179,11 @@ export function HeroSection({
                 <button
                   type="button"
                   onClick={() => scrollToSection('#atelier')}
+                  className="kc-btn-primary"
                   style={{
-                    padding: '14px 24px',
-                    borderRadius: '0px',
-                    border: '1px solid var(--accent-brass)',
-                    backgroundColor: 'var(--accent-brass)',
-                    color: 'var(--cta-ink)',
-                    fontFamily: 'var(--font-mono)',
+                    padding: '14px 26px',
                     fontSize: '0.72rem',
                     fontWeight: 500,
-                    letterSpacing: '0.16em',
-                    textTransform: 'uppercase',
-                    cursor: 'pointer',
                   }}
                 >
                   Inspect in 3D
@@ -203,19 +196,10 @@ export function HeroSection({
                   e.preventDefault();
                   scrollToSection('#archive');
                 }}
+                className="kc-btn-secondary"
                 style={{
-                  display: 'inline-flex',
-                  alignItems: 'center',
-                  gap: '0.5rem',
-                  padding: '13px 20px',
-                  borderRadius: '0px',
-                  border: '1px solid var(--hairline-strong)',
-                  color: 'var(--ink-primary)',
-                  fontFamily: 'var(--font-mono)',
+                  padding: '13px 22px',
                   fontSize: '0.72rem',
-                  letterSpacing: '0.15em',
-                  textTransform: 'uppercase',
-                  textDecoration: 'none',
                 }}
               >
                 <span>Explore Collection</span>

@@ -318,20 +318,10 @@ export function CommissionModal({
             href={whatsappUrl}
             target="_blank"
             rel="noopener noreferrer"
+            className="kc-btn-primary"
             style={{
-              display: 'inline-flex',
-              alignItems: 'center',
-              justifyContent: 'center',
-              gap: '0.55rem',
-              padding: '15px 20px',
-              backgroundColor: 'var(--accent-terracotta)',
-              border: '1px solid var(--accent-brass)',
-              color: '#FBEADB',
-              fontFamily: 'var(--font-mono)',
+              padding: '15px 22px',
               fontSize: '0.74rem',
-              letterSpacing: '0.16em',
-              textTransform: 'uppercase',
-              textDecoration: 'none',
             }}
           >
             <span>Send Specification via WhatsApp</span>
@@ -341,20 +331,11 @@ export function CommissionModal({
           <button
             type="button"
             onClick={handleCopySpec}
+            className="kc-btn-secondary"
             style={{
-              display: 'inline-flex',
-              alignItems: 'center',
-              justifyContent: 'center',
-              gap: '0.5rem',
-              padding: '13px 20px',
-              backgroundColor: 'transparent',
-              border: '1px solid var(--hairline-strong)',
+              padding: '13px 22px',
               color: copied ? 'var(--accent-brass)' : 'var(--ink-primary)',
-              fontFamily: 'var(--font-mono)',
               fontSize: '0.72rem',
-              letterSpacing: '0.15em',
-              textTransform: 'uppercase',
-              cursor: 'pointer',
             }}
           >
             {copied ? <Check size={14} /> : <Copy size={14} />}

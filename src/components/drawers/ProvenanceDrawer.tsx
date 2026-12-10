@@ -294,17 +294,11 @@ export function ProvenanceDrawer({
               onClose();
               onOpenCommission();
             }}
+            className="kc-btn-primary"
             style={{
               width: '100%',
-              padding: '14px 20px',
-              border: '1px solid var(--accent-brass)',
-              backgroundColor: 'var(--accent-terracotta)',
-              color: '#FBEADB',
-              fontFamily: 'var(--font-mono)',
+              padding: '15px 22px',
               fontSize: '0.72rem',
-              letterSpacing: '0.16em',
-              textTransform: 'uppercase',
-              cursor: 'pointer',
             }}
           >
             Proceed to Bespoke Commission →
