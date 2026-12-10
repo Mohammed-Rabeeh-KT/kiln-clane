@@ -7,6 +7,7 @@ import {
 } from '../../data/catalogAdapter.ts';
 import { KilnClaneBrand } from '../brand/KilnClaneBrand.tsx';
 import { MagneticWrapper } from '../ui/MagneticWrapper.tsx';
+import { SocialLinks } from '../ui/SocialLinks.tsx';
 
 export type InquiryMode =
   | 'Bespoke Piece'
@@ -240,36 +241,7 @@ export function ContactSection({
                 </span>
                 <ExternalLink size={12} />
               </a>
-              <div
-                style={{
-                  display: 'flex',
-                  flexWrap: 'wrap',
-                  gap: '1rem',
-                  marginTop: '0.35rem',
-                  fontSize: '0.64rem',
-                  letterSpacing: '0.14em',
-                  textTransform: 'uppercase',
-                }}
-              >
-                {[
-                  { label: 'Instagram', href: 'https://instagram.com/kilnandclane' },
-                  { label: 'Pinterest', href: 'https://pinterest.com/kilnandclane' },
-                  { label: 'LinkedIn', href: 'https://linkedin.com/company/kilnandclane' },
-                ].map((social) => (
-                  <a
-                    key={social.label}
-                    href={social.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    style={{
-                      color: 'var(--ink-muted)',
-                      textDecoration: 'none',
-                    }}
-                  >
-                    {social.label} ↗
-                  </a>
-                ))}
-              </div>
+              <SocialLinks />
             </div>
 
             <KilnClaneBrand variant="seal" height={68} />

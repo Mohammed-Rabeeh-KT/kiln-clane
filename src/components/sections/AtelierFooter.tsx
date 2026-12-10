@@ -8,6 +8,7 @@ import {
   type NormalizedArchivePiece,
 } from '../../data/catalogAdapter.ts';
 import { KilnClaneBrand } from '../brand/KilnClaneBrand.tsx';
+import { SocialLinks } from '../ui/SocialLinks.tsx';
 import { useTheme } from '../../context/ThemeContext.tsx';
 import { useSmoothScroll } from '../../providers/SmoothScrollProvider.tsx';
 
@@ -249,37 +250,7 @@ export function AtelierFooter({ pieces, onSelectPiece }: AtelierFooterProps) {
               >
                 {RAW_ATELIER_INFO.email} • {RAW_ATELIER_INFO.hours}
               </div>
-              <div
-                style={{
-                  display: 'flex',
-                  flexWrap: 'wrap',
-                  gap: '1.1rem',
-                  marginTop: '0.25rem',
-                  fontFamily: 'var(--font-mono)',
-                  fontSize: '0.68rem',
-                  letterSpacing: '0.14em',
-                  textTransform: 'uppercase',
-                }}
-              >
-                {[
-                  { label: 'Instagram', href: 'https://instagram.com/kilnandclane' },
-                  { label: 'Pinterest', href: 'https://pinterest.com/kilnandclane' },
-                  { label: 'LinkedIn', href: 'https://linkedin.com/company/kilnandclane' },
-                ].map((social) => (
-                  <a
-                    key={social.label}
-                    href={social.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    style={{
-                      color: 'rgba(251, 234, 219, 0.72)',
-                      textDecoration: 'none',
-                    }}
-                  >
-                    {social.label} ↗
-                  </a>
-                ))}
-              </div>
+              <SocialLinks variant="footer" />
             </div>
 
             <div>
