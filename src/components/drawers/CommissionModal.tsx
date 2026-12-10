@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Check, Copy, ExternalLink, X } from 'lucide-react';
 import {
   NORMALIZED_CATALOG,
@@ -27,14 +27,29 @@ export function CommissionModal({
   const [cityOrStudio, setCityOrStudio] = useState('');
   const [customNotes, setCustomNotes] = useState('');
   const [copied, setCopied] = useState(false);
+  const closeBtnRef = useRef<HTMLButtonElement>(null);
+  const previousFocusRef = useRef<HTMLElement | null>(null);
 
   useEffect(() => {
-    if (!open) return;
-    const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') onClose();
-    };
-    window.addEventListener('keydown', onKeyDown);
-    return () => window.removeEventListener('keydown', onKeyDown);
+    if (open) {
+      previousFocusRef.current =
+        document.activeElement instanceof HTMLElement
+          ? document.activeElement
+          : null;
+      const timer = window.setTimeout(() => {
+        closeBtnRef.current?.focus();
+      }, 40);
+      const onKeyDown = (e: KeyboardEvent) => {
+        if (e.key === 'Escape') onClose();
+      };
+      window.addEventListener('keydown', onKeyDown);
+      return () => {
+        window.clearTimeout(timer);
+        window.removeEventListener('keydown', onKeyDown);
+      };
+    }
+    previousFocusRef.current?.focus();
+    previousFocusRef.current = null;
   }, [open, onClose]);
 
   if (!open) {
@@ -153,6 +168,7 @@ export function CommissionModal({
           </div>
 
           <button
+            ref={closeBtnRef}
             type="button"
             onClick={onClose}
             aria-label="Close commission modal"

@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+import { useEffect, useRef } from 'react';
 import { X } from 'lucide-react';
 import {
   type NormalizedArchivePiece,
@@ -25,13 +25,29 @@ export function ProvenanceDrawer({
   onClose,
   onOpenCommission,
 }: ProvenanceDrawerProps) {
+  const closeBtnRef = useRef<HTMLButtonElement>(null);
+  const previousFocusRef = useRef<HTMLElement | null>(null);
+
   useEffect(() => {
-    if (!open) return;
-    const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') onClose();
-    };
-    window.addEventListener('keydown', onKeyDown);
-    return () => window.removeEventListener('keydown', onKeyDown);
+    if (open) {
+      previousFocusRef.current =
+        document.activeElement instanceof HTMLElement
+          ? document.activeElement
+          : null;
+      const timer = window.setTimeout(() => {
+        closeBtnRef.current?.focus();
+      }, 40);
+      const onKeyDown = (e: KeyboardEvent) => {
+        if (e.key === 'Escape') onClose();
+      };
+      window.addEventListener('keydown', onKeyDown);
+      return () => {
+        window.clearTimeout(timer);
+        window.removeEventListener('keydown', onKeyDown);
+      };
+    }
+    previousFocusRef.current?.focus();
+    previousFocusRef.current = null;
   }, [open, onClose]);
 
   const timberMeta =
@@ -43,11 +59,16 @@ export function ProvenanceDrawer({
   return (
     <div
       aria-hidden={!open}
+      {...(!open ? ({ inert: '' } as Record<string, string>) : {})}
       style={{
         position: 'fixed',
         inset: 0,
         zIndex: 80,
         pointerEvents: open ? 'auto' : 'none',
+        visibility: open ? 'visible' : 'hidden',
+        transition: open
+          ? 'visibility 0s linear 0s'
+          : 'visibility 0s linear 360ms',
       }}
     >
       {/* Dimmed Backdrop */}
@@ -124,6 +145,7 @@ export function ProvenanceDrawer({
           </div>
 
           <button
+            ref={closeBtnRef}
             type="button"
             onClick={onClose}
             aria-label="Close provenance dossier"
