@@ -25,6 +25,7 @@ import { AtelierFooter } from './components/sections/AtelierFooter.tsx';
 import { ProvenanceDrawer } from './components/drawers/ProvenanceDrawer.tsx';
 import { CommissionModal } from './components/drawers/CommissionModal.tsx';
 import { AtelierCursor } from './components/ui/AtelierCursor.tsx';
+import { FloatingWhatsApp } from './components/ui/FloatingWhatsApp.tsx';
 import { type CameraPreset } from './components/three/ThreeViewport.tsx';
 
 function AtelierShell() {
@@ -152,6 +153,8 @@ function AtelierShell() {
         pieces={NORMALIZED_CATALOG}
         onSelectPiece={selectPieceAndScroll}
       />
+
+      <FloatingWhatsApp selectedPiece={selectedPiece} />
 
       <ProvenanceDrawer
         open={provenanceOpen}

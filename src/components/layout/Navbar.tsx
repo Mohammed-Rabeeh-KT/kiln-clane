@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { ArrowUpRight, Menu, Moon, Sun, X } from 'lucide-react';
+import { Menu, Moon, Sun, X } from 'lucide-react';
 import { KilnClaneBrand } from '../brand/KilnClaneBrand.tsx';
 import { useTheme } from '../../context/ThemeContext.tsx';
 import { useSmoothScroll } from '../../providers/SmoothScrollProvider.tsx';
@@ -142,7 +142,7 @@ export function Navbar() {
             })}
           </nav>
 
-          {/* Right: Refined Theme Switcher + Architectural Commission CTA + Mobile Menu */}
+          {/* Right: Refined Theme Switcher + Mobile Menu */}
           <div
             style={{
               display: 'flex',
@@ -172,18 +172,6 @@ export function Navbar() {
                 );
               })}
             </div>
-
-            <a
-              href="#contact"
-              onClick={(e) => {
-                e.preventDefault();
-                handleJump('#contact');
-              }}
-              className="atelier-nav-cta-wrap atelier-nav-cta"
-            >
-              <span>Commission</span>
-              <ArrowUpRight size={13} strokeWidth={1.6} aria-hidden="true" />
-            </a>
 
             <button
               type="button"
@@ -274,45 +262,16 @@ export function Navbar() {
           })}
         </nav>
 
-        <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
-          <a
-            href="#contact"
-            onClick={(e) => {
-              e.preventDefault();
-              handleJump('#contact');
-            }}
-            style={{
-              width: '100%',
-              display: 'inline-flex',
-              alignItems: 'center',
-              justifyContent: 'center',
-              gap: '0.5rem',
-              padding: '15px 20px',
-              border: '1px solid var(--accent-brass)',
-              backgroundColor: 'var(--accent-brass)',
-              color: 'var(--cta-ink)',
-              fontFamily: 'var(--font-mono)',
-              fontSize: '0.74rem',
-              fontWeight: 500,
-              letterSpacing: '0.16em',
-              textTransform: 'uppercase',
-              textDecoration: 'none',
-            }}
-          >
-            <span>Commission</span>
-            <ArrowUpRight size={14} strokeWidth={1.75} aria-hidden="true" />
-          </a>
-          <div
-            style={{
-              fontFamily: 'var(--font-mono)',
-              fontSize: '0.68rem',
-              letterSpacing: '0.16em',
-              color: 'var(--ink-muted)',
-              textTransform: 'uppercase',
-            }}
-          >
-            EST. 2024 • FORT KOCHI &amp; CALICUT ATELIER
-          </div>
+        <div
+          style={{
+            fontFamily: 'var(--font-mono)',
+            fontSize: '0.68rem',
+            letterSpacing: '0.16em',
+            color: 'var(--ink-muted)',
+            textTransform: 'uppercase',
+          }}
+        >
+          EST. 2024 • FORT KOCHI &amp; CALICUT ATELIER
         </div>
       </div>
 
