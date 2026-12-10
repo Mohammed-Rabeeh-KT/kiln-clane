@@ -9,6 +9,7 @@ import {
 } from '../../data/catalogAdapter.ts';
 import { KilnClaneBrand } from '../brand/KilnClaneBrand.tsx';
 import { useTheme } from '../../context/ThemeContext.tsx';
+import { useSmoothScroll } from '../../providers/SmoothScrollProvider.tsx';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -20,6 +21,7 @@ interface AtelierFooterProps {
 export function AtelierFooter({ pieces, onSelectPiece }: AtelierFooterProps) {
   const footerRef = useRef<HTMLElement>(null);
   const { theme, toggleTheme } = useTheme();
+  const { scrollTo } = useSmoothScroll();
 
   useEffect(() => {
     const prefersReducedMotion = window.matchMedia(
@@ -109,44 +111,94 @@ export function AtelierFooter({ pieces, onSelectPiece }: AtelierFooterProps) {
             </div>
           </div>
 
-          {/* Direct Archive Quick-Links (KC-01 through KC-06) */}
-          <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
-            <div
-              style={{
-                fontFamily: 'var(--font-mono)',
-                fontSize: '0.68rem',
-                letterSpacing: '0.18em',
-                color: '#E69B5F',
-                textTransform: 'uppercase',
-              }}
-            >
-              Archive Quick-Links
+          {/* Studio Pages & Archive Quick-Links */}
+          <div style={{ display: 'flex', flexDirection: 'column', gap: '1.5rem' }}>
+            <div style={{ display: 'flex', flexDirection: 'column', gap: '0.6rem' }}>
+              <div
+                style={{
+                  fontFamily: 'var(--font-mono)',
+                  fontSize: '0.68rem',
+                  letterSpacing: '0.18em',
+                  color: '#E69B5F',
+                  textTransform: 'uppercase',
+                }}
+              >
+                Studio Directory
+              </div>
+              <div
+                style={{
+                  display: 'flex',
+                  flexWrap: 'wrap',
+                  gap: '0.5rem 1.15rem',
+                }}
+              >
+                {[
+                  { label: 'Collection', target: '#archive' },
+                  { label: '3D Atelier', target: '#atelier' },
+                  { label: 'Our Story', target: '#story' },
+                  { label: 'Clients', target: '#testimonials' },
+                  { label: 'Contact', target: '#contact' },
+                ].map((section) => (
+                  <a
+                    key={section.target}
+                    href={section.target}
+                    onClick={(e) => {
+                      e.preventDefault();
+                      scrollTo(section.target, -76, 1.15);
+                    }}
+                    style={{
+                      color: 'rgba(251, 234, 219, 0.84)',
+                      fontFamily: 'var(--font-mono)',
+                      fontSize: '0.7rem',
+                      letterSpacing: '0.12em',
+                      textTransform: 'uppercase',
+                      textDecoration: 'none',
+                    }}
+                  >
+                    {section.label}
+                  </a>
+                ))}
+              </div>
             </div>
-            <div style={{ display: 'flex', flexDirection: 'column', gap: '0.45rem' }}>
-              {pieces.map((piece) => (
-                <button
-                  key={piece.code}
-                  type="button"
-                  onClick={() => onSelectPiece(piece.code)}
-                  style={{
-                    background: 'none',
-                    border: 'none',
-                    padding: '4px 0',
-                    textAlign: 'left',
-                    cursor: 'pointer',
-                    color: 'rgba(251, 234, 219, 0.78)',
-                    fontFamily: 'var(--font-mono)',
-                    fontSize: '0.72rem',
-                    letterSpacing: '0.08em',
-                    display: 'inline-flex',
-                    alignItems: 'center',
-                    gap: '0.65rem',
-                  }}
-                >
-                  <span style={{ color: '#E69B5F' }}>{piece.code}</span>
-                  <span>{piece.name}</span>
-                </button>
-              ))}
+
+            <div style={{ display: 'flex', flexDirection: 'column', gap: '0.6rem' }}>
+              <div
+                style={{
+                  fontFamily: 'var(--font-mono)',
+                  fontSize: '0.68rem',
+                  letterSpacing: '0.18em',
+                  color: '#E69B5F',
+                  textTransform: 'uppercase',
+                }}
+              >
+                Archive Quick-Links
+              </div>
+              <div style={{ display: 'flex', flexDirection: 'column', gap: '0.45rem' }}>
+                {pieces.map((piece) => (
+                  <button
+                    key={piece.code}
+                    type="button"
+                    onClick={() => onSelectPiece(piece.code)}
+                    style={{
+                      background: 'none',
+                      border: 'none',
+                      padding: '4px 0',
+                      textAlign: 'left',
+                      cursor: 'pointer',
+                      color: 'rgba(251, 234, 219, 0.78)',
+                      fontFamily: 'var(--font-mono)',
+                      fontSize: '0.72rem',
+                      letterSpacing: '0.08em',
+                      display: 'inline-flex',
+                      alignItems: 'center',
+                      gap: '0.65rem',
+                    }}
+                  >
+                    <span style={{ color: '#E69B5F' }}>{piece.code}</span>
+                    <span>{piece.name}</span>
+                  </button>
+                ))}
+              </div>
             </div>
           </div>
 
@@ -196,6 +248,37 @@ export function AtelierFooter({ pieces, onSelectPiece }: AtelierFooterProps) {
                 }}
               >
                 {RAW_ATELIER_INFO.email} • {RAW_ATELIER_INFO.hours}
+              </div>
+              <div
+                style={{
+                  display: 'flex',
+                  flexWrap: 'wrap',
+                  gap: '1.1rem',
+                  marginTop: '0.25rem',
+                  fontFamily: 'var(--font-mono)',
+                  fontSize: '0.68rem',
+                  letterSpacing: '0.14em',
+                  textTransform: 'uppercase',
+                }}
+              >
+                {[
+                  { label: 'Instagram', href: 'https://instagram.com/kilnandclane' },
+                  { label: 'Pinterest', href: 'https://pinterest.com/kilnandclane' },
+                  { label: 'LinkedIn', href: 'https://linkedin.com/company/kilnandclane' },
+                ].map((social) => (
+                  <a
+                    key={social.label}
+                    href={social.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    style={{
+                      color: 'rgba(251, 234, 219, 0.72)',
+                      textDecoration: 'none',
+                    }}
+                  >
+                    {social.label} ↗
+                  </a>
+                ))}
               </div>
             </div>
 
@@ -255,8 +338,10 @@ export function AtelierFooter({ pieces, onSelectPiece }: AtelierFooterProps) {
             textTransform: 'uppercase',
           }}
         >
-          <span>© 2024–2026 KILN &amp; CLANE ATELIER</span>
-          <span>Architectural Timber &amp; Woven Cane • Kerala, India</span>
+          <span>
+            © 2024–2026 KILN &amp; CLANE — ARCHITECTURAL TIMBER &amp; WOVEN
+          </span>
+          <span>Kerala, India</span>
         </div>
       </div>
 

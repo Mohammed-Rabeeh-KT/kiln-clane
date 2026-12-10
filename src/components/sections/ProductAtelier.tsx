@@ -47,7 +47,7 @@ export function ProductAtelier({
 
   return (
     <section
-      id="atelier-stage"
+      id="atelier"
       style={{
         borderBottom: '1px solid var(--hairline)',
         maxWidth: '1440px',
@@ -266,7 +266,7 @@ export function ProductAtelier({
                 color: 'var(--ink-muted)',
               }}
             >
-              <span>01 / Seasoned Timber Finish</span>
+              <span>Seasoned Timber Finish</span>
               <span style={{ color: 'var(--accent-brass)' }}>{activeTimber}</span>
             </div>
 
@@ -347,7 +347,7 @@ export function ProductAtelier({
                 color: 'var(--ink-muted)',
               }}
             >
-              <span>02 / Woven Cane</span>
+              <span>Woven Cane</span>
               <span style={{ color: 'var(--accent-brass)' }}>{activeCane}</span>
             </div>
 
@@ -416,7 +416,7 @@ export function ProductAtelier({
                 marginBottom: '0.75rem',
               }}
             >
-              03 / Architectural Dimension &amp; Craft Ledger
+              Architectural Dimension &amp; Craft Ledger
             </div>
 
             <dl style={{ margin: 0, borderTop: '1px solid var(--hairline)' }}>
@@ -483,7 +483,7 @@ export function ProductAtelier({
                 cursor: 'pointer',
               }}
             >
-              Material &amp; Provenance Dossier →
+              Material &amp; Care Dossier →
             </button>
 
             <MagneticWrapper maxPull={5} className="full-width-magnetic">
@@ -493,6 +493,7 @@ export function ProductAtelier({
                 style={{
                   width: '100%',
                   padding: '16px 24px',
+                  borderRadius: '0px',
                   border: '1px solid var(--accent-brass)',
                   backgroundColor: 'var(--accent-terracotta)',
                   color: '#FBEADB',
@@ -504,7 +505,7 @@ export function ProductAtelier({
                   cursor: 'pointer',
                 }}
               >
-                Commission Bespoke Piece
+                Commission This Piece
               </button>
             </MagneticWrapper>
           </div>
